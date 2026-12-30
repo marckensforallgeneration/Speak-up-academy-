@@ -1,67 +1,118 @@
 
+// ==========================================
+// SPEAK UP ACADEMY - COMPLETE JAVASCRIPT
+// ==========================================
+
 const STORAGE_KEY = "speakUpAcademyProgress";
 
 const levels = {
-  Beginner: ["Greetings and Introductions","Everyday English","Numbers and Time","Family and Friends","Food and Drinks"],
-  Intermediate: ["Daily Conversations","Past and Future Tenses","Describing Experiences","Travel and Directions","Expressing Opinions"],
-  Advanced: ["Professional English","Advanced Grammar","Debates and Discussions","Academic Vocabulary","Fluent Communication"]
-};
-
-const questions = {
   Beginner: [
-    {question:"Choose the correct greeting.",answers:["Good morning","Morning good","Good night morning"],correct:0},
-    {question:"Plural of book?",answers:["Bookes","Books","Book"],correct:1},
-    {question:"Choose the correct sentence.",answers:["She are happy","She is happy","She am happy"],correct:1},
-    {question:"Opposite of hot?",answers:["Cold","Warm","Fast"],correct:0},
-    {question:"I ___ a student.",answers:["is","are","am"],correct:2}
+    "Greetings and Introductions",
+    "Everyday English",
+    "Numbers and Time",
+    "Family and Friends",
+    "Food and Drinks"
   ],
   Intermediate: [
-    {question:"Past tense of go?",answers:["Goed","Went","Going"],correct:1},
-    {question:"She has ___ her homework.",answers:["finish","finished","finishing"],correct:1},
-    {question:"Choose the correct sentence.",answers:["I have lived here for two years.","I has lived here for two years.","I living here for two years."],correct:0},
-    {question:"What does confident mean?",answers:["Sure of yourself","Sleepy","Hungry"],correct:0},
-    {question:"If I study, I ___ pass.",answers:["will","was","did"],correct:0}
+    "Daily Conversations",
+    "Past and Future Tenses",
+    "Describing Experiences",
+    "Travel and Directions",
+    "Expressing Opinions"
   ],
   Advanced: [
-    {question:"The results were ___ significant.",answers:["highly","height","higher"],correct:0},
-    {question:"Which sentence is passive?",answers:["The teacher explained the lesson.","The lesson was explained by the teacher.","The teacher is explaining."],correct:1},
-    {question:"What does ambiguous mean?",answers:["More than one possible meaning","Very simple","Certain"],correct:0},
-    {question:"Choose correctly.",answers:["Despite of the rain","Despite the rain","Although the rain"],correct:1},
-    {question:"Had I known, I ___ helped.",answers:["would have","will have","am"],correct:0}
+    "Professional English",
+    "Advanced Grammar",
+    "Debates and Discussions",
+    "Academic Vocabulary",
+    "Fluent Communication"
   ]
 };
 
+// ==========================================
+// QUIZ QUESTION BANK
+// ==========================================
+
+const questions = {
+  Beginner: [
+    { question: "Choose the correct greeting.", answers: ["Good morning", "Morning good", "Good night morning"], correct: 0, category: "Everyday English" },
+    { question: "Plural of book?", answers: ["Bookes", "Books", "Book"], correct: 1, category: "Vocabulary" },
+    { question: "Choose the correct sentence.", answers: ["She are happy", "She is happy", "She am happy"], correct: 1, category: "Grammar" },
+    { question: "Opposite of hot?", answers: ["Cold", "Warm", "Fast"], correct: 0, category: "Vocabulary" },
+    { question: "I ___ a student.", answers: ["is", "are", "am"], correct: 2, category: "Grammar" }
+  ],
+
+  Intermediate: [
+    { question: "Past tense of go?", answers: ["Goed", "Went", "Going"], correct: 1, category: "Grammar" },
+    { question: "She has ___ her homework.", answers: ["finish", "finished", "finishing"], correct: 1, category: "Grammar" },
+    { question: "Choose the correct sentence.", answers: ["I have lived here for two years.", "I has lived here for two years.", "I living here for two years."], correct: 0, category: "Grammar" },
+    { question: "What does confident mean?", answers: ["Sure of yourself", "Sleepy", "Hungry"], correct: 0, category: "Vocabulary" },
+    { question: "If I study, I ___ pass.", answers: ["will", "was", "did"], correct: 0, category: "Grammar" }
+  ],
+
+  Advanced: [
+    { question: "The results were ___ significant.", answers: ["highly", "height", "higher"], correct: 0, category: "Vocabulary" },
+    { question: "Which sentence is passive?", answers: ["The teacher explained the lesson.", "The lesson was explained by the teacher.", "The teacher is explaining."], correct: 1, category: "Grammar" },
+    { question: "What does ambiguous mean?", answers: ["More than one possible meaning", "Very simple", "Certain"], correct: 0, category: "Vocabulary" },
+    { question: "Choose correctly.", answers: ["Despite of the rain", "Despite the rain", "Although the rain"], correct: 1, category: "Grammar" },
+    { question: "Had I known, I ___ helped.", answers: ["would have", "will have", "am"], correct: 0, category: "Grammar" }
+  ]
+};
+
+// ==========================================
+// GRAMMAR AND VOCABULARY
+// ==========================================
+
 const grammar = [
-  ["Present Simple","Used for habits and facts.","She plays football every day."],
-  ["Past Simple","Used for completed past actions.","I visited my friend yesterday."],
-  ["Future Simple","Use will + base verb.","I will study tomorrow."],
-  ["Present Continuous","Use am/is/are + verb-ing.","She is reading a book."]
+  ["Present Simple", "Used for habits and facts.", "She plays football every day."],
+  ["Past Simple", "Used for completed past actions.", "I visited my friend yesterday."],
+  ["Future Simple", "Use will + base verb.", "I will study tomorrow."],
+  ["Present Continuous", "Use am/is/are + verb-ing.", "She is reading a book."],
+  ["Present Perfect", "Use has/have + past participle.", "She has finished her homework."],
+  ["Adjectives", "Words that describe people or things.", "The beautiful garden is green."]
 ];
 
 const vocabulary = [
-  ["Happy","Feeling good or pleased"],
-  ["Brave","Ready to face difficulties"],
-  ["Beautiful","Pleasant to look at"],
-  ["Improve","To make something better"],
-  ["Discover","To find something new"],
-  ["Confident","Feeling sure about yourself"],
-  ["Journey","A trip from one place to another"],
-  ["Honest","Always telling the truth"],
-  ["Create","To make something new"],
-  ["Achieve","To successfully reach a goal"]
+  ["Happy", "Feeling good or pleased"],
+  ["Brave", "Ready to face difficulties"],
+  ["Beautiful", "Pleasant to look at"],
+  ["Improve", "To make something better"],
+  ["Discover", "To find something new"],
+  ["Confident", "Feeling sure about yourself"],
+  ["Journey", "A trip from one place to another"],
+  ["Honest", "Always telling the truth"],
+  ["Create", "To make something new"],
+  ["Achieve", "To successfully reach a goal"],
+  ["Ambiguous", "Having more than one possible meaning"],
+  ["Professional", "Related to a job or career"]
 ];
 
-let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+// ==========================================
+// SAVED PROGRESS
+// ==========================================
+
+function loadSavedData() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+let saved = loadSavedData();
+
 let xp = saved.xp || 0;
 let completed = saved.completed || [];
 let streak = saved.streak || 0;
 let quizCount = saved.quizCount || 0;
+let hearts = 5;
+
 let currentCourse = "Beginner";
 let currentQuestions = [];
 let questionIndex = 0;
 let score = 0;
-let hearts = 5;
 let locked = false;
+let quizFinished = false;
 let sentenceIndex = 0;
 
 const sentences = [
@@ -69,24 +120,49 @@ const sentences = [
   "My name is Alex.",
   "I am learning English.",
   "I enjoy speaking English.",
-  "Practice makes progress."
+  "Practice makes progress.",
+  "Could you please help me?",
+  "I would like to improve my English."
 ];
 
+// ==========================================
+// SAVE DATA
+// ==========================================
+
 function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    xp, completed, streak, quizCount,
+  saved = {
+    xp,
+    completed,
+    streak,
+    quizCount,
+    challengeDate: saved.challengeDate || "",
     lastVisit: new Date().toDateString()
-  }));
+  };
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   updateProgress();
 }
 
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  const page = document.getElementById(name);
-  if (page) page.classList.add("active");
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
 
-  document.querySelectorAll(".navbar button").forEach(b => {
-    b.classList.toggle("nav-active", b.getAttribute("onclick") === `showPage('${name}')`);
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(name);
+
+  if (page) {
+    page.classList.add("active");
+  }
+
+  document.querySelectorAll(".navbar button").forEach(button => {
+    button.classList.toggle(
+      "nav-active",
+      button.getAttribute("onclick") === `showPage('${name}')`
+    );
   });
 
   if (name === "courses") showCourses();
@@ -94,74 +170,113 @@ function showPage(name) {
   if (name === "vocabulary") showVocabulary();
   if (name === "progress") updateProgress();
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// ==========================================
 // COURSES
+// ==========================================
 
 function showCourses() {
-  document.getElementById("course-list").innerHTML =
-    Object.keys(levels).map(level => `
-      <div class="course-card">
-        <h3>📚 ${level} English</h3>
-        <p>${levels[level].length} lessons available</p>
-        <button onclick="showUnits('${level}')">Explore ${level}</button>
+  const container = document.getElementById("course-list");
+
+  container.innerHTML = Object.keys(levels).map(level => `
+    <div class="course-card">
+      <div class="course-icon">📚</div>
+      <span class="level-tag">${level}</span>
+      <h3>${level} English</h3>
+      <p>${levels[level].length} lessons available</p>
+      <div class="course-meta">
+        <span>⭐ Learn and earn XP</span>
+        <span>📖 ${levels[level].length} units</span>
       </div>
-    `).join("");
+      <button onclick="showUnits('${level}')">
+        Explore ${level} →
+      </button>
+    </div>
+  `).join("");
 }
 
 function showUnits(level) {
+  if (!levels[level]) return;
+
   currentCourse = level;
 
   document.getElementById("lesson-content").innerHTML = `
     <h1>${level} English</h1>
+    <p class="muted">Choose a lesson to begin learning.</p>
+    <br>
     <div class="unit-list">
-      ${levels[level].map((unit,i) => `
-        <div class="unit-card">
-          <div>
-            <h3>${completed.includes(level+"-"+i) ? "✅" : "📘"} ${unit}</h3>
-            <p>${completed.includes(level+"-"+i) ? "Completed" : "20 XP"}</p>
+      ${levels[level].map((unit, index) => {
+        const key = level + "-" + index;
+        const isCompleted = completed.includes(key);
+
+        return `
+          <div class="unit-card">
+            <div>
+              <h3>${isCompleted ? "✅" : "📘"} ${unit}</h3>
+              <p>${isCompleted ? "Completed" : "Earn 20 XP"}</p>
+            </div>
+            <button onclick="openLesson('${level}',${index})">
+              ${isCompleted ? "Review lesson" : "Start lesson →"}
+            </button>
           </div>
-          <button onclick="openLesson('${level}',${i})">Start lesson</button>
-        </div>
-      `).join("")}
+        `;
+      }).join("")}
     </div>
   `;
+
   showPage("lesson-page");
 }
 
-function openLesson(level,index) {
+function openLesson(level, index) {
   currentCourse = level;
+
   const unit = levels[level][index];
 
   document.getElementById("lesson-content").innerHTML = `
     <h1>${unit}</h1>
+
     <div class="lesson-box">
+      <span class="level-tag">${level}</span>
       <h2>Today's lesson</h2>
-      <p>Practice these useful English sentences.</p>
+
+      <p>Read these useful English sentences and practice saying them aloud.</p>
+
       <div class="lesson-example">
-        <p>Hello! How are you today?</p>
-        <p>My name is Sam.</p>
-        <p>Nice to meet you!</p>
+        <p><strong>Example 1:</strong> Hello! How are you today?</p>
+        <p><strong>Example 2:</strong> My name is Sam.</p>
+        <p><strong>Example 3:</strong> Nice to meet you!</p>
       </div>
-      <button onclick="completeLesson('${level}',${index})">Complete lesson ✓</button>
+
+      <p>Remember to practice speaking clearly and confidently.</p>
+
+      <button onclick="completeLesson('${level}',${index})">
+        Complete lesson ✓
+      </button>
     </div>
   `;
-  showPage("lesson-page");
 }
 
-function completeLesson(level,index) {
-  const key = level+"-"+index;
+function completeLesson(level, index) {
+  const key = level + "-" + index;
+
   if (!completed.includes(key)) {
     completed.push(key);
     xp += 20;
     saveData();
+
+    alert("Great work! You earned 20 XP! 🎉");
+  } else {
+    alert("You have already completed this lesson! ⭐");
   }
-  alert("Great work! +20 XP 🎉");
+
   showUnits(level);
 }
 
+// ==========================================
 // GRAMMAR
+// ==========================================
 
 function showGrammar() {
   document.getElementById("grammar-list").innerHTML =
@@ -174,7 +289,9 @@ function showGrammar() {
     `).join("");
 }
 
+// ==========================================
 // VOCABULARY
+// ==========================================
 
 function showVocabulary() {
   document.getElementById("vocabulary-list").innerHTML =
@@ -186,34 +303,60 @@ function showVocabulary() {
     `).join("");
 }
 
-// SPEAKING
+// ==========================================
+// SPEAKING PRACTICE
+// ==========================================
 
 function nextSentence() {
-  sentenceIndex = (sentenceIndex+1)%sentences.length;
-  document.getElementById("sentence").textContent = sentences[sentenceIndex];
+  sentenceIndex = (sentenceIndex + 1) % sentences.length;
+
+  document.getElementById("sentence").textContent =
+    sentences[sentenceIndex];
 }
 
 function speakSentence() {
   if (!("speechSynthesis" in window)) {
-    alert("Speech is not supported.");
+    alert("Speech is not supported by this browser.");
     return;
   }
+
   const speech = new SpeechSynthesisUtterance(
     document.getElementById("sentence").textContent
   );
+
   speech.lang = "en-US";
-  speechSynthesis.cancel();
-  speechSynthesis.speak(speech);
+  speech.rate = 0.9;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
 }
 
-// QUIZZES
+// ==========================================
+// QUIZ SETUP
+// ==========================================
 
 function startQuiz() {
   const level = document.getElementById("quiz-level").value;
-  currentQuestions = [...questions[level]].sort(() => Math.random()-.5);
+  const category = document.getElementById("quiz-category").value;
+
+  let pool = [...questions[level]];
+
+  if (category !== "All Topics") {
+    pool = pool.filter(q => q.category === category);
+  }
+
+  if (pool.length === 0) {
+    alert("No questions available for this category yet. Try All Topics!");
+    return;
+  }
+
+  currentQuestions = pool.sort(() => Math.random() - 0.5);
+
   questionIndex = 0;
   score = 0;
   hearts = 5;
+  locked = false;
+  quizFinished = false;
 
   document.getElementById("quiz-setup").classList.add("hidden");
   document.getElementById("quiz-finish").classList.add("hidden");
@@ -222,6 +365,10 @@ function startQuiz() {
   renderQuestion();
 }
 
+// ==========================================
+// DISPLAY QUIZ QUESTION
+// ==========================================
+
 function renderQuestion() {
   if (questionIndex >= currentQuestions.length || hearts <= 0) {
     finishQuiz();
@@ -229,71 +376,125 @@ function renderQuestion() {
   }
 
   locked = false;
+
   const q = currentQuestions[questionIndex];
 
   document.getElementById("quiz-number").textContent =
-    `Question ${questionIndex+1} of ${currentQuestions.length}`;
+    `Question ${questionIndex + 1} of ${currentQuestions.length}`;
 
   document.getElementById("quiz-hearts").textContent = hearts;
+
   document.getElementById("question").textContent = q.question;
+
+  document.getElementById("quiz-category-label").textContent =
+    q.category;
+
   document.getElementById("quiz-progress-fill").style.width =
-    (questionIndex/currentQuestions.length*100)+"%";
+    (questionIndex / currentQuestions.length * 100) + "%";
 
   document.getElementById("answers").innerHTML =
-    q.answers.map((answer,i) => `
-      <button onclick="checkAnswer(${i})">${answer}</button>
+    q.answers.map((answer, index) => `
+      <button onclick="checkAnswer(${index})">
+        ${answer}
+      </button>
     `).join("");
 
   document.getElementById("quiz-result").textContent = "";
+
   document.getElementById("next-quiz").disabled = true;
+  document.getElementById("next-quiz").textContent = "Continue →";
 }
+
+// ==========================================
+// CHECK ANSWER
+// ==========================================
 
 function checkAnswer(index) {
   if (locked) return;
+
   locked = true;
 
   const q = currentQuestions[questionIndex];
+
   const buttons = document.querySelectorAll("#answers button");
 
-  buttons.forEach((button,i) => {
+  buttons.forEach((button, i) => {
     button.disabled = true;
-    if (i === q.correct) button.classList.add("correct");
-    if (i === index && i !== q.correct) button.classList.add("wrong");
+
+    if (i === q.correct) {
+      button.classList.add("correct");
+    }
+
+    if (i === index && i !== q.correct) {
+      button.classList.add("wrong");
+    }
   });
 
   if (index === q.correct) {
     score++;
     xp += 10;
-    document.getElementById("quiz-result").textContent = "Correct! +10 XP 🎉";
+
+    document.getElementById("quiz-result").textContent =
+      "Correct! You earned 10 XP! 🎉";
   } else {
     hearts--;
+
     document.getElementById("quiz-result").textContent =
-      "Good try! Correct answer: "+q.answers[q.correct];
+      "Good try! Correct answer: " + q.answers[q.correct];
   }
 
   document.getElementById("quiz-hearts").textContent = hearts;
+
   document.getElementById("next-quiz").disabled = false;
+
   saveData();
 }
+
+// ==========================================
+// NEXT QUESTION
+// ==========================================
 
 function nextQuiz() {
   if (!locked) return;
+
   questionIndex++;
+
   renderQuestion();
 }
 
+// ==========================================
+// FINISH QUIZ
+// ==========================================
+
 function finishQuiz() {
+  if (quizFinished) return;
+
+  quizFinished = true;
   quizCount++;
+
   saveData();
 
   document.getElementById("quiz-play").classList.add("hidden");
-  document.getElementById("quiz-finish").classList.remove("hidden");
 
-  document.getElementById("quiz-finish").innerHTML = `
-    <h2>🎉 Quiz completed!</h2>
+  const finish = document.getElementById("quiz-finish");
+
+  finish.classList.remove("hidden");
+
+  finish.innerHTML = `
+    <div class="round-icon">🏆</div>
+    <h2>Quiz completed!</h2>
+
     <h3>Your score: ${score}/${currentQuestions.length}</h3>
-    <p>You earned ${score*10} XP.</p>
+
+    <p>You earned ${score * 10} XP.</p>
+
+    <p>${score === currentQuestions.length
+      ? "Perfect score! Amazing work! 🌟"
+      : "Keep practicing. You're making progress! 💪"
+    }</p>
+
     <button onclick="resetQuiz()">Try again</button>
+    <button onclick="showPage('courses')">Explore courses</button>
   `;
 }
 
@@ -302,14 +503,22 @@ function resetQuiz() {
   document.getElementById("quiz-setup").classList.remove("hidden");
 }
 
-// PROGRESS
+// ==========================================
+// PROGRESS DASHBOARD
+// ==========================================
 
 function updateProgress() {
-  const total = Object.values(levels).reduce((n,a)=>n+a.length,0);
+  const total = Object.values(levels).reduce(
+    (number, list) => number + list.length, 0
+  );
+
   const count = completed.length;
+
+  const percentage = Math.min(100, count / total * 100);
 
   document.getElementById("home-xp").textContent = xp;
   document.getElementById("home-lessons").textContent = count;
+  document.getElementById("home-hearts").textContent = hearts;
   document.getElementById("streak-count").textContent = streak;
 
   document.getElementById("lesson-count").textContent = count;
@@ -318,68 +527,94 @@ function updateProgress() {
   document.getElementById("progress-streak").textContent = streak;
 
   document.getElementById("progress-bar").style.width =
-    Math.min(100,count/total*100)+"%";
+    percentage + "%";
 
   document.getElementById("progress-text").textContent =
-    Math.round(count/total*100)+"% of lessons completed";
+    Math.round(percentage) + "% of lessons completed";
 }
+
+// ==========================================
+// DAILY CHALLENGE
+// ==========================================
 
 function completeChallenge() {
   const today = new Date().toDateString();
 
   if (saved.challengeDate === today) {
     document.getElementById("challenge-result").textContent =
-      "You already claimed today's challenge!";
+      "You already claimed today's challenge! ⭐";
     return;
   }
 
   xp += 15;
   saved.challengeDate = today;
+
   saveData();
 
   document.getElementById("challenge-result").textContent =
-    "Challenge completed! +15 XP ⭐";
+    "Challenge completed! You earned 15 XP! 🎉";
 }
 
+// ==========================================
+// RESET PROGRESS
+// ==========================================
+
 function resetProgress() {
-  if (!confirm("Reset all your progress?")) return;
+  if (!confirm("Are you sure you want to reset all your progress?")) {
+    return;
+  }
 
   localStorage.removeItem(STORAGE_KEY);
+
   xp = 0;
   completed = [];
   streak = 0;
   quizCount = 0;
+  hearts = 5;
   saved = {};
+
   saveData();
+
+  document.getElementById("challenge-result").textContent = "";
+
   showPage("home");
 }
 
-// START
+// ==========================================
+// INITIALIZE ACADEMY
+// ==========================================
 
 function initializeAcademy() {
   const categories = [
-    "Multiple Choice","True or False","Writing",
-    "Fill in the Blanks","Vocabulary","Grammar",
-    "Sentence Correction","Reading Comprehension","Word Matching"
+    "All Topics",
+    "Grammar",
+    "Vocabulary",
+    "Everyday English"
   ];
 
   document.getElementById("quiz-category").innerHTML =
-    categories.map(c=>`<option>${c}</option>`).join("");
+    categories.map(category => `
+      <option value="${category}">${category}</option>
+    `).join("");
 
   const today = new Date().toDateString();
-  const yesterday = new Date(Date.now()-86400000).toDateString();
+
+  const yesterday = new Date(
+    Date.now() - 86400000
+  ).toDateString();
 
   if (saved.lastVisit !== today) {
-    streak = saved.lastVisit === yesterday ? streak+1 : 1;
-    saveData();
+    streak = saved.lastVisit === yesterday ? streak + 1 : 1;
   }
+
+  saveData();
 
   showCourses();
   showGrammar();
   showVocabulary();
   updateProgress();
 
-  console.log("Speak Up Academy loaded!");
+  console.log("Speak Up Academy loaded successfully!");
 }
 
-document.addEventListener("DOMContentLoaded",initializeAcademy);
+document.addEventListener("DOMContentLoaded", initializeAcademy);
