@@ -1,46 +1,511 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Speak Up Academy</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak Up Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5ff;
+    color: #20243a;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #15182b;
+    color: white;
+}
+
+header {
+    background: #5146d9;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+}
+
+button, select {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button {
+    background: #5146d9;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    color: #20243a;
+    padding: 22px;
+    border-radius: 15px;
+    margin: 15px 0;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.dark .card {
+    background: #252943;
+    color: white;
+}
+
+.lesson {
+    display: none;
+}
+
+.lesson.active {
+    display: block;
+}
+
+.level-button {
+    width: 100%;
+    margin: 7px 0;
+    text-align: left;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat {
+    background: #e9e8ff;
+    color: #28205e;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    flex: 1;
+}
+
+.dark .stat {
+    background: #36345c;
+    color: white;
+}
+
+.answer {
+    display: block;
+    margin: 10px 0;
+    width: 100%;
+    text-align: left;
+}
+
+.correct {
+    background: #16834b;
+}
+
+.wrong {
+    background: #bd4141;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+}
+</style>
 </head>
+
 <body>
 
 <header>
     <h1>🎓 Speak Up Academy</h1>
-    <p>Learn English. Speak with confidence.</p>
+    <p>Learn English. Speak with confidence!</p>
 </header>
 
-<main>
-    <section>
-        <h2>Welcome!</h2>
-        <p>Start learning English today.</p>
-        <button id="welcomeBtn">Welcome</button>
-    </section>
+<nav>
+    <button onclick="showHome()">🏠 Home</button>
+    <button onclick="showLevels()">📚 Lessons</button>
+    <button onclick="toggleTheme()">🌙 / ☀️ Theme</button>
+</nav>
 
-    <section>
-        <h2>Choose Your Level</h2>
-        <button class="levelBtn" data-level="Beginner">Beginner</button>
-        <button class="levelBtn" data-level="Intermediate">Intermediate</button>
-        <button class="levelBtn" data-level="Advanced">Advanced</button>
-    </section>
+<div class="container">
 
-    <section>
-        <h2 id="lessonTitle">Your Lessons</h2>
-        <div id="lessons"></div>
-    </section>
+<section id="home">
+    <div class="card">
+        <h2>Welcome to Speak Up Academy! 👋</h2>
+        <p>Your English learning journey starts here.</p>
+        <button onclick="welcomeMessage()">Say Hello 👋</button>
+        <button onclick="showLevels()">Start Learning 🚀</button>
+    </div>
 
-    <section>
-        <h2>My Progress</h2>
-        <p>Points: <span id="points">0</span></p>
-        <p>Completed: <span id="completed">0</span></p>
-    </section>
+    <div class="card">
+        <h2>📊 Your Progress</h2>
+        <div class="stats">
+            <div class="stat">
+                <h2 id="points">0</h2>
+                <p>⭐ Points</p>
+            </div>
+            <div class="stat">
+                <h2 id="completed">0</h2>
+                <p>✅ Completed</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <button id="themeBtn">🌙 Night Mode</button>
-</main>
+<section id="levels" style="display:none">
+    <div class="card">
+        <h2>Choose Your Level 📚</h2>
+        <button class="level-button" onclick="showLessons('beginner')">
+            🟢 Beginner
+        </button>
+        <button class="level-button" onclick="showLessons('intermediate')">
+            🟡 Intermediate
+        </button>
+        <button class="level-button" onclick="showLessons('advanced')">
+            🔴 Advanced
+        </button>
+    </div>
+</section>
 
-<script src="script.js"></script>
+<section id="lessonList" style="display:none">
+    <div class="card">
+        <h2 id="levelTitle">Lessons</h2>
+        <div id="lessonButtons"></div>
+        <button onclick="showLevels()">⬅ Back to Levels</button>
+    </div>
+</section>
+
+<section id="lessonPage" style="display:none">
+    <div class="card">
+        <h2 id="lessonTitle"></h2>
+        <div id="lessonContent"></div>
+        <button onclick="completeCurrentLesson()">✅ Complete Lesson</button>
+        <button onclick="showLessons(currentLevel)">⬅ Back</button>
+    </div>
+</section>
+
+<section id="quizResult" style="display:none">
+    <div class="card">
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <button onclick="showHome()">🏠 Home</button>
+    </div>
+</section>
+
+<div class="card">
+    <h3>⚙️ Settings</h3>
+    <button onclick="resetProgress()">🔄 Reset Progress</button>
+</div>
+
+</div>
+
+<footer>
+    <p>🎓 Speak Up Academy | Learn Every Day!</p>
+</footer>
+
+<script>
+const STORAGE_KEY = "speakUpAcademyProgress";
+
+let progress = {
+    completed: [],
+    points: 0,
+    theme: "light"
+};
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) progress = {...progress, ...saved};
+} catch(e) {
+    console.log("Progress could not load.");
+}
+
+const lessons = {
+    beginner: [
+        {
+            title: "Greetings and Introductions",
+            content: "Hello! My name is Alex. Nice to meet you!",
+            question: "Which greeting is appropriate when meeting someone?",
+            answers: ["Good morning!", "Go away!", "Never mind."],
+            correct: 0
+        },
+        {
+            title: "Everyday English",
+            content: "Useful expressions: Please, Thank you, Excuse me.",
+            question: "What do you say when someone helps you?",
+            answers: ["Goodbye", "Thank you", "Maybe"],
+            correct: 1
+        },
+        {
+            title: "Numbers and Time",
+            content: "Learn numbers and how to tell the time.",
+            question: "What comes after twenty?",
+            answers: ["Nineteen", "Thirty", "Twenty-one"],
+            correct: 2
+        }
+    ],
+
+    intermediate: [
+        {
+            title: "Building Sentences",
+            content: "A sentence usually contains a subject and a verb.",
+            question: "Choose the correct sentence.",
+            answers: [
+                "She goes to school.",
+                "She go school.",
+                "School she going."
+            ],
+            correct: 0
+        },
+        {
+            title: "Past Tense",
+            content: "Use past tense to describe completed actions.",
+            question: "What is the past tense of go?",
+            answers: ["Going", "Went", "Goes"],
+            correct: 1
+        },
+        {
+            title: "Vocabulary",
+            content: "Expand your vocabulary by learning new words.",
+            question: "What does enormous mean?",
+            answers: ["Very small", "Very large", "Very quiet"],
+            correct: 1
+        }
+    ],
+
+    advanced: [
+        {
+            title: "Professional English",
+            content: "Practice formal communication in professional situations.",
+            question: "Which phrase is more formal?",
+            answers: [
+                "Send it now.",
+                "Could you please send it?",
+                "Give me that."
+            ],
+            correct: 1
+        },
+        {
+            title: "Critical Thinking",
+            content: "Use clear reasoning to explain your ideas.",
+            question: "What supports an argument?",
+            answers: ["Evidence", "Guessing", "Changing topics"],
+            correct: 0
+        },
+        {
+            title: "Advanced Grammar",
+            content: "Practice complex sentence structures.",
+            question: "Choose the correct option.",
+            answers: [
+                "If I had known, I would have helped.",
+                "If I know, I helped yesterday.",
+                "If I knew, I will helping."
+            ],
+            correct: 0
+        }
+    ]
+};
+
+let currentLevel = "beginner";
+let currentLesson = 0;
+
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function updateProgress() {
+    document.getElementById("points").textContent = progress.points;
+    document.getElementById("completed").textContent =
+        progress.completed.length;
+}
+
+function hideSections() {
+    ["home","levels","lessonList","lessonPage","quizResult"]
+    .forEach(id => {
+        document.getElementById(id).style.display = "none";
+    });
+}
+
+function showHome() {
+    hideSections();
+    document.getElementById("home").style.display = "block";
+    updateProgress();
+}
+
+function showLevels() {
+    hideSections();
+    document.getElementById("levels").style.display = "block";
+}
+
+function welcomeMessage() {
+    alert("Welcome to Speak Up Academy! 🎓");
+}
+
+function showLessons(level) {
+    currentLevel = level;
+
+    hideSections();
+    document.getElementById("lessonList").style.display = "block";
+
+    document.getElementById("levelTitle").textContent =
+        level.charAt(0).toUpperCase() + level.slice(1) + " Lessons";
+
+    const list = document.getElementById("lessonButtons");
+    list.innerHTML = "";
+
+    lessons[level].forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.className = "level-button";
+
+        const key = level + "-" + index;
+        const done = progress.completed.includes(key);
+
+        button.textContent =
+            (done ? "✅ " : "📖 ") + lesson.title;
+
+        button.onclick = () => openLesson(index);
+
+        list.appendChild(button);
+    });
+}
+
+function openLesson(index) {
+    currentLesson = index;
+
+    const lesson = lessons[currentLevel][index];
+
+    hideSections();
+    document.getElementById("lessonPage").style.display = "block";
+
+    document.getElementById("lessonTitle").textContent = lesson.title;
+
+    const content = document.getElementById("lessonContent");
+
+    content.innerHTML = "";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = lesson.content;
+    content.appendChild(paragraph);
+
+    const question = document.createElement("h3");
+    question.textContent = lesson.question;
+    content.appendChild(question);
+
+    lesson.answers.forEach((answer, i) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(i);
+
+        content.appendChild(button);
+    });
+}
+
+let answered = false;
+
+function checkAnswer(choice) {
+    const lesson = lessons[currentLevel][currentLesson];
+
+    if (answered) return;
+
+    answered = true;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === lesson.correct) {
+            button.classList.add("correct");
+        } else if (i === choice) {
+            button.classList.add("wrong");
+        }
+    });
+
+    const message = document.createElement("p");
+
+    if (choice === lesson.correct) {
+        message.textContent = "Correct! Excellent work! 🎉";
+    } else {
+        message.textContent = "Not quite! The correct answer is highlighted.";
+    }
+
+    document.getElementById("lessonContent").appendChild(message);
+}
+
+function completeCurrentLesson() {
+    const key = currentLevel + "-" + currentLesson;
+
+    if (!progress.completed.includes(key)) {
+        progress.completed.push(key);
+        progress.points += 10;
+        saveProgress();
+        alert("Lesson completed! +10 points 🎉");
+    } else {
+        alert("You already completed this lesson!");
+    }
+
+    answered = false;
+    updateProgress();
+    showLessons(currentLevel);
+}
+
+function toggleTheme() {
+    progress.theme =
+        progress.theme === "light" ? "dark" : "light";
+
+    document.body.classList.toggle(
+        "dark",
+        progress.theme === "dark"
+    );
+
+    saveProgress();
+}
+
+function resetProgress() {
+    if (confirm("Reset all your learning progress?")) {
+        progress.completed = [];
+        progress.points = 0;
+
+        saveProgress();
+        updateProgress();
+        showHome();
+
+        alert("Your progress has been reset!");
+    }
+}
+
+document.body.classList.toggle(
+    "dark",
+    progress.theme === "dark"
+);
+
+updateProgress();
+showHome();
+</script>
+
 </body>
 </html>
