@@ -1,276 +1,58 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Speak Up Academy</title>
-<meta name="google-site-verification" content="qlBLfeNJgogigwdYJc6nb_csuDtFB99y5rGi_wDP2eM" />
+<title>Speak Up Academy | Learn English Online</title>
+<meta name="description" content="Learn English with beginner, intermediate and advanced lessons, Haitian Creole support, grammar, vocabulary, speaking practice and quizzes.">
+<meta name="google-site-verification" content="qlBLfeNJgogigwdYJc6nb_csuDtFB99y5rGi_wDP2eM">
 <style>
-:root{
---bg:#f5f7ff;--panel:#fff;--text:#17213b;--muted:#68738d;
---brand:#6558e8;--brand2:#8b7fff;--line:#e6e9f3;
---green:#20b879;--red:#e45c69;--shadow:0 8px 25px rgba(30,40,80,.08)
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-body.dark{--bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#aab4c5;--line:#374151;--shadow:0 8px 25px #0003}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;background:var(--brand);color:white;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);margin:7px 0}
-textarea{min-height:100px;resize:vertical}
-h1,h2,h3{margin-top:0}
-p{line-height:1.6}
-.small{font-size:13px;color:var(--muted)}
-.hidden{display:none!important}
-.screen{max-width:1100px;margin:auto;padding:24px}
-.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
-.center{text-align:center}
-.brand{color:var(--brand)}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.progress{height:10px;background:var(--line);border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--green);width:0}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-nav button{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line)}
-nav button.active{background:var(--brand);color:white}
-header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding:12px 20px}
-header .inside{max-width:1100px;margin:auto}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat strong{display:block;font-size:23px;margin-top:5px}
-.primary{background:var(--brand)}
-.secondary{background:var(--line);color:var(--text)}
-.success{background:var(--green)}
-.danger{background:var(--red)}
-.choice{display:block;width:100%;text-align:left;margin:9px 0;background:var(--panel);color:var(--text);border:2px solid var(--line)}
-.choice.selected{border-color:var(--brand)}
-.choice.correct{border-color:var(--green);background:#20b87918}
-.choice.wrong{border-color:var(--red);background:#e45c6918}
-.word{display:inline-block;margin:5px;padding:10px 14px;background:var(--line);color:var(--text);border-radius:9px}
-.feedback{padding:12px;border-radius:10px;margin:12px 0;background:var(--line)}
-footer{text-align:center;padding:25px;color:var(--muted)}
+:root{--bg:#f5f7ff;--panel:#fff;--text:#17213b;--muted:#68738d;--brand:#6558e8;--line:#e6e9f3;--green:#20b879;--red:#e45c69;--shadow:0 8px 25px #1e285014}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}body.dark{--bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#aab4c5;--line:#374151;--shadow:0 8px 25px #0003}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 17px;background:var(--brand);color:white;font-weight:bold}button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);margin:7px 0}textarea{min-height:110px;resize:vertical}
+h1,h2,h3{margin-top:0}p{line-height:1.6}.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}.screen{max-width:1100px;margin:auto;padding:24px}.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}.center{text-align:center}.brand{color:var(--brand)}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.progress{height:10px;background:var(--line);border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}nav button{white-space:nowrap;background:var(--panel);color:var(--text);border:1px solid var(--line)}nav button.active{background:var(--brand);color:white}header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding:12px 20px}header .inside{max-width:1100px;margin:auto}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.stat strong{display:block;font-size:23px;margin-top:5px}.secondary{background:var(--line);color:var(--text)}.success{background:var(--green)}.danger{background:var(--red)}.choice{display:block;width:100%;text-align:left;margin:9px 0;background:var(--panel);color:var(--text);border:2px solid var(--line)}.choice.selected{border-color:var(--brand)}.choice.correct{border-color:var(--green);background:#20b87918}.choice.wrong{border-color:var(--red);background:#e45c6918}.word{display:inline-block;margin:5px;padding:10px 14px;background:var(--line);color:var(--text);border-radius:9px}footer{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:600px){.screen{padding:14px}header{padding:10px}.row>*{min-width:100%}}
 </style>
 </head>
 <body>
-
-<section id="welcome" class="screen center">
-<div style="padding-top:9vh">
-<h1 class="brand" style="font-size:42px">🎓 Speak Up Academy</h1>
-<h2>Learn English. Speak with confidence.</h2>
-<p>Aprann anglè. Pale avèk konfyans.</p>
+<section id="welcome" class="screen center"><div style="padding-top:9vh">
+<h1 class="brand" style="font-size:42px">🎓 Speak Up Academy</h1><h2>Learn English. Speak with confidence.</h2><p>Aprann anglè. Pale avèk konfyans.</p>
 <p>Practice English step by step with lessons, games, speaking challenges, and quizzes.</p>
-<div class="panel" style="max-width:420px;margin:25px auto;text-align:left">
-<h3>Create your learner profile / Kreye pwofil ou</h3>
-<label>Your name / Non ou</label>
-<input id="userName" placeholder="Enter your name / Antre non ou">
-<label>Your age / Laj ou</label>
-<input id="userAge" type="number" min="5" max="100" placeholder="Enter your age / Antre laj ou">
-<button style="width:100%" onclick="startAcademy()">Get Started / Kòmanse 🚀</button>
-</div>
-</div>
-</section>
-
+<div class="panel" style="max-width:420px;margin:25px auto;text-align:left"><h3>Create your learner profile / Kreye pwofil ou</h3>
+<label>Your name / Non ou</label><input id="userName" placeholder="Enter your name / Antre non ou">
+<label>Your age / Laj ou</label><input id="userAge" type="number" min="5" max="100" placeholder="Enter your age / Antre laj ou">
+<button style="width:100%" onclick="startAcademy()">Get Started / Kòmanse 🚀</button></div></div></section>
 <section id="academy" class="hidden">
-<header>
-<div class="inside">
-<div class="row">
-<div><h2 class="brand" style="margin:0">🎓 Speak Up Academy</h2><span class="small" id="welcomeName"></span></div>
-<div class="row" style="flex:0 0 auto">
-<span>⭐ <b id="headerXP">0</b></span>
-<span>❤️ <b id="headerHearts">5</b></span>
-<span>🔥 <b id="headerStreak">0</b></span>
-</div>
-</div>
-<nav id="navigation">
-<button class="active" onclick="showPage('home',this)">Home</button>
-<button onclick="showPage('courses',this)">Courses</button>
-<button onclick="showPage('training',this)">🎮 Training</button>
-<button onclick="showPage('speaking',this)">Speaking</button>
-<button onclick="showPage('grammar',this)">Grammar</button>
-<button onclick="showPage('vocabulary',this)">Vocabulary</button>
-<button onclick="showPage('quizzes',this)">Quizzes</button>
-<button onclick="showPage('progress',this)">Progress</button>
-<button onclick="showPage('settings',this)">Settings</button>
-<button onclick="toggleTheme()">🌙</button>
-</nav>
-</div>
-</header>
-
+<header><div class="inside"><div class="row"><div><h2 class="brand" style="margin:0">🎓 Speak Up Academy</h2><span class="small" id="welcomeName"></span></div><div class="row" style="flex:0 0 auto"><span>⭐ <b id="headerXP">0</b></span><span>❤️ <b id="headerHearts">5</b></span><span>🔥 <b id="headerStreak">0</b></span></div></div>
+<nav id="navigation"><button class="active" onclick="showPage('home',this)">Home</button><button onclick="showPage('courses',this)">Courses</button><button onclick="showPage('training',this)">🎮 Training</button><button onclick="showPage('speaking',this)">Speaking</button><button onclick="showPage('grammar',this)">Grammar</button><button onclick="showPage('vocabulary',this)">Vocabulary</button><button onclick="showPage('quizzes',this)">Quizzes</button><button onclick="showPage('progress',this)">Progress</button><button onclick="showPage('settings',this)">Settings</button><button onclick="toggleTheme()">🌙</button></nav></div></header>
 <main class="screen">
-
-<section id="home" class="page">
-<div class="panel">
-<h1 id="homeGreeting">Welcome!</h1>
-<p>Every new word brings you closer to speaking English confidently.</p>
-<p>Chak nouvo mo fè ou vin pi pre pale anglè avèk konfyans.</p>
-<div class="grid">
-<div class="stat">⭐ Total XP<strong id="homeXP">0</strong></div>
-<div class="stat">🔥 Daily streak<strong id="homeStreak">0 days</strong></div>
-<div class="stat">❤️ Hearts<strong id="homeHearts">5</strong></div>
-<div class="stat">📚 Lessons completed<strong id="homeLessons">0</strong></div>
-</div>
-</div>
-<div class="panel">
-<h2>Continue learning / Kontinye aprann</h2>
-<div class="grid">
-<button onclick="showPage('courses')">📚 Explore Courses</button>
-<button onclick="showPage('training')">🎮 Learning Games</button>
-<button onclick="showPage('speaking')">🎤 Speaking Practice</button>
-<button onclick="showPage('quizzes')">📝 Take a Quiz</button>
-</div>
-</div>
-<div class="panel">
-<h2>Daily goal / Objektif chak jou</h2>
-<p id="dailyMessage">Complete a lesson or practice game today!</p>
-<div class="progress"><span id="dailyProgress"></span></div>
-</div>
-</section>
-
-<section id="courses" class="page hidden">
-<h1>📚 English Courses / Kou anglè</h1>
-<p>Choose your level and complete the lessons.</p>
-<div id="courseLevels"></div>
-</section>
-
-<section id="lesson" class="page hidden">
-<button class="secondary" onclick="showPage('courses')">← Back to Courses / Retounen</button>
-<div id="lessonContent" class="panel"></div>
-</section>
-
-<section id="training" class="page hidden">
-<h1>🎮 Interactive English Training</h1>
-<p>Aprann avèk aktivite koute, matche, konstwi fraz, ak pale.</p>
-<div class="grid">
-<div class="card">
-<h2>🎧 Listening Challenge</h2>
-<p>Listen to a random English word and choose its correct Haitian Creole meaning.</p>
-<p>Koute yon mo anglè epi chwazi bon siyifikasyon li an kreyòl.</p>
-<button onclick="startListeningGame()">Start Listening / Kòmanse</button>
-</div>
-<div class="card">
-<h2>🧩 Word Matching</h2>
-<p>Match English words with their Haitian Creole meanings.</p>
-<button onclick="startMatchingGame()">Start Matching</button>
-</div>
-<div class="card">
-<h2>📝 Sentence Builder</h2>
-<p>Put the words in the correct order.</p>
-<button onclick="startSentenceGame()">Start Sentence Builder</button>
-</div>
-<div class="card">
-<h2>🎤 Speaking Challenge</h2>
-<p>Practice saying English sentences.</p>
-<button onclick="showPage('speaking')">Start Speaking</button>
-</div>
-</div>
-<div id="gameArea"></div>
-</section>
-
-<section id="speaking" class="page hidden">
-<h1>🎤 Speaking Practice / Pratik Pale</h1>
-<div class="panel">
-<h3>Practice this sentence / Pratike fraz sa a</h3>
-<p id="speakingSentence" style="font-size:23px">I would like to share my opinion.</p>
-<div class="row">
-<button onclick="speakSentence()">🔊 Listen / Koute</button>
-<button class="secondary" onclick="newSpeakingSentence()">New Sentence / Nouvo fraz</button>
-<button class="success" onclick="startSpeechRecognition()">🎙️ Speak Now / Pale Kounye a</button>
-</div>
-<p id="speechStatus" class="small">Press Speak Now and say the sentence.</p>
-<div class="panel">
-<h3>Haitian Creole Translation / Tradiksyon kreyòl</h3>
-<p id="speakingCreole">Mwen ta renmen pataje opinyon mwen.</p>
-</div>
-<p class="small">Speech recognition depends on your browser and microphone permissions.</p>
-</div>
-</section>
-
-<section id="grammar" class="page hidden">
-<h1>📖 Grammar Library / Bibliyotèk Gramè</h1>
-<div id="grammarList"></div>
-</section>
-
-<section id="vocabulary" class="page hidden">
-<h1>📚 Vocabulary Builder / Vokabilè</h1>
-<p>Learn useful English words and their Haitian Creole translations.</p>
-<div id="vocabularyList" class="grid"></div>
-</section>
-
-<section id="quizzes" class="page hidden">
-<h1>📝 Quiz Center / Sant Egzamen</h1>
-<div class="panel">
-<label>Choose a category / Chwazi yon kategori</label>
-<select id="quizCategory">
-<option>All</option><option>Vocabulary</option><option>Grammar</option><option>Sentences</option>
-</select>
-<label>Number of questions / Kantite kesyon</label>
-<select id="quizCount"><option>5</option><option>10</option></select>
-<button onclick="startQuiz()">Start Quiz / Kòmanse</button>
-</div>
-<div id="quizArea"></div>
-</section>
-
-<section id="progress" class="page hidden">
-<h1>🏆 Your Progress / Pwogrè Ou</h1>
-<div class="grid">
-<div class="stat">⭐ Experience<strong id="progressXP">0</strong></div>
-<div class="stat">📚 Lessons<strong id="progressLessons">0</strong></div>
-<div class="stat">🎮 Games<strong id="progressGames">0</strong></div>
-<div class="stat">🔥 Streak<strong id="progressStreak">0</strong></div>
-</div>
-<div class="panel">
-<h2>Achievements / Rekonpans</h2>
-<div id="achievements" class="grid"></div>
-</div>
-<div class="panel">
-<h2>Level progress / Pwogrè nivo</h2>
-<div id="levelProgress"></div>
-</div>
-</section>
-
-<section id="settings" class="page hidden">
-<h1>⚙️ Settings / Paramèt</h1>
-<div class="panel">
-<h2>Appearance / Aparans</h2>
-<button onclick="toggleTheme()">Switch Light / Dark Mode</button>
-</div>
-<div class="panel">
-<h2>About Us / Konsènan Nou</h2>
-<p>Speak Up Academy helps learners improve their English through lessons, vocabulary, grammar, listening, speaking, and interactive practice.</p>
-<p>Nou ede moun aprann anglè atravè leson, vokabilè, gramè, koute, pale, ak aktivite pratik.</p>
-</div>
-<div class="panel">
-<h2>Reset progress / Reyajiste pwogrè</h2>
-<p>This will erase saved learning progress on this device.</p>
-<button class="danger" onclick="resetProgress()">Reset Progress</button>
-</div>
-</section>
-
-</main>
-<footer>Speak Up Academy • Learn something new every day 💜</footer>
-</section>
-
+<section id="home" class="page"><div class="panel"><h1 id="homeGreeting">Welcome!</h1><p>Every new word brings you closer to speaking English confidently.</p><p>Chak nouvo mo fè ou vin pi pre pale anglè avèk konfyans.</p>
+<div class="grid"><div class="stat">⭐ Total XP<strong id="homeXP">0</strong></div><div class="stat">🔥 Daily streak<strong id="homeStreak">0 days</strong></div><div class="stat">❤️ Hearts<strong id="homeHearts">5</strong></div><div class="stat">📚 Lessons completed<strong id="homeLessons">0</strong></div></div></div>
+<div class="panel"><h2>Continue learning / Kontinye aprann</h2><div class="grid"><button onclick="showPage('courses')">📚 Explore Courses</button><button onclick="showPage('training')">🎮 Learning Games</button><button onclick="showPage('speaking')">🎤 Speaking Practice</button><button onclick="showPage('quizzes')">📝 Take a Quiz</button></div></div>
+<div class="panel"><h2>Daily goal / Objektif chak jou</h2><p id="dailyMessage">Complete a lesson or practice game today!</p><div class="progress"><span id="dailyProgress"></span></div></div></section>
+<section id="courses" class="page hidden"><h1>📚 English Courses / Kou anglè</h1><p>Choose your level and complete the lessons.</p><div id="courseLevels"></div></section>
+<section id="lesson" class="page hidden"><button class="secondary" onclick="showPage('courses')">← Back to Courses / Retounen</button><div id="lessonContent" class="panel"></div></section>
+<section id="training" class="page hidden"><h1>🎮 Interactive English Training</h1><p>Aprann avèk aktivite koute, matche, konstwi fraz, ak pale.</p><div class="grid">
+<div class="card"><h2>🎧 Listening Challenge</h2><p>Listen to an English word and choose its Haitian Creole meaning.</p><button onclick="startListeningGame()">Start Listening / Kòmanse</button></div>
+<div class="card"><h2>🧩 Word Matching</h2><p>Match English words with their Haitian Creole meanings.</p><button onclick="startMatchingGame()">Start Matching</button></div>
+<div class="card"><h2>📝 Sentence Builder</h2><p>Put the words in the correct order.</p><button onclick="startSentenceGame()">Start Sentence Builder</button></div>
+<div class="card"><h2>🎤 Speaking Challenge</h2><p>Practice saying English sentences.</p><button onclick="showPage('speaking')">Start Speaking</button></div></div><div id="gameArea"></div></section>
+<section id="speaking" class="page hidden"><h1>🎤 Speaking Practice / Pratik Pale</h1><div class="panel"><h3>Practice this sentence / Pratike fraz sa a</h3><p id="speakingSentence" style="font-size:23px">I would like to share my opinion.</p><div class="row"><button onclick="speakSentence()">🔊 Listen / Koute</button><button class="secondary" onclick="newSpeakingSentence()">New Sentence / Nouvo fraz</button><button class="success" onclick="startSpeechRecognition()">🎙️ Speak Now / Pale Kounye a</button></div><p id="speechStatus" class="small">Press Speak Now and say the sentence.</p><div class="panel"><h3>Haitian Creole Translation / Tradiksyon kreyòl</h3><p id="speakingCreole">Mwen ta renmen pataje opinyon mwen.</p></div><p class="small">Speech recognition depends on your browser and microphone permissions.</p></div></section>
+<section id="grammar" class="page hidden"><h1>📖 Grammar Library / Bibliyotèk Gramè</h1><div id="grammarList"></div></section>
+<section id="vocabulary" class="page hidden"><h1>📚 Vocabulary Builder / Vokabilè</h1><p>Learn useful English words and their Haitian Creole translations.</p><input id="vocabSearch" placeholder="Search vocabulary / Chèche mo..." oninput="renderVocabulary()"><div id="vocabularyList" class="grid"></div></section>
+<section id="quizzes" class="page hidden"><h1>📝 Quiz Center / Sant Egzamen</h1><div class="panel"><label>Choose a category / Chwazi yon kategori</label><select id="quizCategory"><option>All</option><option>Vocabulary</option><option>Grammar</option><option>Sentences</option></select><label>Number of questions / Kantite kesyon</label><select id="quizCount"><option>5</option><option>10</option><option>20</option></select><button onclick="startQuiz()">Start Quiz / Kòmanse</button></div><div id="quizArea"></div></section>
+<section id="progress" class="page hidden"><h1>🏆 Your Progress / Pwogrè Ou</h1><div class="grid"><div class="stat">⭐ Experience<strong id="progressXP">0</strong></div><div class="stat">📚 Lessons<strong id="progressLessons">0</strong></div><div class="stat">🎮 Games<strong id="progressGames">0</strong></div><div class="stat">🔥 Streak<strong id="progressStreak">0</strong></div></div><div class="panel"><h2>Achievements / Rekonpans</h2><div id="achievements" class="grid"></div></div><div class="panel"><h2>Level progress / Pwogrè nivo</h2><div id="levelProgress"></div></div></section>
+<section id="settings" class="page hidden"><h1>⚙️ Settings / Paramèt</h1><div class="panel"><h2>Appearance / Aparans</h2><button onclick="toggleTheme()">Switch Light / Dark Mode</button></div><div class="panel"><h2>About Us / Konsènan Nou</h2><p>Speak Up Academy helps learners improve English through lessons, vocabulary, grammar, listening, speaking, and interactive practice.</p><p>Nou ede moun aprann anglè atravè leson, vokabilè, gramè, koute, pale, ak aktivite pratik.</p></div><div class="panel"><h2>Reset progress / Reyajiste pwogrè</h2><p>This will erase saved learning progress on this device.</p><button class="danger" onclick="resetProgress()">Reset Progress</button></div></section>
+</main><footer>Speak Up Academy • Learn something new every day 💜</footer></section>
 <script>
-const defaultState={
-name:"",age:"",xp:0,hearts:5,streak:0,lastDay:"",
-completed:[],games:0,gameCorrect:0,theme:"light",quizBest:0
-};
-let state={...defaultState};
-let currentLesson=null;
-let lessonStep=0;
-let lessonAnswers={};
-let quizQuestions=[],quizIndex=0,quizScore=0;
-let selectedWords=[];
-let currentGame=null;
-let gameAnswered=false;
-
+const defaultState={name:"",age:"",xp:0,hearts:5,streak:0,lastDay:"",completed:[],games:0,gameCorrect:0,theme:"light",quizBest:0,speakingDone:false,quizCount:0};
+let state={...defaultState},currentLesson=null,lessonStep=0,lessonAnswers={},quizQuestions=[],quizIndex=0,quizScore=0,selectedWords=[],currentGame=null,gameAnswered=false;
 const lessons=[
-{level:"Beginner",title:"Greetings and Introductions",topic:"Learn how to greet people and introduce yourself.",explanation:"Use greetings when meeting someone. You can introduce yourself by saying your name.",creole:"Sèvi ak bonjou lè w ap rankontre yon moun. Ou ka prezante tèt ou lè w di non ou.",example:"Hello! My name is Alex. Nice to meet you.",exampleHT:"Bonjou! Non mwen se Alex. Mwen kontan rankontre ou.",practice:"Write a short introduction about yourself.",practiceHT:"Ekri yon ti prezantasyon sou tèt ou.",challenge:"Write a conversation between two people meeting for the first time.",challengeHT:"Ekri yon konvèsasyon ant de moun k ap rankontre pou premye fwa."},
+{level:"Beginner",title:"Greetings and Introductions",topic:"Learn how to greet people and introduce yourself.",explanation:"Use greetings when meeting people. Introduce yourself by saying your name.",creole:"Sèvi ak bonjou lè w ap rankontre yon moun. Ou ka prezante tèt ou lè w di non ou.",example:"Hello! My name is Alex. Nice to meet you.",exampleHT:"Bonjou! Non mwen se Alex. Mwen kontan rankontre ou.",practice:"Write a short introduction about yourself.",practiceHT:"Ekri yon ti prezantasyon sou tèt ou.",challenge:"Write a conversation between two people meeting for the first time.",challengeHT:"Ekri yon konvèsasyon ant de moun k ap rankontre pou premye fwa."},
 {level:"Beginner",title:"Alphabet and Spelling",topic:"Learn the English alphabet and how to spell simple words.",explanation:"English has 26 letters. Practice saying each letter clearly.",creole:"Alfabè anglè a gen 26 lèt. Pratike pwononse chak lèt byen klè.",example:"A, B, C. The word CAT is spelled C-A-T.",exampleHT:"A, B, C. Mo CAT ekri C-A-T.",practice:"Write five English words and spell them.",practiceHT:"Ekri senk mo anglè epi eple yo.",challenge:"Introduce yourself and spell your first name.",challengeHT:"Prezante tèt ou epi eple non ou."},
-{level:"Beginner",title:"Numbers and Time",topic:"Learn numbers and simple time expressions.",explanation:"Use numbers to count and tell time. Use 'What time is it?' to ask for the time.",creole:"Sèvi ak chif pou konte epi di lè. Sèvi ak 'What time is it?' pou mande ki lè li ye.",example:"It is three o'clock. I have two books.",exampleHT:"Li fè twazè. Mwen gen de liv.",practice:"Write five sentences using numbers.",practiceHT:"Ekri senk fraz ki itilize chif.",challenge:"Write a short conversation about asking for the time.",challengeHT:"Ekri yon ti konvèsasyon kote w ap mande ki lè li ye."},
+{level:"Beginner",title:"Numbers and Time",topic:"Learn numbers and simple time expressions.",explanation:"Use numbers to count and tell time. Ask 'What time is it?' to find out the time.",creole:"Sèvi ak chif pou konte epi di lè. Sèvi ak 'What time is it?' pou mande ki lè li ye.",example:"It is three o'clock. I have two books.",exampleHT:"Li fè twazè. Mwen gen de liv.",practice:"Write five sentences using numbers.",practiceHT:"Ekri senk fraz ki itilize chif.",challenge:"Write a short conversation about asking for the time.",challengeHT:"Ekri yon ti konvèsasyon kote w ap mande ki lè li ye."},
 {level:"Beginner",title:"Everyday Vocabulary",topic:"Learn words for common objects and activities.",explanation:"Vocabulary helps you understand and express everyday ideas.",creole:"Vokabilè ede w konprann epi eksprime lide chak jou.",example:"Book, school, family, water, food.",exampleHT:"Liv, lekòl, fanmi, dlo, manje.",practice:"Write ten everyday English words.",practiceHT:"Ekri dis mo anglè ou itilize chak jou.",challenge:"Write five sentences using your new words.",challengeHT:"Ekri senk fraz avèk nouvo mo ou aprann yo."},
 {level:"Beginner",title:"Simple Sentences",topic:"Build basic English sentences.",explanation:"A simple sentence usually has a subject and a verb. Example: I study.",creole:"Yon fraz senp gen yon sijè ak yon vèb. Egzanp: I study.",example:"She reads a book. They play football.",exampleHT:"Li li yon liv. Yo jwe foutbòl.",practice:"Write five simple English sentences.",practiceHT:"Ekri senk fraz senp an anglè.",challenge:"Write a paragraph introducing your daily routine.",challengeHT:"Ekri yon paragraf pou prezante aktivite ou fè chak jou."},
 {level:"Intermediate",title:"Present, Past and Future",topic:"Talk about actions in different times.",explanation:"Present describes now or habits. Past describes completed actions. Future describes what will happen.",creole:"Prezan pale de sa k ap fèt kounye a oswa abitid. Pase pale de aksyon ki fini. Fiti pale de sa k pral fèt.",example:"I study. I studied. I will study.",exampleHT:"Mwen etidye. Mwen te etidye. Mwen pral etidye.",practice:"Write one sentence in each tense.",practiceHT:"Ekri yon fraz nan chak tan vèb.",challenge:"Write a paragraph about yesterday, today, and tomorrow.",challengeHT:"Ekri yon paragraf sou yè, jodi a, ak demen."},
@@ -284,18 +66,7 @@ const lessons=[
 {level:"Advanced",title:"Formal and Professional Writing",topic:"Write professional letters, reports, and emails.",explanation:"Formal writing uses respectful language, clear organization, and complete sentences.",creole:"Ekriti fòmèl itilize langaj ki respekte moun, bon òganizasyon, ak fraz konplè.",example:"Dear Sir or Madam, I am writing to request further information.",exampleHT:"Bonjou, m ap ekri pou mande plis enfòmasyon.",practice:"Write a formal email requesting information.",practiceHT:"Ekri yon imèl fòmèl pou mande enfòmasyon.",challenge:"Write a professional report about a school or community project.",challengeHT:"Ekri yon rapò pwofesyonèl sou yon pwojè lekòl oswa kominote."},
 {level:"Advanced",title:"Debates and Final Writing",topic:"Present arguments and defend your ideas.",explanation:"A strong argument includes a clear position, reasons, evidence, and a response to opposing ideas.",creole:"Yon bon agiman gen yon pozisyon klè, rezon, prèv, ak yon repons pou lide ki opoze yo.",example:"I believe reading should be encouraged because it develops vocabulary and critical thinking.",exampleHT:"Mwen kwè moun ta dwe ankouraje lekti paske li devlope vokabilè ak refleksyon kritik.",practice:"Write one argument supporting a position you believe in.",practiceHT:"Ekri yon agiman pou soutni yon pozisyon ou kwè ladan l.",challenge:"Write a complete argumentative essay with a counterargument and conclusion.",challengeHT:"Ekri yon redaksyon agimantatif konplè ki gen yon agiman opoze ak yon konklizyon."}
 ];
-
-const vocabulary=[
-["Hello","Bonjou"],["Goodbye","Orevwa"],["Thank you","Mèsi"],["Please","Tanpri"],
-["School","Lekòl"],["Teacher","Pwofesè"],["Student","Elèv"],["Family","Fanmi"],
-["Friend","Zanmi"],["Book","Liv"],["Water","Dlo"],["Food","Manje"],
-["House","Kay"],["Beautiful","Bèl"],["Happy","Kontan"],["Important","Enpòtan"],
-["Learn","Aprann"],["Speak","Pale"],["Listen","Koute"],["Write","Ekri"],
-["Read","Li"],["Understand","Konprann"],["Question","Kesyon"],["Answer","Repons"],
-["Improve","Amelyore"],["Opportunity","Opòtinite"],["Knowledge","Konesans"],
-["Confidence","Konfyans"],["Experience","Eksperyans"],["Challenge","Defi"]
-];
-
+const vocabulary=[["Hello","Bonjou"],["Goodbye","Orevwa"],["Thank you","Mèsi"],["Please","Tanpri"],["School","Lekòl"],["Teacher","Pwofesè"],["Student","Elèv"],["Family","Fanmi"],["Friend","Zanmi"],["Book","Liv"],["Water","Dlo"],["Food","Manje"],["House","Kay"],["Beautiful","Bèl"],["Happy","Kontan"],["Important","Enpòtan"],["Learn","Aprann"],["Speak","Pale"],["Listen","Koute"],["Write","Ekri"],["Read","Li"],["Understand","Konprann"],["Question","Kesyon"],["Answer","Repons"],["Improve","Amelyore"],["Opportunity","Opòtinite"],["Knowledge","Konesans"],["Confidence","Konfyans"],["Experience","Eksperyans"],["Challenge","Defi"]];
 const grammar=[
 ["Present Simple","Use for habits and facts. Example: She studies every day.","I work. / He plays.","Itilize l pou abitid ak verite jeneral."],
 ["Past Simple","Use for completed past actions. Example: We visited the museum.","I studied yesterday.","Itilize l pou aksyon ki te fini nan pase."],
@@ -308,580 +79,82 @@ const grammar=[
 ["Prepositions","Prepositions show relationships such as place and time.","The book is on the table.","Prepozisyon montre relasyon tankou kote ak tan."],
 ["Conjunctions","Conjunctions connect words and ideas.","I studied because I had a test.","Konjonksyon konekte mo ak lide."]
 ];
-
 const questions=[
-{category:"Vocabulary",q:"What does 'Thank you' mean in Haitian Creole? / Kisa Thank you vle di?",a:["Mèsi","Bonjou","Orevwa"],correct:0},
+{category:"Vocabulary",q:"What does 'Thank you' mean in Haitian Creole?",a:["Mèsi","Bonjou","Orevwa"],correct:0},
 {category:"Vocabulary",q:"What is the English word for 'Dlo'?",a:["Food","Water","Book"],correct:1},
 {category:"Vocabulary",q:"What does 'Beautiful' mean?",a:["Bèl","Tris","Vit"],correct:0},
-{category:"Grammar",q:"Choose the correct sentence. / Chwazi bon fraz la.",a:["She go to school.","She goes to school.","She going school."],correct:1},
+{category:"Vocabulary",q:"What does 'School' mean?",a:["Lekòl","Kay","Fanmi"],correct:0},
+{category:"Vocabulary",q:"What does 'Friend' mean?",a:["Zanmi","Pwofesè","Liv"],correct:0},
+{category:"Vocabulary",q:"What is the English word for 'Manje'?",a:["Water","Food","Book"],correct:1},
+{category:"Vocabulary",q:"What does 'Knowledge' mean?",a:["Konesans","Defi","Repons"],correct:0},
+{category:"Vocabulary",q:"What does 'Improve' mean?",a:["Bliye","Amelyore","Koute"],correct:1},
+{category:"Vocabulary",q:"What is the English word for 'Mèsi'?",a:["Please","Thank you","Goodbye"],correct:1},
+{category:"Grammar",q:"Choose the correct sentence.",a:["She go to school.","She goes to school.","She going school."],correct:1},
 {category:"Grammar",q:"Which sentence is in the past tense?",a:["I study.","I will study.","I studied."],correct:2},
 {category:"Grammar",q:"Choose the correct future sentence.",a:["I will learn.","I learned yesterday.","I am learn."],correct:0},
+{category:"Grammar",q:"Complete: He ___ happy.",a:["are","is","am"],correct:1},
+{category:"Grammar",q:"Which word is an adjective?",a:["Quickly","Beautiful","Run"],correct:1},
+{category:"Grammar",q:"Choose the present continuous sentence.",a:["I learn.","I am learning.","I learned."],correct:1},
+{category:"Grammar",q:"Choose the correct subject-verb agreement.",a:["They plays.","They play.","They playing."],correct:1},
+{category:"Grammar",q:"Which word is a conjunction?",a:["Because","Table","Blue"],correct:0},
 {category:"Sentences",q:"Choose the correct question.",a:["Where you live?","Where do you live?","Where live you?"],correct:1},
 {category:"Sentences",q:"Complete: They ___ playing.",a:["is","am","are"],correct:2},
-{category:"Sentences",q:"Choose the correct sentence.",a:["I have a book.","I has a book.","I having book."],correct:0}
+{category:"Sentences",q:"Choose the correct sentence.",a:["I have a book.","I has a book.","I having book."],correct:0},
+{category:"Sentences",q:"Put the words in the correct sentence: tomorrow / study / will / We.",a:["We will study tomorrow.","Tomorrow study we will.","Will tomorrow we study."],correct:0},
+{category:"Sentences",q:"Which sentence introduces someone?",a:["My name is Ana.","Close the door.","It is raining."],correct:0},
+{category:"Sentences",q:"Choose the correctly punctuated sentence.",a:["Where are you.","Where are you?","Where are you!"],correct:1}
 ];
-
-// Random listening WORDS.
-// The learner hears the English word and chooses its Kreyòl meaning.
-const listeningItems=[
-{en:"Beautiful",ht:"Bèl",options:["Bèl","Chè","Difisil"],correct:0},
-{en:"Water",ht:"Dlo",options:["Manje","Dlo","Liv"],correct:1},
-{en:"Friend",ht:"Zanmi",options:["Pwofesè","Zanmi","Kay"],correct:1},
-{en:"Happy",ht:"Kontan",options:["Tris","Fache","Kontan"],correct:2},
-{en:"Important",ht:"Enpòtan",options:["Enpòtan","Piti","Vit"],correct:0},
-{en:"Knowledge",ht:"Konesans",options:["Eksperyans","Konesans","Opòtinite"],correct:1},
-{en:"School",ht:"Lekòl",options:["Kay","Lekòl","Fanmi"],correct:1},
-{en:"Challenge",ht:"Defi",options:["Repons","Kesyon","Defi"],correct:2},
-{en:"Improve",ht:"Amelyore",options:["Amelyore","Bliye","Koute"],correct:0},
-{en:"Listen",ht:"Koute",options:["Ekri","Li","Koute"],correct:2},
-{en:"Write",ht:"Ekri",options:["Pale","Ekri","Koute"],correct:1},
-{en:"Answer",ht:"Repons",options:["Kesyon","Repons","Liv"],correct:1},
-{en:"Opportunity",ht:"Opòtinite",options:["Opòtinite","Dlo","Zanmi"],correct:0},
-{en:"Experience",ht:"Eksperyans",options:["Eksperyans","Lekòl","Manje"],correct:0},
-{en:"Confidence",ht:"Konfyans",options:["Laperèz","Konfyans","Tristès"],correct:1},
-{en:"Family",ht:"Fanmi",options:["Fanmi","Pwofesè","Liv"],correct:0},
-{en:"Teacher",ht:"Pwofesè",options:["Elèv","Zanmi","Pwofesè"],correct:2},
-{en:"Read",ht:"Li",options:["Li","Ekri","Pale"],correct:0},
-{en:"Food",ht:"Manje",options:["Dlo","Manje","Kay"],correct:1},
-{en:"Question",ht:"Kesyon",options:["Repons","Kesyon","Defi"],correct:1}
-];
-
-const matchingItems=[
-["Apple","Pòm"],["House","Kay"],["Water","Dlo"],["Book","Liv"],
-["Friend","Zanmi"],["School","Lekòl"],["Family","Fanmi"],["Food","Manje"]
-];
-
-const sentenceItems=[
-{words:["I","am","learning","English"],answer:"I am learning English",ht:"M ap aprann anglè."},
-{words:["She","goes","to","school"],answer:"She goes to school",ht:"Li ale lekòl."},
-{words:["They","are","my","friends"],answer:"They are my friends",ht:"Yo se zanmi mwen."},
-{words:["We","will","study","tomorrow"],answer:"We will study tomorrow",ht:"Nou pral etidye demen."}
-];
-
+const listeningItems=[["Beautiful","Bèl"],["Water","Dlo"],["Friend","Zanmi"],["Happy","Kontan"],["Important","Enpòtan"],["Knowledge","Konesans"],["School","Lekòl"],["Challenge","Defi"],["Improve","Amelyore"],["Listen","Koute"],["Write","Ekri"],["Answer","Repons"],["Opportunity","Opòtinite"],["Experience","Eksperyans"],["Confidence","Konfyans"],["Family","Fanmi"],["Teacher","Pwofesè"],["Read","Li"],["Food","Manje"],["Question","Kesyon"]];
+const matchingItems=[["Apple","Pòm"],["House","Kay"],["Water","Dlo"],["Book","Liv"],["Friend","Zanmi"],["School","Lekòl"],["Family","Fanmi"],["Food","Manje"]];
+const sentenceItems=[{words:["I","am","learning","English"],answer:"I am learning English",ht:"M ap aprann anglè."},{words:["She","goes","to","school"],answer:"She goes to school",ht:"Li ale lekòl."},{words:["They","are","my","friends"],answer:"They are my friends",ht:"Yo se zanmi mwen."},{words:["We","will","study","tomorrow"],answer:"We will study tomorrow",ht:"Nou pral etidye demen."}];
 function save(){localStorage.setItem("speakUpState",JSON.stringify(state))}
-function load(){
-try{
-const saved=JSON.parse(localStorage.getItem("speakUpState"));
-if(saved)state={...defaultState,...saved};
-}catch(e){}
-}
-function today(){return new Date().toISOString().slice(0,10)}
-function updateStreak(){
-const day=today();
-if(state.lastDay===day)return;
-const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
-state.streak=state.lastDay===yesterday?state.streak+1:1;
-state.lastDay=day;
-}
-function addXP(amount){
-state.xp+=amount;
-save();updateUI();
-}
+function load(){try{const saved=JSON.parse(localStorage.getItem("speakUpState"));if(saved)state={...defaultState,...saved}}catch(e){}}
+function dayKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
+function updateStreak(){const day=dayKey();if(state.lastDay===day)return;const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.streak=state.lastDay===dayKey(yesterday)?state.streak+1:1;state.lastDay=day}
+function addXP(amount){state.xp+=amount;save();updateUI()}
 function updateUI(){
 ["headerXP","homeXP","progressXP"].forEach(id=>document.getElementById(id).textContent=state.xp);
-document.getElementById("headerHearts").textContent=state.hearts;
-document.getElementById("headerStreak").textContent=state.streak;
-document.getElementById("homeStreak").textContent=state.streak+" days";
-document.getElementById("homeHearts").textContent=state.hearts;
-document.getElementById("homeLessons").textContent=state.completed.length;
-document.getElementById("progressLessons").textContent=state.completed.length;
-document.getElementById("progressGames").textContent=state.games;
-document.getElementById("progressStreak").textContent=state.streak;
-document.getElementById("dailyProgress").style.width=Math.min(100,(state.games+state.completed.length)*20)+"%";
-document.getElementById("dailyMessage").textContent=(state.games+state.completed.length)>0?"Great work! You practiced today! / Bon travay! Ou pratike jodi a!":"Complete a lesson or practice game today!";
-renderAchievements();
-renderLevelProgress();
+document.getElementById("headerHearts").textContent=state.hearts;document.getElementById("headerStreak").textContent=state.streak;document.getElementById("homeStreak").textContent=state.streak+" days";document.getElementById("homeHearts").textContent=state.hearts;document.getElementById("homeLessons").textContent=state.completed.length;document.getElementById("progressLessons").textContent=state.completed.length;document.getElementById("progressGames").textContent=state.games;document.getElementById("progressStreak").textContent=state.streak;
+const daily=state.lastDay===dayKey();document.getElementById("dailyProgress").style.width=daily?"100%":"0%";document.getElementById("dailyMessage").textContent=daily?"Great work! You practiced today! / Bon travay! Ou pratike jodi a!":"Complete a lesson or practice game today!";renderAchievements();renderLevelProgress();
 }
-function startAcademy(){
-const name=document.getElementById("userName").value.trim();
-const age=document.getElementById("userAge").value;
-if(!name||!age){alert("Please enter your name and age. / Tanpri antre non ou ak laj ou.");return}
-state.name=name;state.age=age;save();
-document.getElementById("welcome").classList.add("hidden");
-document.getElementById("academy").classList.remove("hidden");
-initializeAcademy();
-}
-function initializeAcademy(){
-document.getElementById("welcomeName").textContent="Welcome, "+state.name+"!";
-document.getElementById("homeGreeting").textContent="Welcome back, "+state.name+"!";
-document.body.classList.toggle("dark",state.theme==="dark");
-renderCourses();renderGrammar();renderVocabulary();updateUI();
-}
-function showPage(id,button){
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-const target=document.getElementById(id);
-if(target)target.classList.remove("hidden");
-document.querySelectorAll("#navigation button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
-}
-function toggleTheme(){
-state.theme=state.theme==="dark"?"light":"dark";
-document.body.classList.toggle("dark",state.theme==="dark");
-save();
-}
-
-function renderCourses(){
-const box=document.getElementById("courseLevels");
-box.innerHTML="";
-["Beginner","Intermediate","Advanced"].forEach(level=>{
-const items=lessons.filter(x=>x.level===level);
-const done=items.filter(x=>state.completed.includes(x.title)).length;
-const section=document.createElement("div");
-section.className="panel";
-section.innerHTML=`<h2>${level} Level</h2><p>${done} of ${items.length} lessons completed</p><div class="progress"><span style="width:${done/items.length*100}%"></span></div><div class="grid"></div>`;
-const grid=section.querySelector(".grid");
-items.forEach(item=>{
-const index=lessons.indexOf(item);
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=`<h3>${state.completed.includes(item.title)?"✅ ":"📘 "}${item.title}</h3><p>${item.topic}</p><button>Open Lesson / Louvri leson</button>`;
-card.querySelector("button").onclick=()=>openLesson(index);
-grid.appendChild(card);
-});
-box.appendChild(section);
-});
-
-// LESSONS NOW HAVE NEXT AND SUBMIT BUTTONS.
-}
-function openLesson(index){
-currentLesson=index;
-lessonStep=0;
-lessonAnswers={};
-renderLessonStep();
-showPage("lesson");
-}
-function renderLessonStep(){
-const l=lessons[currentLesson];
-const box=document.getElementById("lessonContent");
-const steps=[
-{title:"What you will learn / Sa w pral aprann",en:l.topic,ht:"Objektif leson an: "+l.topic},
-{title:"Explanation / Eksplikasyon",en:l.explanation,ht:l.creole},
-{title:"Example / Egzanp",en:l.example,ht:l.exampleHT},
-{title:"Practice Exercise / Egzèsis pratik",en:l.practice,ht:l.practiceHT},
-{title:"Final Challenge / Dènye defi",en:l.challenge,ht:l.challengeHT}
-];
-const s=steps[lessonStep];
-box.innerHTML=`
-<p class="small">${l.level} Level / Nivo ${l.level}</p>
-<h1>${l.title}</h1>
-<div class="progress"><span style="width:${(lessonStep+1)/steps.length*100}%"></span></div>
-<p class="small">Step ${lessonStep+1} of ${steps.length} / Etap ${lessonStep+1} sou ${steps.length}</p>
-<h2>${s.title}</h2>
-<p>${s.en}</p>
-<div class="panel"><b>🇭🇹 An kreyòl:</b><p>${s.ht}</p></div>
-${lessonStep>=3?`<textarea id="lessonAnswer" placeholder="Write your answer here... / Ekri repons ou la...">${lessonAnswers[lessonStep]||""}</textarea>`:""}
-<div class="row">
-<button class="secondary" onclick="previousLessonStep()" ${lessonStep===0?"disabled":""}>← BACK / RETOUNEN</button>
-${lessonStep<steps.length-1?
-`<button onclick="nextLessonStep()">NEXT / PWOCHEN →</button>`:
-`<button class="success" onclick="submitLesson()">SUBMIT / SOUMÈT ✓</button>`}
-</div>
-<p id="lessonFeedback" class="feedback hidden"></p>
-`;
-}
-function nextLessonStep(){
-if(lessonStep>=4)return;
-if(lessonStep>=3){
-const answer=document.getElementById("lessonAnswer").value.trim();
-if(!answer){alert("Write your answer first. / Ekri repons ou anvan.");return}
-lessonAnswers[lessonStep]=answer;
-}
-lessonStep++;
-renderLessonStep();
-}
-function previousLessonStep(){
-if(lessonStep>0){
-if(lessonStep>=3){
-const a=document.getElementById("lessonAnswer");
-if(a)lessonAnswers[lessonStep]=a.value;
-}
-lessonStep--;
-renderLessonStep();
-}
-}
-function submitLesson(){
-const answer=document.getElementById("lessonAnswer").value.trim();
-if(!answer){alert("Please write your answer before submitting. / Tanpri ekri repons ou anvan ou soumèt.");return}
-lessonAnswers[lessonStep]=answer;
-const title=lessons[currentLesson].title;
-if(!state.completed.includes(title)){
-state.completed.push(title);
-addXP(30);
-updateStreak();
-}
-save();updateUI();renderCourses();
-document.getElementById("lessonContent").innerHTML=`
-<div class="center">
-<h1>🎉 Lesson Completed!</h1>
-<h2>Ou fini leson an!</h2>
-<p>You earned 30 XP! / Ou genyen 30 XP!</p>
-<p>Your answer has been saved during this session.</p>
-<button onclick="openLesson(${currentLesson})">Review Lesson / Revize leson an</button>
-<button onclick="showPage('courses')">Back to Courses / Retounen nan kou yo</button>
-<button onclick="openNextLesson()">NEXT LESSON / PWOCHEN LESON →</button>
-</div>`;
-}
-function openNextLesson(){
-if(currentLesson<lessons.length-1)openLesson(currentLesson+1);
-else{alert("You have reached the end of the courses! / Ou rive nan fen kou yo!");showPage("courses")}
-}
-
-function renderGrammar(){
-document.getElementById("grammarList").innerHTML=grammar.map(g=>`
-<div class="panel"><h3>${g[0]}</h3><p>${g[1]}</p><p><b>Example:</b> ${g[2]}</p><p><b>🇭🇹 Kreyòl:</b> ${g[3]}</p></div>`).join("");
-}
-function renderVocabulary(){
-document.getElementById("vocabularyList").innerHTML=vocabulary.map(v=>`
-<div class="card"><h3>${v[0]}</h3><p>🇭🇹 ${v[1]}</p><button onclick="speakText(${JSON.stringify(v[0])})">🔊 Listen / Koute</button></div>`).join("");
-}
-function speakText(text){
-if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return}
-speechSynthesis.cancel();
-const utterance=new SpeechSynthesisUtterance(text);
-utterance.lang="en-US";speechSynthesis.speak(utterance);
-}
-
-function renderAchievements(){
-const achievements=[
-["🌱","First Steps",state.completed.length>=1],
-["📚","Bookworm",state.completed.length>=5],
-["🎓","Course Finisher",state.completed.length>=15],
-["⭐","100 XP Club",state.xp>=100],
-["🏆","500 XP Club",state.xp>=500],
-["🎮","Game Starter",state.games>=1],
-["🕹️","Game Player",state.games>=5],
-["🔥","Three-Day Streak",state.streak>=3],
-["🎤","Speaking Practice",state.speakingDone===true]
-];
-document.getElementById("achievements").innerHTML=achievements.map(a=>`
-<div class="card" style="opacity:${a[2]?1:.45}"><h2>${a[0]}</h2><b>${a[1]}</b><p class="small">${a[2]?"Unlocked! / Debloke!":"Not unlocked yet / Poko debloke"}</p></div>`).join("");
-}
-function renderLevelProgress(){
-document.getElementById("levelProgress").innerHTML=["Beginner","Intermediate","Advanced"].map(level=>{
-const total=lessons.filter(l=>l.level===level).length;
-const done=lessons.filter(l=>l.level===level&&state.completed.includes(l.title)).length;
-return `<p><b>${level}</b> — ${done}/${total}</p><div class="progress"><span style="width:${done/total*100}%"></span></div>`;
-}).join("");
-}
-
-function requireHeart(){
-if(state.hearts<=0){
-alert("You are out of hearts! Review your lessons and try again later. / Ou pa gen kè ankò! Revize leson ou yo.");
-return false;
-}
-return true;
-}
-function gameWrong(){
-state.hearts=Math.max(0,state.hearts-1);
-save();updateUI();
-}
-function gameFinished(correct){
-state.games++;
-if(correct)state.gameCorrect++;
-updateStreak();
-addXP(correct?15:5);
-save();updateUI();
-}
-function gameMessage(message){
-const result=document.getElementById("gameFeedback");
-if(result){result.textContent=message;result.classList.remove("hidden")}
-}
-function gameNextButton(callback){
-const area=document.getElementById("gameArea");
-const old=area.querySelector("#gameNext");
-if(old)old.remove();
-const b=document.createElement("button");
-b.id="gameNext";b.style.marginTop="12px";
-b.textContent="NEXT / PWOCHEN →";
-b.onclick=callback;
-area.appendChild(b);
-}
-function gameRetryButton(callback){
-const area=document.getElementById("gameArea");
-const b=document.createElement("button");
-b.className="secondary";b.style.margin="12px";
-b.textContent="RETRY / ESEYE ANKÒ";
-b.onclick=callback;
-area.appendChild(b);
-}
-
-// LISTENING: RANDOM ENGLISH WORDS, NOT ONLY SENTENCES.
-function startListeningGame(){
-showPage("training");
-if(!requireHeart())return;
-gameAnswered=false;
-const item=listeningItems[Math.floor(Math.random()*listeningItems.length)];
-currentGame=item;
-const choices=[...item.options].sort(()=>Math.random()-.5);
-const area=document.getElementById("gameArea");
-area.innerHTML=`
-<div class="panel">
-<h2>🎧 Listening Challenge / Defi Koute</h2>
-<p>Press play. Listen carefully to the English word.</p>
-<p><b>An kreyòl:</b> Peze bouton koute a. Koute mo anglè a avèk atansyon.</p>
-<button onclick="speakText(${JSON.stringify(item.en)})">🔊 PLAY WORD / KOUTE MO A</button>
-<h3>What does this word mean in Haitian Creole?</h3>
-<h3>Kisa mo sa a vle di an kreyòl?</h3>
-<div id="listeningChoices"></div>
-<button class="success" id="listenSubmit" onclick="submitListening()">SUBMIT / SOUMÈT ✓</button>
-<p id="gameFeedback" class="feedback hidden"></p>
-</div>`;
-choices.forEach(option=>{
-const button=document.createElement("button");
-button.className="choice";
-button.textContent=option;
-button.onclick=()=>{
-if(gameAnswered)return;
-document.querySelectorAll("#listeningChoices button").forEach(b=>b.classList.remove("selected"));
-button.classList.add("selected");
-document.querySelectorAll("#listeningChoices button").forEach(b=>b.dataset.selected="false");
-button.dataset.selected="true";
-};
-document.getElementById("listeningChoices").appendChild(button);
-});
-}
-function submitListening(){
-if(gameAnswered)return;
-const selected=document.querySelector('#listeningChoices button[data-selected="true"]');
-if(!selected){alert("Choose an answer first. / Chwazi yon repons anvan.");return}
-gameAnswered=true;
-const item=currentGame;
-const correct=selected.textContent===item.ht;
-document.querySelectorAll("#listeningChoices button").forEach(b=>{
-b.disabled=true;
-if(b.textContent===item.ht)b.classList.add("correct");
-});
-if(correct){
-gameMessage("🎉 Correct! Kòrèk! "+item.en+" means "+item.ht+". +15 XP");
-gameFinished(true);
-}else{
-selected.classList.add("wrong");
-gameWrong();
-gameMessage("Not quite! / Se pa sa! "+item.en+" means "+item.ht+". The correct answer is "+item.ht+".");
-gameFinished(false);
-}
-document.getElementById("listenSubmit").disabled=true;
-gameNextButton(startListeningGame);
-gameRetryButton(startListeningGame);
-}
-
-function startMatchingGame(){
-showPage("training");
-if(!requireHeart())return;
-gameAnswered=false;
-const pair=matchingItems[Math.floor(Math.random()*matchingItems.length)];
-const distractors=matchingItems.filter(x=>x!==pair).sort(()=>Math.random()-.5).slice(0,2);
-const options=[pair,...distractors].sort(()=>Math.random()-.5);
-const area=document.getElementById("gameArea");
-area.innerHTML=`<div class="panel"><h2>🧩 Word Matching / Matche Mo</h2><h3>What does "${pair[0]}" mean?</h3><p>Kisa mo sa a vle di?</p><div id="matchingChoices"></div><button class="success" onclick="submitMatching()">SUBMIT / SOUMÈT ✓</button><p id="gameFeedback" class="feedback hidden"></p></div>`;
-options.forEach(option=>{
-const button=document.createElement("button");
-button.className="choice";button.textContent=option[1];
-button.onclick=()=>{
-if(gameAnswered)return;
-document.querySelectorAll("#matchingChoices button").forEach(b=>b.classList.remove("selected"));
-button.classList.add("selected");
-document.querySelectorAll("#matchingChoices button").forEach(b=>b.dataset.selected="false");
-button.dataset.selected=option===pair?"true":"false";
-};
-document.getElementById("matchingChoices").appendChild(button);
-});
-currentGame=pair;
-}
-function submitMatching(){
-if(gameAnswered)return;
-const selected=document.querySelector('#matchingChoices button.selected');
-if(!selected){alert("Choose an answer first. / Chwazi yon repons anvan.");return}
-gameAnswered=true;
-const correct=selected.textContent===currentGame[1];
-document.querySelectorAll("#matchingChoices button").forEach(b=>{
-b.disabled=true;
-if(b.textContent===currentGame[1])b.classList.add("correct");
-});
-if(correct){gameMessage("Excellent match! / Ekselan! +15 XP ⭐");gameFinished(true)}
-else{selected.classList.add("wrong");gameWrong();gameMessage("The correct meaning is "+currentGame[1]+". / Bon repons lan se "+currentGame[1]+".");gameFinished(false)}
-gameNextButton(startMatchingGame);
-gameRetryButton(startMatchingGame);
-}
-
-function startSentenceGame(){
-showPage("training");
-if(!requireHeart())return;
-gameAnswered=false;
-const item=sentenceItems[Math.floor(Math.random()*sentenceItems.length)];
-selectedWords=[];
-const shuffled=[...item.words].sort(()=>Math.random()-.5);
-const area=document.getElementById("gameArea");
-area.innerHTML=`
-<div class="panel">
-<h2>📝 Sentence Builder / Konstwi Fraz</h2>
-<p>Put these words in the correct order.</p>
-<p><b>An kreyòl:</b> Mete mo sa yo nan bon lòd la.</p>
-<div id="wordOptions"></div>
-<h3>Your sentence / Fraz ou a:</h3>
-<div id="builtSentence" class="panel"></div>
-<button class="success" onclick="checkSentence(${JSON.stringify(item.answer)})">SUBMIT / SOUMÈT ✓</button>
-<p id="gameFeedback" class="feedback hidden"></p>
-</div>`;
-shuffled.forEach(word=>{
-const button=document.createElement("button");
-button.className="word";button.textContent=word;
-button.onclick=()=>{
-if(gameAnswered||button.disabled)return;
-selectedWords.push(word);button.disabled=true;
-document.getElementById("builtSentence").textContent=selectedWords.join(" ");
-};
-document.getElementById("wordOptions").appendChild(button);
-});
-currentGame=item;
-}
-function checkSentence(answer){
-if(gameAnswered)return;
-const built=selectedWords.join(" ");
-if(!built){alert("Choose words first. / Chwazi mo yo anvan.");return}
-gameAnswered=true;
-const correct=built.toLowerCase()===answer.toLowerCase();
-document.querySelectorAll("#wordOptions button").forEach(b=>b.disabled=true);
-if(correct){
-gameMessage("Perfect sentence! / Fraz la pafè! +15 XP 🎉");
-gameFinished(true);
-}else{
-gameWrong();
-gameMessage("Try again! / Eseye ankò! Correct sentence: "+answer+". "+currentGame.ht);
-gameFinished(false);
-}
-gameNextButton(startSentenceGame);
-gameRetryButton(startSentenceGame);
-}
-
-function newSpeakingSentence(){
-const items=[
-["I would like to share my opinion.","Mwen ta renmen pataje opinyon mwen."],
-["Learning English takes practice.","Aprann anglè mande pratik."],
-["I want to improve my communication skills.","Mwen vle amelyore kapasite kominikasyon mwen."],
-["Education creates new opportunities.","Edikasyon kreye nouvo opòtinite."],
-["Could you please explain that again?","Èske ou ta ka eksplike sa ankò, tanpri?"],
-["I enjoy learning something new every day.","Mwen renmen aprann yon nouvo bagay chak jou."]
-];
-const item=items[Math.floor(Math.random()*items.length)];
-document.getElementById("speakingSentence").textContent=item[0];
-document.getElementById("speakingCreole").textContent=item[1];
-}
+function startAcademy(){const name=document.getElementById("userName").value.trim(),age=document.getElementById("userAge").value;if(!name||!age){alert("Please enter your name and age. / Tanpri antre non ou ak laj ou.");return}state.name=name;state.age=age;save();document.getElementById("welcome").classList.add("hidden");document.getElementById("academy").classList.remove("hidden");initializeAcademy()}
+function initializeAcademy(){document.getElementById("welcomeName").textContent="Welcome, "+state.name+"!";document.getElementById("homeGreeting").textContent="Welcome back, "+state.name+"!";document.body.classList.toggle("dark",state.theme==="dark");renderCourses();renderGrammar();renderVocabulary();updateUI()}
+function showPage(id,button){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));const target=document.getElementById(id);if(target)target.classList.remove("hidden");document.querySelectorAll("#navigation button").forEach(b=>b.classList.remove("active"));if(button)button.classList.add("active")}
+function toggleTheme(){state.theme=state.theme==="dark"?"light":"dark";document.body.classList.toggle("dark",state.theme==="dark");save()}
+function renderCourses(){const box=document.getElementById("courseLevels");box.innerHTML="";["Beginner","Intermediate","Advanced"].forEach(level=>{const items=lessons.filter(x=>x.level===level),done=items.filter(x=>state.completed.includes(x.title)).length,section=document.createElement("div");section.className="panel";section.innerHTML=`<h2>${level} Level</h2><p>${done} of ${items.length} lessons completed</p><div class="progress"><span style="width:${done/items.length*100}%"></span></div><div class="grid"></div>`;const grid=section.querySelector(".grid");items.forEach(item=>{const index=lessons.indexOf(item),card=document.createElement("div");card.className="card";card.innerHTML=`<h3>${state.completed.includes(item.title)?"✅ ":"📘 "}${item.title}</h3><p>${item.topic}</p><button>Open Lesson / Louvri leson</button>`;card.querySelector("button").onclick=()=>openLesson(index);grid.appendChild(card)});box.appendChild(section)})}
+function openLesson(index){currentLesson=index;lessonStep=0;lessonAnswers={};renderLessonStep();showPage("lesson")}
+function renderLessonStep(){const l=lessons[currentLesson],box=document.getElementById("lessonContent"),steps=[{title:"What you will learn / Sa w pral aprann",en:l.topic,ht:"Objektif leson an: "+l.topic},{title:"Explanation / Eksplikasyon",en:l.explanation,ht:l.creole},{title:"Example / Egzanp",en:l.example,ht:l.exampleHT},{title:"Practice Exercise / Egzèsis pratik",en:l.practice,ht:l.practiceHT},{title:"Final Challenge / Dènye defi",en:l.challenge,ht:l.challengeHT}],s=steps[lessonStep];box.innerHTML=`<p class="small">${l.level} Level / Nivo ${l.level}</p><h1>${l.title}</h1><div class="progress"><span style="width:${(lessonStep+1)/steps.length*100}%"></span></div><p class="small">Step ${lessonStep+1} of ${steps.length} / Etap ${lessonStep+1} sou ${steps.length}</p><h2>${s.title}</h2><p>${s.en}</p><div class="panel"><b>🇭🇹 An kreyòl:</b><p>${s.ht}</p></div>${lessonStep>=3?`<textarea id="lessonAnswer" placeholder="Write your answer here... / Ekri repons ou la...">${lessonAnswers[lessonStep]||""}</textarea>`:""}<div class="row"><button class="secondary" onclick="previousLessonStep()" ${lessonStep===0?"disabled":""}>← BACK / RETOUNEN</button>${lessonStep<steps.length-1?`<button onclick="nextLessonStep()">NEXT / PWOCHEN →</button>`:`<button class="success" onclick="submitLesson()">SUBMIT / SOUMÈT ✓</button>`}</div>`}
+function nextLessonStep(){if(lessonStep>=3){const answer=document.getElementById("lessonAnswer").value.trim();if(!answer){alert("Write your answer first. / Ekri repons ou anvan.");return}lessonAnswers[lessonStep]=answer}lessonStep++;renderLessonStep()}
+function previousLessonStep(){if(lessonStep>0){if(lessonStep>=3){const a=document.getElementById("lessonAnswer");if(a)lessonAnswers[lessonStep]=a.value}lessonStep--;renderLessonStep()}}
+function submitLesson(){const answer=document.getElementById("lessonAnswer").value.trim();if(!answer){alert("Please write your answer before submitting. / Tanpri ekri repons ou anvan ou soumèt.");return}lessonAnswers[lessonStep]=answer;const title=lessons[currentLesson].title;if(!state.completed.includes(title)){state.completed.push(title);state.xp+=30;updateStreak()}state.lessonAnswers=state.lessonAnswers||{};state.lessonAnswers[title]=lessonAnswers;save();updateUI();renderCourses();document.getElementById("lessonContent").innerHTML=`<div class="center"><h1>🎉 Lesson Completed!</h1><h2>Ou fini leson an!</h2><p>You earned ${state.completed.includes(title)?30:0} XP! / Ou genyen 30 XP!</p><p>Your lesson answers have been saved.</p><button onclick="openLesson(${currentLesson})">Review Lesson / Revize leson an</button> <button onclick="showPage('courses')">Back to Courses / Retounen nan kou yo</button> <button onclick="openNextLesson()">NEXT LESSON / PWOCHEN LESON →</button></div>`}
+function openNextLesson(){if(currentLesson<lessons.length-1)openLesson(currentLesson+1);else{alert("You have reached the end of the courses! / Ou rive nan fen kou yo!");showPage("courses")}}
+function renderGrammar(){document.getElementById("grammarList").innerHTML=grammar.map(g=>`<div class="panel"><h3>${g[0]}</h3><p>${g[1]}</p><p><b>Example:</b> ${g[2]}</p><p><b>🇭🇹 Kreyòl:</b> ${g[3]}</p></div>`).join("")}
+function renderVocabulary(){const query=(document.getElementById("vocabSearch")?.value||"").toLowerCase();document.getElementById("vocabularyList").innerHTML=vocabulary.filter(v=>v.join(" ").toLowerCase().includes(query)).map(v=>`<div class="card"><h3>${v[0]}</h3><p>🇭🇹 ${v[1]}</p><button onclick="speakText(${JSON.stringify(v[0])})">🔊 Listen / Koute</button></div>`).join("")}
+function speakText(text){if(!("speechSynthesis"in window)){alert("Speech is not supported in this browser.");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="en-US";speechSynthesis.speak(utterance)}
+function renderAchievements(){const a=[["🌱","First Steps",state.completed.length>=1],["📚","Bookworm",state.completed.length>=5],["🎓","Course Finisher",state.completed.length>=15],["⭐","100 XP Club",state.xp>=100],["🏆","500 XP Club",state.xp>=500],["🎮","Game Starter",state.games>=1],["🕹️","Game Player",state.games>=5],["🔥","Three-Day Streak",state.streak>=3],["🎤","Speaking Practice",state.speakingDone]];document.getElementById("achievements").innerHTML=a.map(x=>`<div class="card" style="opacity:${x[2]?1:.45}"><h2>${x[0]}</h2><b>${x[1]}</b><p class="small">${x[2]?"Unlocked! / Debloke!":"Not unlocked yet / Poko debloke"}</p></div>`).join("")}
+function renderLevelProgress(){document.getElementById("levelProgress").innerHTML=["Beginner","Intermediate","Advanced"].map(level=>{const total=lessons.filter(l=>l.level===level).length,done=lessons.filter(l=>l.level===level&&state.completed.includes(l.title)).length;return `<p><b>${level}</b> — ${done}/${total}</p><div class="progress"><span style="width:${done/total*100}%"></span></div>`}).join("")}
+function requireHeart(){if(state.hearts<=0){alert("You are out of hearts! Review your lessons and try again later. / Ou pa gen kè ankò!");return false}return true}
+function gameWrong(){state.hearts=Math.max(0,state.hearts-1);save();updateUI()}
+function gameFinished(correct){state.games++;if(correct)state.gameCorrect++;updateStreak();state.xp+=correct?15:5;save();updateUI()}
+function gameMessage(message){const result=document.getElementById("gameFeedback");if(result){result.textContent=message;result.classList.remove("hidden")}}
+function gameNextButton(callback){const area=document.getElementById("gameArea"),b=document.createElement("button");b.id="gameNext";b.style.marginTop="12px";b.textContent="NEXT / PWOCHEN →";b.onclick=callback;area.appendChild(b)}
+function gameRetryButton(callback){const area=document.getElementById("gameArea"),b=document.createElement("button");b.className="secondary";b.style.margin="12px";b.textContent="RETRY / ESEYE ANKÒ";b.onclick=callback;area.appendChild(b)}
+function startListeningGame(){showPage("training");if(!requireHeart())return;gameAnswered=false;const item=listeningItems[Math.floor(Math.random()*listeningItems.length)];currentGame=item;const opts=[item[1],...listeningItems.filter(x=>x[1]!==item[1]).sort(()=>Math.random()-.5).slice(0,2).map(x=>x[1])].sort(()=>Math.random()-.5),area=document.getElementById("gameArea");area.innerHTML=`<div class="panel"><h2>🎧 Listening Challenge / Defi Koute</h2><p>Press play. Listen carefully to the English word.</p><button onclick="speakText(${JSON.stringify(item[0])})">🔊 PLAY WORD / KOUTE MO A</button><h3>What does this word mean in Haitian Creole?</h3><div id="listeningChoices"></div><button class="success" id="listenSubmit" onclick="submitListening()">SUBMIT / SOUMÈT ✓</button><p id="gameFeedback" class="feedback hidden"></p></div>`;opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o;b.onclick=()=>{if(gameAnswered)return;document.querySelectorAll("#listeningChoices button").forEach(x=>{x.classList.remove("selected");x.dataset.selected="false"});b.classList.add("selected");b.dataset.selected="true"};document.getElementById("listeningChoices").appendChild(b)})}
+function submitListening(){if(gameAnswered)return;const selected=document.querySelector('#listeningChoices button[data-selected="true"]');if(!selected){alert("Choose an answer first.");return}gameAnswered=true;const item=currentGame,correct=selected.textContent===item[1];document.querySelectorAll("#listeningChoices button").forEach(b=>{b.disabled=true;if(b.textContent===item[1])b.classList.add("correct")});if(correct)gameMessage("🎉 Correct! "+item[0]+" means "+item[1]+". +15 XP");else{selected.classList.add("wrong");gameWrong();gameMessage("Not quite! "+item[0]+" means "+item[1]+".")}gameFinished(correct);document.getElementById("listenSubmit").disabled=true;gameNextButton(startListeningGame);gameRetryButton(startListeningGame)}
+function startMatchingGame(){showPage("training");if(!requireHeart())return;gameAnswered=false;const pair=matchingItems[Math.floor(Math.random()*matchingItems.length)],opts=[pair,...matchingItems.filter(x=>x!==pair).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5),area=document.getElementById("gameArea");area.innerHTML=`<div class="panel"><h2>🧩 Word Matching / Matche Mo</h2><h3>What does "${pair[0]}" mean?</h3><div id="matchingChoices"></div><button class="success" onclick="submitMatching()">SUBMIT / SOUMÈT ✓</button><p id="gameFeedback" class="feedback hidden"></p></div>`;opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o[1];b.dataset.correct=o===pair?"true":"false";b.onclick=()=>{if(gameAnswered)return;document.querySelectorAll("#matchingChoices button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};document.getElementById("matchingChoices").appendChild(b)});currentGame=pair}
+function submitMatching(){if(gameAnswered)return;const b=document.querySelector("#matchingChoices button.selected");if(!b){alert("Choose an answer first.");return}gameAnswered=true;const correct=b.dataset.correct==="true";document.querySelectorAll("#matchingChoices button").forEach(x=>{x.disabled=true;if(x.dataset.correct==="true")x.classList.add("correct")});if(!correct){b.classList.add("wrong");gameWrong()}gameMessage(correct?"Excellent match! +15 XP":"The correct meaning is "+currentGame[1]+".");gameFinished(correct);gameNextButton(startMatchingGame);gameRetryButton(startMatchingGame)}
+function startSentenceGame(){showPage("training");if(!requireHeart())return;gameAnswered=false;const item=sentenceItems[Math.floor(Math.random()*sentenceItems.length)];selectedWords=[];const shuffled=[...item.words].sort(()=>Math.random()-.5),area=document.getElementById("gameArea");area.innerHTML=`<div class="panel"><h2>📝 Sentence Builder / Konstwi Fraz</h2><p>Put these words in the correct order.</p><div id="wordOptions"></div><h3>Your sentence / Fraz ou a:</h3><div id="builtSentence" class="panel"></div><button class="success" onclick="checkSentence()">SUBMIT / SOUMÈT ✓</button><p id="gameFeedback" class="feedback hidden"></p></div>`;shuffled.forEach(word=>{const b=document.createElement("button");b.className="word";b.textContent=word;b.onclick=()=>{if(gameAnswered||b.disabled)return;selectedWords.push(word);b.disabled=true;document.getElementById("builtSentence").textContent=selectedWords.join(" ")};document.getElementById("wordOptions").appendChild(b)});currentGame=item}
+function checkSentence(){if(gameAnswered)return;const built=selectedWords.join(" ");if(!built){alert("Choose words first.");return}gameAnswered=true;const correct=built.toLowerCase()===currentGame.answer.toLowerCase();document.querySelectorAll("#wordOptions button").forEach(b=>b.disabled=true);if(!correct)gameWrong();gameMessage(correct?"Perfect sentence! +15 XP":"Correct sentence: "+currentGame.answer+". "+currentGame.ht);gameFinished(correct);gameNextButton(startSentenceGame);gameRetryButton(startSentenceGame)}
+function newSpeakingSentence(){const items=[["I would like to share my opinion.","Mwen ta renmen pataje opinyon mwen."],["Learning English takes practice.","Aprann anglè mande pratik."],["I want to improve my communication skills.","Mwen vle amelyore kapasite kominikasyon mwen."],["Education creates new opportunities.","Edikasyon kreye nouvo opòtinite."],["Could you please explain that again?","Èske ou ta ka eksplike sa ankò, tanpri?"],["I enjoy learning something new every day.","Mwen renmen aprann yon nouvo bagay chak jou."]],item=items[Math.floor(Math.random()*items.length)];document.getElementById("speakingSentence").textContent=item[0];document.getElementById("speakingCreole").textContent=item[1]}
 function speakSentence(){speakText(document.getElementById("speakingSentence").textContent)}
-function startSpeechRecognition(){
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Recognition){
-document.getElementById("speechStatus").textContent="Speech recognition is not supported by this browser. Try a supported browser.";
-return;
-}
-const recognition=new Recognition();
-recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;
-document.getElementById("speechStatus").textContent="Listening... Speak clearly. / M ap koute... Pale byen klè.";
-recognition.onresult=event=>{
-const said=event.results[0][0].transcript;
-const target=document.getElementById("speakingSentence").textContent;
-const normalize=s=>s.toLowerCase().replace(/[.,!?]/g,"").trim();
-const matched=normalize(said)===normalize(target);
-document.getElementById("speechStatus").textContent="You said: "+said+(matched?" — Great job! +15 XP 🎉":" — Keep practicing. / Kontinye pratike.");
-if(matched){
-state.speakingDone=true;addXP(15);updateStreak();save();updateUI();
-}
-};
-recognition.onerror=()=>document.getElementById("speechStatus").textContent="Microphone issue. Check your browser permissions. / Verifye pèmisyon mikwofòn ou.";
-recognition.start();
-}
+function startSpeechRecognition(){const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){document.getElementById("speechStatus").textContent="Speech recognition is not supported by this browser. Try a supported browser.";return}const recognition=new Recognition();recognition.lang="en-US";recognition.interimResults=false;recognition.maxAlternatives=1;document.getElementById("speechStatus").textContent="Listening... Speak clearly.";recognition.onresult=event=>{const said=event.results[0][0].transcript,target=document.getElementById("speakingSentence").textContent,normalize=s=>s.toLowerCase().replace(/[.,!?]/g,"").trim(),matched=normalize(said)===normalize(target);document.getElementById("speechStatus").textContent="You said: "+said+(matched?" — Great job! +15 XP":" — Keep practicing.");if(matched){state.speakingDone=true;state.xp+=15;updateStreak();save();updateUI()}};recognition.onerror=()=>document.getElementById("speechStatus").textContent="Microphone issue. Check your browser permissions.";recognition.start()}
+function startQuiz(){if(!requireHeart())return;const category=document.getElementById("quizCategory").value,count=Number(document.getElementById("quizCount").value);quizQuestions=questions.filter(q=>category==="All"||q.category===category).sort(()=>Math.random()-.5).slice(0,count);quizIndex=0;quizScore=0;renderQuizQuestion()}
+function renderQuizQuestion(){const area=document.getElementById("quizArea");if(quizIndex>=quizQuestions.length){const earned=quizScore*10;state.quizBest=Math.max(state.quizBest,quizScore);state.quizCount++;state.hearts=Math.min(5,state.hearts+1);state.xp+=earned;updateStreak();save();updateUI();area.innerHTML=`<div class="panel center"><h2>🎉 Quiz Completed! / Ou fini egzamen an!</h2><h3>You scored ${quizScore} out of ${quizQuestions.length}</h3><p>You earned ${earned} XP and restored one heart!</p><button onclick="startQuiz()">Try Again / Eseye ankò</button> <button class="secondary" onclick="showPage('home')">Home / Akèy</button></div>`;return}const q=quizQuestions[quizIndex];let selected=null;area.innerHTML=`<div class="panel"><p>Question ${quizIndex+1} of ${quizQuestions.length}</p><div class="progress"><span style="width:${quizIndex/quizQuestions.length*100}%"></span></div><h3>${q.q}</h3><div id="quizChoices"></div><button class="success" id="quizSubmit" onclick="submitQuizAnswer()">SUBMIT / SOUMÈT ✓</button><p id="quizFeedback" class="feedback hidden"></p></div>`;q.a.forEach((answer,index)=>{const b=document.createElement("button");b.className="choice";b.textContent=answer;b.onclick=()=>{if(selected!==null)return;selected=index;b.classList.add("selected")};document.getElementById("quizChoices").appendChild(b)});window.quizSelected=()=>selected}
+function submitQuizAnswer(){const selected=window.quizSelected?window.quizSelected():null;if(selected===null){alert("Choose an answer first.");return}const q=quizQuestions[quizIndex],correct=selected===q.correct;document.querySelectorAll("#quizChoices button").forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("correct")});if(correct)quizScore++;else{document.querySelectorAll("#quizChoices button")[selected].classList.add("wrong");gameWrong()}const feedback=document.getElementById("quizFeedback");feedback.textContent=correct?"Correct! / Kòrèk! +10 points.":"Incorrect. Correct answer: "+q.a[q.correct];feedback.classList.remove("hidden");document.getElementById("quizSubmit").disabled=true;const next=document.createElement("button");next.style.marginTop="12px";next.textContent=quizIndex===quizQuestions.length-1?"FINISH / FINI ✓":"NEXT QUESTION / PWOCHEN KESYON →";next.onclick=()=>{quizIndex++;renderQuizQuestion()};document.getElementById("quizArea").querySelector(".panel").appendChild(next)}
+function resetProgress(){if(!confirm("Are you sure you want to reset all your progress? / Èske ou sèten ou vle efase tout pwogrè ou?"))return;const name=state.name,age=state.age,theme=state.theme;state={...defaultState,name,age,theme};save();updateUI();renderCourses();alert("Your learning progress has been reset. / Pwogrè ou reyajiste.")}
+load();if(state.name){document.getElementById("welcome").classList.add("hidden");document.getElementById("academy").classList.remove("hidden");initializeAcademy()}
+</script></body></html>'''
 
-// QUIZ: SELECT ANSWER, SUBMIT, THEN NEXT.
-function startQuiz(){
-if(!requireHeart())return;
-const category=document.getElementById("quizCategory").value;
-const count=Number(document.getElementById("quizCount").value);
-quizQuestions=questions.filter(q=>category==="All"||q.category===category).sort(()=>Math.random()-.5).slice(0,count);
-quizIndex=0;quizScore=0;
-renderQuizQuestion();
-}
-function renderQuizQuestion(){
-const area=document.getElementById("quizArea");
-if(quizIndex>=quizQuestions.length){
-const earned=quizScore*10;
-state.quizBest=Math.max(state.quizBest,quizScore);
-state.hearts=Math.min(5,state.hearts+1);
-addXP(earned);updateStreak();save();
-area.innerHTML=`
-<div class="panel center">
-<h2>🎉 Quiz Completed! / Ou fini egzamen an!</h2>
-<h3>You scored ${quizScore} out of ${quizQuestions.length}</h3>
-<p>Ou jwenn ${quizScore} sou ${quizQuestions.length}.</p>
-<p>You earned ${earned} XP and restored one heart!</p>
-<button onclick="startQuiz()">Try Again / Eseye ankò</button>
-<button class="secondary" onclick="showPage('home')">Home / Akèy</button>
-</div>`;
-return;
-}
-const q=quizQuestions[quizIndex];
-let selected=null;
-area.innerHTML=`
-<div class="panel">
-<p>Question ${quizIndex+1} of ${quizQuestions.length} / Kesyon ${quizIndex+1} sou ${quizQuestions.length}</p>
-<div class="progress"><span style="width:${quizIndex/quizQuestions.length*100}%"></span></div>
-<h3>${q.q}</h3>
-<div id="quizChoices"></div>
-<button class="success" id="quizSubmit" onclick="submitQuizAnswer()">SUBMIT / SOUMÈT ✓</button>
-<p id="quizFeedback" class="feedback hidden"></p>
-</div>`;
-q.a.forEach((answer,index)=>{
-const button=document.createElement("button");
-button.className="choice";button.textContent=answer;
-button.onclick=()=>{
-if(selected!==null)return;
-selected=index;
-document.querySelectorAll("#quizChoices button").forEach(b=>b.classList.remove("selected"));
-button.classList.add("selected");
-};
-document.getElementById("quizChoices").appendChild(button);
-});
-window.quizSelected=()=>selected;
-}
-function submitQuizAnswer(){
-const selected=window.quizSelected?window.quizSelected():null;
-if(selected===null){alert("Choose an answer first. / Chwazi yon repons anvan.");return}
-const q=quizQuestions[quizIndex];
-const correct=selected===q.correct;
-document.querySelectorAll("#quizChoices button").forEach((b,i)=>{
-b.disabled=true;
-if(i===q.correct)b.classList.add("correct");
-});
-if(correct){
-quizScore++;
-document.getElementById("quizFeedback").textContent="Correct! / Kòrèk! +10 points.";
-}else{
-document.querySelectorAll("#quizChoices button")[selected].classList.add("wrong");
-gameWrong();
-document.getElementById("quizFeedback").textContent="Incorrect. / Pa kòrèk. Correct answer: "+q.a[q.correct];
-}
-document.getElementById("quizFeedback").classList.remove("hidden");
-document.getElementById("quizSubmit").disabled=true;
-const next=document.createElement("button");
-next.style.marginTop="12px";
-next.textContent=quizIndex===quizQuestions.length-1?"FINISH / FINI ✓":"NEXT QUESTION / PWOCHEN KESYON →";
-next.onclick=()=>{quizIndex++;renderQuizQuestion()};
-document.getElementById("quizArea").querySelector(".panel").appendChild(next);
-}
-
-function resetProgress(){
-if(!confirm("Are you sure you want to reset all your progress? / Èske ou sèten ou vle efase tout pwogrè ou?"))return;
-const name=state.name,age=state.age,theme=state.theme;
-state={...defaultState,name,age,theme};
-save();updateUI();renderCourses();
-alert("Your learning progress has been reset. / Pwogrè ou reyajiste.");
-}
-
-load();
-if(state.name){
-document.getElementById("welcome").classList.add("hidden");
-document.getElementById("academy").classList.remove("hidden");
-initializeAcademy();
-}
-</script>
-</body>
-</html>
+path = Path("/mnt/data/speak_up_academy_fixed.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created {path} ({len(html):,} characters)")
