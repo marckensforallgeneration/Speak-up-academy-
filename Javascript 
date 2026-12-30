@@ -1,92 +1,109 @@
-document.addEventListener("DOMContentLoaded", function () {
 
-    const lessons = {
-        Beginner: [
-            "Greetings and Introductions",
-            "Everyday English",
-            "Numbers and Time",
-            "Family and Friends"
-        ],
-        Intermediate: [
-            "Conversation Skills",
-            "Grammar Practice",
-            "Vocabulary Building",
-            "Reading Skills"
-        ],
-        Advanced: [
-            "Public Speaking",
-            "Professional English",
-            "Advanced Grammar",
-            "Writing Skills"
-        ]
-    };
+// =====================================
+// SPEAK UP ACADEMY - JAVASCRIPT
+// =====================================
 
-    let points = Number(localStorage.getItem("points")) || 0;
-    let completed = JSON.parse(localStorage.getItem("completed")) || [];
+const STORAGE_KEY = "speakUpAcademyProgress";
 
-    const lessonsBox = document.getElementById("lessons");
-    const pointsDisplay = document.getElementById("points");
-    const completedDisplay = document.getElementById("completed");
+let progress = {
+    completed: [],
+    points: 0,
+    theme: "light"
+};
 
-    function updateProgress() {
-        pointsDisplay.textContent = points;
-        completedDisplay.textContent = completed.length;
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) {
+        progress = { ...progress, ...saved };
+    }
+} catch (error) {
+    console.log("Could not load saved progress.");
+}
 
-        localStorage.setItem("points", points);
-        localStorage.setItem("completed", JSON.stringify(completed));
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+// WELCOME BUTTON
+function welcomeMessage() {
+    alert("Welcome to Speak Up Academy! 🎓");
+}
+
+// LESSON NAVIGATION
+function openLesson(number) {
+    const lessons = document.querySelectorAll(".lesson");
+
+    lessons.forEach((lesson, index) => {
+        lesson.style.display = index === number ? "block" : "none";
+    });
+
+    const selected = lessons[number];
+
+    if (!selected) {
+        alert("Lesson not found!");
+    }
+}
+
+// COMPLETE LESSON
+function completeLesson(number) {
+    if (!progress.completed.includes(number)) {
+        progress.completed.push(number);
+        progress.points += 10;
+        saveProgress();
     }
 
-    document.getElementById("welcomeBtn").addEventListener("click", function () {
-        alert("Welcome to Speak Up Academy! 🎓");
-    });
+    updateProgress();
+    alert("Lesson completed! 🎉 +10 points");
+}
 
-    document.querySelectorAll(".levelBtn").forEach(function (button) {
-        button.addEventListener("click", function () {
-            const level = button.dataset.level;
+// PROGRESS
+function updateProgress() {
+    const points = document.getElementById("points");
+    const completed = document.getElementById("completed");
 
-            lessonsBox.innerHTML = "";
+    if (points) points.textContent = progress.points;
+    if (completed) completed.textContent = progress.completed.length;
+}
 
-            lessons[level].forEach(function (lesson) {
-                const div = document.createElement("div");
-                div.className = "lesson";
+// NIGHT AND DAY MODE
+function toggleTheme() {
+    progress.theme =
+        progress.theme === "light" ? "dark" : "light";
 
-                const title = document.createElement("h3");
-                title.textContent = lesson;
+    document.body.classList.toggle(
+        "dark-mode",
+        progress.theme === "dark"
+    );
 
-                const completeBtn = document.createElement("button");
-                completeBtn.textContent = completed.includes(lesson)
-                    ? "Completed ✓"
-                    : "Complete Lesson";
+    saveProgress();
+}
 
-                completeBtn.disabled = completed.includes(lesson);
+// RESET PROGRESS
+function resetProgress() {
+    if (confirm("Are you sure you want to reset your progress?")) {
+        progress.completed = [];
+        progress.points = 0;
+        saveProgress();
+        updateProgress();
+        alert("Progress reset!");
+    }
+}
 
-                completeBtn.addEventListener("click", function () {
-                    completed.push(lesson);
-                    points += 10;
+// MAKE FUNCTIONS AVAILABLE TO HTML
+window.welcomeMessage = welcomeMessage;
+window.openLesson = openLesson;
+window.completeLesson = completeLesson;
+window.toggleTheme = toggleTheme;
+window.resetProgress = resetProgress;
 
-                    updateProgress();
-
-                    completeBtn.textContent = "Completed ✓";
-                    completeBtn.disabled = true;
-                });
-
-                div.appendChild(title);
-                div.appendChild(completeBtn);
-                lessonsBox.appendChild(div);
-            });
-
-            document.getElementById("lessonTitle").textContent =
-                level + " Lessons";
-        });
-    });
-
-    document.getElementById("themeBtn").addEventListener("click", function () {
-        document.body.classList.toggle("dark");
-
-        this.textContent = document.body.classList.contains("dark")
-            ? "☀️ Day Mode"
-            : "🌙 Night Mode";
-    });
+// START WEBSITE
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.toggle(
+        "dark-mode",
+        progress.theme === "dark"
+    );
 
     updateProgress();
+
+    console.log("Speak Up Academy JavaScript loaded!");
 });
