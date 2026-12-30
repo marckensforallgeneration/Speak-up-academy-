@@ -1,0 +1,7 @@
+// SPEAK UP ACADEMY
+
+function welcomeMessage() {
+    alert("Welcome to Speak Up Academy! 🎓 Learn English and speak with confidence!");
+}
+
+console.log("Speak Up Academy is running successfully!");
