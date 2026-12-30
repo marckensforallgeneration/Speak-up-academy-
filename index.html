@@ -5,507 +5,448 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Speak Up Academy</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f2f5ff;
-    color: #20243a;
-    transition: 0.3s;
-}
-
-body.dark {
-    background: #15182b;
-    color: white;
-}
-
-header {
-    background: #5146d9;
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 15px;
-}
-
-button, select {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 17px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-button {
-    background: #5146d9;
-    color: white;
-}
-
-button:hover {
-    opacity: 0.85;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 20px;
-}
-
-.card {
-    background: white;
-    color: #20243a;
-    padding: 22px;
-    border-radius: 15px;
-    margin: 15px 0;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.dark .card {
-    background: #252943;
-    color: white;
-}
-
-.lesson {
-    display: none;
-}
-
-.lesson.active {
-    display: block;
-}
-
-.level-button {
-    width: 100%;
-    margin: 7px 0;
-    text-align: left;
-}
-
-.stats {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.stat {
-    background: #e9e8ff;
-    color: #28205e;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-    flex: 1;
-}
-
-.dark .stat {
-    background: #36345c;
-    color: white;
-}
-
-.answer {
-    display: block;
-    margin: 10px 0;
-    width: 100%;
-    text-align: left;
-}
-
-.correct {
-    background: #16834b;
-}
-
-.wrong {
-    background: #bd4141;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-}
+:root{--bg:#f4f6fb;--card:#fff;--text:#20243a;--accent:#6558df;--muted:#687086;--border:#e4e6ef}
+body.dark{--bg:#151725;--card:#22263a;--text:#f5f5ff;--accent:#9287ff;--muted:#b7bbce;--border:#383d55}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+header{background:var(--card);padding:20px;text-align:center;border-bottom:1px solid var(--border)}
+header h1{margin:0;color:var(--accent)}
+header p{color:var(--muted)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--card);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border)}
+button{background:var(--accent);color:white;border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold}
+button:hover{filter:brightness(.92)}
+button.secondary{background:var(--border);color:var(--text)}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:900px;margin:25px auto;padding:0 15px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);padding:20px;border:1px solid var(--border);border-radius:15px;margin:14px 0}
+h2,h3{color:var(--accent)}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:var(--border);color:var(--text)}
+.option.correct{background:#168653;color:white}
+.option.wrong{background:#c34450;color:white}
+input,select{padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);max-width:100%}
+.progress{height:12px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--accent);width:0}
+footer{text-align:center;color:var(--muted);padding:30px}
+#feedback{font-weight:bold;min-height:25px}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>🎓 Speak Up Academy</h1>
-    <p>Learn English. Speak with confidence!</p>
+<h1>🎓 Speak Up Academy</h1>
+<p>Learn English. Speak with confidence!</p>
 </header>
-
 <nav>
-    <button onclick="showHome()">🏠 Home</button>
-    <button onclick="showLevels()">📚 Lessons</button>
-    <button onclick="toggleTheme()">🌙 / ☀️ Theme</button>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('lessons')">📚 Lessons</button>
+<button onclick="showPage('quizzes')">📝 Quizzes</button>
+<button onclick="showPage('games')">🎮 Games</button>
+<button onclick="showPage('dashboard')">🏆 Progress</button>
+<button onclick="showPage('settings')">⚙️ Settings</button>
 </nav>
+<main>
 
-<div class="container">
-
-<section id="home">
-    <div class="card">
-        <h2>Welcome to Speak Up Academy! 👋</h2>
-        <p>Your English learning journey starts here.</p>
-        <button onclick="welcomeMessage()">Say Hello 👋</button>
-        <button onclick="showLevels()">Start Learning 🚀</button>
-    </div>
-
-    <div class="card">
-        <h2>📊 Your Progress</h2>
-        <div class="stats">
-            <div class="stat">
-                <h2 id="points">0</h2>
-                <p>⭐ Points</p>
-            </div>
-            <div class="stat">
-                <h2 id="completed">0</h2>
-                <p>✅ Completed</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="levels" style="display:none">
-    <div class="card">
-        <h2>Choose Your Level 📚</h2>
-        <button class="level-button" onclick="showLessons('beginner')">
-            🟢 Beginner
-        </button>
-        <button class="level-button" onclick="showLessons('intermediate')">
-            🟡 Intermediate
-        </button>
-        <button class="level-button" onclick="showLessons('advanced')">
-            🔴 Advanced
-        </button>
-    </div>
-</section>
-
-<section id="lessonList" style="display:none">
-    <div class="card">
-        <h2 id="levelTitle">Lessons</h2>
-        <div id="lessonButtons"></div>
-        <button onclick="showLevels()">⬅ Back to Levels</button>
-    </div>
-</section>
-
-<section id="lessonPage" style="display:none">
-    <div class="card">
-        <h2 id="lessonTitle"></h2>
-        <div id="lessonContent"></div>
-        <button onclick="completeCurrentLesson()">✅ Complete Lesson</button>
-        <button onclick="showLessons(currentLevel)">⬅ Back</button>
-    </div>
-</section>
-
-<section id="quizResult" style="display:none">
-    <div class="card">
-        <h2 id="resultTitle"></h2>
-        <p id="resultMessage"></p>
-        <button onclick="showHome()">🏠 Home</button>
-    </div>
-</section>
-
+<section id="home" class="page active">
 <div class="card">
-    <h3>⚙️ Settings</h3>
-    <button onclick="resetProgress()">🔄 Reset Progress</button>
+<h2>Welcome to Speak Up Academy!</h2>
+<p>Build your English skills one step at a time.</p>
+<button onclick="showPage('lessons')">Start learning</button>
+<button onclick="showPage('quizzes')">Take a quiz</button>
 </div>
-
+<div class="grid">
+<div class="card"><h3>📚 Lessons</h3><p>Learn grammar, vocabulary and more.</p></div>
+<div class="card"><h3>📝 Quizzes</h3><p>Test what you have learned.</p></div>
+<div class="card"><h3>🎮 Games</h3><p>Practice English through games.</p></div>
+<div class="card"><h3>🏆 Achievements</h3><p>Earn points as you learn.</p></div>
 </div>
+</section>
 
-<footer>
-    <p>🎓 Speak Up Academy | Learn Every Day!</p>
-</footer>
+<section id="lessons" class="page">
+<h2>📚 English Lessons</h2>
+<div id="lessonList" class="grid"></div>
+<div id="lessonContent" class="card" style="display:none"></div>
+</section>
+
+<section id="quizzes" class="page">
+<h2>📝 Choose Your Quiz</h2>
+<div class="grid">
+<div class="card"><h3>Grammar</h3><p>Practice English grammar.</p><button onclick="prepareQuiz('grammar')">Choose</button></div>
+<div class="card"><h3>Vocabulary</h3><p>Improve your word knowledge.</p><button onclick="prepareQuiz('vocabulary')">Choose</button></div>
+<div class="card"><h3>Mixed English</h3><p>A little bit of everything.</p><button onclick="prepareQuiz('mixed')">Choose</button></div>
+</div>
+<div id="difficulty" class="card" style="display:none">
+<h3>Choose your difficulty</h3>
+<p>How challenging would you like your quiz to be?</p>
+<button onclick="startQuiz('easy')">Easy · 10 questions</button>
+<button onclick="startQuiz('medium')">Medium · 15 questions</button>
+<button onclick="startQuiz('difficult')">Difficult · 20 questions</button>
+</div>
+<div id="quizArea" class="card" style="display:none">
+<p id="quizCounter"></p>
+<div class="progress"><div id="quizProgress"></div></div>
+<h3 id="questionText"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="nextButton" onclick="nextQuestion()" style="display:none">Next question</button>
+</div>
+<div id="quizResult" class="card" style="display:none"></div>
+</section>
+
+<section id="games" class="page">
+<h2>🎮 English Games</h2>
+<div class="card">
+<h3>Guess the Word</h3>
+<p id="wordHint">Press the button to get a clue.</p>
+<input id="wordGuess" placeholder="Type your answer">
+<button onclick="checkWord()">Check</button>
+<button class="secondary" onclick="newWord()">New word</button>
+<p id="wordFeedback"></p>
+</div>
+<div class="card">
+<h3>Sentence Builder</h3>
+<p>Put these words in the correct order:</p>
+<p id="sentenceWords"></p>
+<input id="sentenceAnswer" placeholder="Write the correct sentence">
+<button onclick="checkSentence()">Check</button>
+<button class="secondary" onclick="newSentence()">New sentence</button>
+<p id="sentenceFeedback"></p>
+</div>
+</section>
+
+<section id="dashboard" class="page">
+<h2>🏆 Your Learning Progress</h2>
+<div class="grid">
+<div class="card"><h3>⭐ Points</h3><p id="points">0</p></div>
+<div class="card"><h3>📖 Lessons completed</h3><p id="completed">0</p></div>
+<div class="card"><h3>📝 Quizzes completed</h3><p id="quizCount">0</p></div>
+<div class="card"><h3>🎮 Games won</h3><p id="gamesWon">0</p></div>
+</div>
+<div class="card"><h3>Achievements</h3><p id="achievements"></p></div>
+</section>
+
+<section id="settings" class="page">
+<h2>⚙️ Settings</h2>
+<div class="card">
+<h3>Appearance</h3>
+<p>Choose your preferred theme.</p>
+<button onclick="setTheme('light')">☀️ Light mode</button>
+<button onclick="setTheme('dark')">🌙 Dark mode</button>
+</div>
+<div class="card">
+<h3>Student name</h3>
+<input id="studentName" placeholder="Enter your name">
+<button onclick="saveName()">Save name</button>
+<p id="nameFeedback"></p>
+</div>
+<div class="card">
+<h3>Progress</h3>
+<button onclick="resetProgress()" class="secondary">Reset all progress</button>
+</div>
+</section>
+</main>
+<footer>🎓 Speak Up Academy · Keep learning and keep growing!</footer>
 
 <script>
-const STORAGE_KEY = "speakUpAcademyProgress";
+const lessons=[
+["Grammar Basics","Grammar helps us build correct sentences. A sentence usually has a subject and a verb. Example: She reads."],
+["Nouns","A noun names a person, place, animal or thing. Examples: teacher, school, dog, book."],
+["Verbs","A verb describes an action or state. Examples: run, write, think, is."],
+["Adjectives","An adjective describes a noun. Example: The beautiful flower."],
+["Adverbs","An adverb describes a verb, adjective or another adverb. Example: She speaks clearly."],
+["Present Tense","Use the present tense for habits and facts. Example: I study English every day."],
+["Past Tense","Use the past tense for completed actions. Example: I visited my friend yesterday."],
+["Future Tense","Use will or going to for future actions. Example: I will study tomorrow."],
+["Punctuation","Use full stops, commas and question marks to make writing clear."],
+["Pronouns","Pronouns replace nouns. Examples: I, you, he, she, it, we, they."]
+];
 
-let progress = {
-    completed: [],
-    points: 0,
-    theme: "light"
+const banks={
+grammar:[
+["She ___ to school every day.","go","goes","going","gone",1],
+["They ___ playing football.","is","am","are","be",2],
+["I ___ a student.","is","are","am","be",2],
+["He ___ finished his homework.","have","has","having","had been",1],
+["We ___ dinner yesterday.","eat","eats","ate","eating",2],
+["She is ___ than her sister.","tall","taller","tallest","more tall",1],
+["This is ___ apple.","a","an","the","no article",1],
+["The plural of child is ___.","childs","childes","children","childrens",2],
+["I have lived here ___ 2020.","for","since","at","by",1],
+["If it rains, we ___ stay inside.","will","would have","are","has",0],
+["He speaks English ___.","good","well","betterly","bestly",1],
+["There ___ many books on the table.","is","am","are","be",2],
+["She ___ watching TV now.","is","are","am","were",0],
+["I ___ my keys last night.","lose","loses","lost","losing",2],
+["You ___ wear a seat belt.","should","might to","can to","would to",0],
+["This is the boy ___ won the prize.","which","who","where","when",1],
+["The book is ___ the table.","on","at","by to","into of",0],
+["Neither answer ___ correct.","are","were","is","be",2],
+["I enjoy ___ books.","read","reads","reading","to reading",2],
+["She has ___ friends.","much","many","any much","a little",1],
+["The opposite of difficult is ___.","hard","easy","tough","complicated",1],
+["He doesn't ___ coffee.","likes","liked","like","liking",2],
+["___ you ever visited London?","Has","Have","Did","Do",1],
+["My brother is good ___ maths.","in","on","at","for",2],
+["The meeting starts ___ 9 o'clock.","in","on","at","by",2],
+["I was tired, ___ I went to bed.","because","so","although","unless",1],
+["She ___ to music when I called.","listened","was listening","listen","listens",1],
+["There isn't ___ milk left.","many","some","any","few",2],
+["This is the ___ movie I have seen.","good","better","best","well",2],
+["He asked me ___ I was okay.","what","if","which","who",1],
+["The windows ___ cleaned yesterday.","was","is","were","be",2],
+["I would travel more if I ___ more time.","have","had","has","having",1],
+["She said that she ___ tired.","is","was","are","be",1],
+["The dog wagged ___ tail.","it's","its","it","it is",1],
+["Please speak ___.","slow","slowly","slowerly","slowness",1],
+["Each student ___ a notebook.","have","has","are having","were",1],
+["I prefer tea ___ coffee.","than","from","to","over than",2],
+["By next year, I ___ graduated.","will have","have","had","am",0],
+["The teacher made us ___ quietly.","to sit","sitting","sit","sat",2],
+["She is interested ___ science.","on","at","in","for",2]
+],
+vocabulary:[
+["What does 'enormous' mean?","Tiny","Very large","Quiet","Angry",1],
+["Choose a synonym for 'happy'.","Joyful","Upset","Tired","Worried",0],
+["What is the opposite of 'ancient'?","Old","Historic","Modern","Past",2],
+["A person who teaches is a ___.","doctor","teacher","pilot","farmer",1],
+["What does 'rapid' mean?","Slow","Fast","Weak","Soft",1],
+["Choose a synonym for 'begin'.","Finish","Start","Stop","Close",1],
+["What is the opposite of 'brave'?","Courageous","Fearful","Bold","Strong",1],
+["A place where books are kept is a ___.","library","bakery","garage","stadium",0],
+["What does 'generous' mean?","Willing to give","Very selfish","Always late","Very noisy",0],
+["Choose the correct meaning of 'silent'.","Loud","Quiet","Bright","Busy",1],
+["What is a synonym for 'tiny'?","Huge","Small","Wide","Tall",1],
+["What is the opposite of 'accept'?","Receive","Allow","Reject","Agree",2],
+["A person who writes books is an ___.","author","actor","artist","athlete",0],
+["What does 'exhausted' mean?","Very tired","Very excited","Very hungry","Very calm",0],
+["Choose a synonym for 'clever'.","Intelligent","Careless","Lazy","Confused",0],
+["What is the opposite of 'increase'?","Grow","Expand","Decrease","Improve",2],
+["A journey by air is a ___.","voyage","flight","hike","drive",1],
+["What does 'fragile' mean?","Easily broken","Very heavy","Very loud","Hard to find",0],
+["Choose a synonym for 'honest'.","Truthful","Rude","Shy","Unfair",0],
+["What is the opposite of 'victory'?","Success","Triumph","Defeat","Reward",2],
+["A doctor who treats teeth is a ___.","surgeon","dentist","nurse","chemist",1],
+["What does 'observe' mean?","Ignore","Watch carefully","Forget","Create",1],
+["Choose a synonym for 'purchase'.","Sell","Buy","Borrow","Return",1],
+["What is the opposite of 'expand'?","Stretch","Grow","Shrink","Increase",2],
+["A person who designs buildings is an ___.","architect","engineer","chef","pilot",0],
+["What does 'confident' mean?","Sure of yourself","Very afraid","Uncertain","Sleepy",0],
+["Choose a synonym for 'assist'.","Help","Hinder","Avoid","Refuse",0],
+["What is the opposite of 'visible'?","Clear","Hidden","Bright","Obvious",1],
+["A word that means 'to make better' is ___.","worsen","improve","damage","reduce",1],
+["What does 'generally' mean?","Usually","Never","Rarely","Suddenly",0],
+["Choose a synonym for 'difficult'.","Simple","Challenging","Easy","Clear",1],
+["What is the opposite of 'polite'?","Kind","Respectful","Rude","Friendly",2],
+["A person who studies stars is an ___.","astronomer","biologist","historian","musician",0],
+["What does 'accurate' mean?","Correct","Careless","Unclear","False",0],
+["Choose a synonym for 'reply'.","Question","Answer","Silence","Problem",1],
+["What is the opposite of 'borrow'?","Lend","Take","Keep","Receive",0],
+["A place where planes land is an ___.","airport","harbor","station","garage",0],
+["What does 'predict' mean?","Explain the past","Say what may happen","Forget something","Ask a question",1],
+["Choose a synonym for 'calm'.","Peaceful","Furious","Nervous","Loud",0],
+["What is the opposite of 'success'?","Achievement","Progress","Failure","Victory",2]
+],
+mixed:[
+["Which sentence is correct?","She don't like tea.","She doesn't like tea.","She not likes tea.","She isn't like tea.",1],
+["What is the capital of France?","Rome","Madrid","Paris","Lisbon",2],
+["Choose the correct spelling.","Beautifull","Beautiful","Beutiful","Beautifal",1],
+["Which word is a noun?","Quickly","Happiness","Run","Blue",1],
+["What is the past tense of 'write'?","Writed","Written","Wrote","Writing",2],
+["Which punctuation ends a question?","Full stop","Comma","Question mark","Colon",2],
+["Which is a synonym for 'smart'?","Intelligent","Sleepy","Careless","Weak",0],
+["Choose the correct sentence.","I has a book.","I have a book.","I having a book.","I haves a book.",1],
+["How many days are in a week?","Five","Six","Seven","Eight",2],
+["Which word is an adjective?","Beautiful","Quickly","Sing","Happily",0],
+["What is the plural of mouse?","Mouses","Mice","Mousees","Mices",1],
+["Which sentence uses the future tense?","I walked home.","I walk home.","I will walk home.","I am walking home.",2],
+["What is the opposite of 'empty'?","Blank","Full","Hollow","Vacant",1],
+["Which is a greeting?","Good morning","Goodbye","Never mind","Be quiet",0],
+["Choose the correct spelling.","Necessary","Neccessary","Necesary","Necessery",0],
+["Which word is a verb?","Table","Happiness","Dance","Blue",2],
+["What is 15 plus 5?","10","15","20","25",2],
+["Which animal is known for its trunk?","Lion","Elephant","Horse","Tiger",1],
+["Choose the correct sentence.","They is happy.","They are happy.","They am happy.","They be happy.",1],
+["What does 'borrow' mean?","Give something away","Take something temporarily","Buy something","Throw something away",1],
+["Which month comes after April?","March","June","May","July",2],
+["What is the past tense of 'go'?","Goed","Gone","Went","Going",2],
+["Which word means the same as 'quick'?","Fast","Slow","Late","Weak",0],
+["Which is a complete sentence?","Because I was tired.","The big blue car.","She opened the door.","Running very fast.",2],
+["How many letters are in the English alphabet?","24","25","26","27",2],
+["Which word is an adverb?","Careful","Carefully","Care","Caring",1],
+["What is the opposite of 'arrive'?","Come","Enter","Depart","Reach",2],
+["Which is a correct contraction of 'do not'?","Doesn't","Don't","Didn't","Do'nt",1],
+["Which planet is known as the Red Planet?","Earth","Mars","Venus","Jupiter",1],
+["What is the plural of 'tooth'?","Tooths","Teeth","Toothes","Toothies",1],
+["Choose the correct word: I ___ hungry.","is","am","are","be",1],
+["What does 'whisper' mean?","Speak very softly","Shout loudly","Sing clearly","Laugh loudly",0],
+["Which is a punctuation mark?","Question mark","Alphabet","Paragraph","Syllable",0],
+["What is the opposite of 'early'?","Soon","First","Late","Quick",2],
+["Which word is spelled correctly?","Friend","Freind","Frend","Friand",0],
+["What is the past tense of 'see'?","Seed","Saw","Seen","Seeing",1],
+["Which one is a place?","Honest","School","Quickly","Kindness",1],
+["Choose the correct sentence.","There are a cat.","There is a cat.","There be a cat.","There am a cat.",1],
+["What does 'careful' mean?","Taking caution","Being careless","Moving fast","Feeling angry",0],
+["Which word is a pronoun?","Teacher","They","Beautiful","Jump",1]
+]
 };
 
-try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved) progress = {...progress, ...saved};
-} catch(e) {
-    console.log("Progress could not load.");
+let data=loadData();
+let selectedCategory="grammar",quizQuestions=[],questionIndex=0,score=0;
+let currentWord=null,currentSentence=null;
+
+function loadData(){
+try{return Object.assign({points:0,completed:[],quizzes:0,gamesWon:0,theme:"light",name:""},JSON.parse(localStorage.getItem("speakUpAcademyProgress")||"{}"))}
+catch(e){return {points:0,completed:[],quizzes:0,gamesWon:0,theme:"light",name:""}}
 }
-
-const lessons = {
-    beginner: [
-        {
-            title: "Greetings and Introductions",
-            content: "Hello! My name is Alex. Nice to meet you!",
-            question: "Which greeting is appropriate when meeting someone?",
-            answers: ["Good morning!", "Go away!", "Never mind."],
-            correct: 0
-        },
-        {
-            title: "Everyday English",
-            content: "Useful expressions: Please, Thank you, Excuse me.",
-            question: "What do you say when someone helps you?",
-            answers: ["Goodbye", "Thank you", "Maybe"],
-            correct: 1
-        },
-        {
-            title: "Numbers and Time",
-            content: "Learn numbers and how to tell the time.",
-            question: "What comes after twenty?",
-            answers: ["Nineteen", "Thirty", "Twenty-one"],
-            correct: 2
-        }
-    ],
-
-    intermediate: [
-        {
-            title: "Building Sentences",
-            content: "A sentence usually contains a subject and a verb.",
-            question: "Choose the correct sentence.",
-            answers: [
-                "She goes to school.",
-                "She go school.",
-                "School she going."
-            ],
-            correct: 0
-        },
-        {
-            title: "Past Tense",
-            content: "Use past tense to describe completed actions.",
-            question: "What is the past tense of go?",
-            answers: ["Going", "Went", "Goes"],
-            correct: 1
-        },
-        {
-            title: "Vocabulary",
-            content: "Expand your vocabulary by learning new words.",
-            question: "What does enormous mean?",
-            answers: ["Very small", "Very large", "Very quiet"],
-            correct: 1
-        }
-    ],
-
-    advanced: [
-        {
-            title: "Professional English",
-            content: "Practice formal communication in professional situations.",
-            question: "Which phrase is more formal?",
-            answers: [
-                "Send it now.",
-                "Could you please send it?",
-                "Give me that."
-            ],
-            correct: 1
-        },
-        {
-            title: "Critical Thinking",
-            content: "Use clear reasoning to explain your ideas.",
-            question: "What supports an argument?",
-            answers: ["Evidence", "Guessing", "Changing topics"],
-            correct: 0
-        },
-        {
-            title: "Advanced Grammar",
-            content: "Practice complex sentence structures.",
-            question: "Choose the correct option.",
-            answers: [
-                "If I had known, I would have helped.",
-                "If I know, I helped yesterday.",
-                "If I knew, I will helping."
-            ],
-            correct: 0
-        }
-    ]
-};
-
-let currentLevel = "beginner";
-let currentLesson = 0;
-
-function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+function save(){localStorage.setItem("speakUpAcademyProgress",JSON.stringify(data));updateDashboard()}
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+if(id==="dashboard")updateDashboard();
 }
-
-function updateProgress() {
-    document.getElementById("points").textContent = progress.points;
-    document.getElementById("completed").textContent =
-        progress.completed.length;
+function setTheme(theme){data.theme=theme;document.body.classList.toggle("dark",theme==="dark");save()}
+function updateDashboard(){
+document.getElementById("points").textContent=data.points;
+document.getElementById("completed").textContent=data.completed.length;
+document.getElementById("quizCount").textContent=data.quizzes;
+document.getElementById("gamesWon").textContent=data.gamesWon;
+document.getElementById("achievements").textContent=
+(data.completed.length>=1?"🏅 First lesson completed! ":"")+
+(data.quizzes>=1?"📝 First quiz completed! ":"")+
+(data.points>=100?"🌟 100 points earned! ":"")+
+(data.gamesWon>=1?"🎮 First game won! ":"") || "Complete lessons and quizzes to earn achievements!";
 }
-
-function hideSections() {
-    ["home","levels","lessonList","lessonPage","quizResult"]
-    .forEach(id => {
-        document.getElementById(id).style.display = "none";
-    });
+function renderLessons(){
+document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>
+`<div class="card"><h3>${i+1}. ${l[0]}</h3><button onclick="openLesson(${i})">Study lesson</button></div>`).join("");
 }
-
-function showHome() {
-    hideSections();
-    document.getElementById("home").style.display = "block";
-    updateProgress();
+function openLesson(i){
+const box=document.getElementById("lessonContent");
+box.style.display="block";
+box.innerHTML=`<h3>${lessons[i][0]}</h3><p>${lessons[i][1]}</p>
+<button onclick="completeLesson(${i})">${data.completed.includes(i)?"Completed ✓":"Mark as completed"}</button>
+<button class="secondary" onclick="document.getElementById('lessonContent').style.display='none'">Close</button>`;
 }
-
-function showLevels() {
-    hideSections();
-    document.getElementById("levels").style.display = "block";
+function completeLesson(i){
+if(!data.completed.includes(i)){data.completed.push(i);data.points+=10;save()}
+openLesson(i);
 }
-
-function welcomeMessage() {
-    alert("Welcome to Speak Up Academy! 🎓");
+function prepareQuiz(category){
+selectedCategory=category;
+document.getElementById("difficulty").style.display="block";
+document.getElementById("quizArea").style.display="none";
+document.getElementById("quizResult").style.display="none";
 }
-
-function showLessons(level) {
-    currentLevel = level;
-
-    hideSections();
-    document.getElementById("lessonList").style.display = "block";
-
-    document.getElementById("levelTitle").textContent =
-        level.charAt(0).toUpperCase() + level.slice(1) + " Lessons";
-
-    const list = document.getElementById("lessonButtons");
-    list.innerHTML = "";
-
-    lessons[level].forEach((lesson, index) => {
-        const button = document.createElement("button");
-        button.className = "level-button";
-
-        const key = level + "-" + index;
-        const done = progress.completed.includes(key);
-
-        button.textContent =
-            (done ? "✅ " : "📖 ") + lesson.title;
-
-        button.onclick = () => openLesson(index);
-
-        list.appendChild(button);
-    });
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startQuiz(level){
+const count=level==="easy"?10:level==="medium"?15:20;
+quizQuestions=shuffle(banks[selectedCategory]).slice(0,count);
+questionIndex=0;score=0;
+document.getElementById("difficulty").style.display="none";
+document.getElementById("quizResult").style.display="none";
+document.getElementById("quizArea").style.display="block";
+showQuestion();
 }
-
-function openLesson(index) {
-    currentLesson = index;
-
-    const lesson = lessons[currentLevel][index];
-
-    hideSections();
-    document.getElementById("lessonPage").style.display = "block";
-
-    document.getElementById("lessonTitle").textContent = lesson.title;
-
-    const content = document.getElementById("lessonContent");
-
-    content.innerHTML = "";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = lesson.content;
-    content.appendChild(paragraph);
-
-    const question = document.createElement("h3");
-    question.textContent = lesson.question;
-    content.appendChild(question);
-
-    lesson.answers.forEach((answer, i) => {
-        const button = document.createElement("button");
-        button.className = "answer";
-        button.textContent = answer;
-
-        button.onclick = () => checkAnswer(i);
-
-        content.appendChild(button);
-    });
+function showQuestion(){
+const q=quizQuestions[questionIndex];
+document.getElementById("quizCounter").textContent=`Question ${questionIndex+1} of ${quizQuestions.length}`;
+document.getElementById("quizProgress").style.width=`${questionIndex/quizQuestions.length*100}%`;
+document.getElementById("questionText").textContent=q[0];
+document.getElementById("feedback").textContent="";
+document.getElementById("nextButton").style.display="none";
+document.getElementById("answers").innerHTML=q.slice(1,5).map((a,i)=>
+`<button class="option" onclick="answerQuestion(${i},this)">${String.fromCharCode(65+i)}. ${a}</button>`).join("");
 }
-
-let answered = false;
-
-function checkAnswer(choice) {
-    const lesson = lessons[currentLevel][currentLesson];
-
-    if (answered) return;
-
-    answered = true;
-
-    const buttons = document.querySelectorAll(".answer");
-
-    buttons.forEach((button, i) => {
-        button.disabled = true;
-
-        if (i === lesson.correct) {
-            button.classList.add("correct");
-        } else if (i === choice) {
-            button.classList.add("wrong");
-        }
-    });
-
-    const message = document.createElement("p");
-
-    if (choice === lesson.correct) {
-        message.textContent = "Correct! Excellent work! 🎉";
-    } else {
-        message.textContent = "Not quite! The correct answer is highlighted.";
-    }
-
-    document.getElementById("lessonContent").appendChild(message);
+function answerQuestion(choice,button){
+const q=quizQuestions[questionIndex];
+document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+if(choice===q[5]){
+score++;button.classList.add("correct");
+document.getElementById("feedback").textContent="✅ Correct! Great job!";
+}else{
+button.classList.add("wrong");
+document.querySelectorAll("#answers button")[q[5]].classList.add("correct");
+document.getElementById("feedback").textContent="❌ Not quite. The correct answer is "+q[q[5]+1]+".";
 }
-
-function completeCurrentLesson() {
-    const key = currentLevel + "-" + currentLesson;
-
-    if (!progress.completed.includes(key)) {
-        progress.completed.push(key);
-        progress.points += 10;
-        saveProgress();
-        alert("Lesson completed! +10 points 🎉");
-    } else {
-        alert("You already completed this lesson!");
-    }
-
-    answered = false;
-    updateProgress();
-    showLessons(currentLevel);
+document.getElementById("nextButton").textContent=questionIndex===quizQuestions.length-1?"See results":"Next question";
+document.getElementById("nextButton").style.display="inline-block";
 }
-
-function toggleTheme() {
-    progress.theme =
-        progress.theme === "light" ? "dark" : "light";
-
-    document.body.classList.toggle(
-        "dark",
-        progress.theme === "dark"
-    );
-
-    saveProgress();
+function nextQuestion(){
+questionIndex++;
+if(questionIndex<quizQuestions.length){showQuestion();return}
+finishQuiz();
 }
-
-function resetProgress() {
-    if (confirm("Reset all your learning progress?")) {
-        progress.completed = [];
-        progress.points = 0;
-
-        saveProgress();
-        updateProgress();
-        showHome();
-
-        alert("Your progress has been reset!");
-    }
+function finishQuiz(){
+const earned=score*5;
+data.points+=earned;data.quizzes++;save();
+document.getElementById("quizArea").style.display="none";
+const result=document.getElementById("quizResult");
+result.style.display="block";
+result.innerHTML=`<h2>🎉 Quiz completed!</h2><p>You scored <strong>${score} out of ${quizQuestions.length}</strong>.</p><p>You earned ${earned} points!</p><button onclick="prepareQuiz(selectedCategory)">Try again</button><button class="secondary" onclick="showPage('home')">Home</button>`;
 }
-
-document.body.classList.toggle(
-    "dark",
-    progress.theme === "dark"
-);
-
-updateProgress();
-showHome();
+const words=[
+["abundant","There is plenty of it."],
+["brilliant","Very clever or shining brightly."],
+["cautious","Careful to avoid danger."],
+["generous","Happy to share with others."],
+["ancient","Very old."],
+["curious","Eager to learn or know."]
+];
+function newWord(){
+currentWord=words[Math.floor(Math.random()*words.length)];
+document.getElementById("wordHint").textContent="Clue: "+currentWord[1];
+document.getElementById("wordGuess").value="";
+document.getElementById("wordFeedback").textContent="";
+}
+function checkWord(){
+if(!currentWord)newWord();
+const guess=document.getElementById("wordGuess").value.trim().toLowerCase();
+if(!guess){document.getElementById("wordFeedback").textContent="Enter a word first.";return}
+if(guess===currentWord[0]){
+document.getElementById("wordFeedback").textContent="🎉 Correct! +5 points";
+data.points+=5;data.gamesWon++;save();newWord();
+}else document.getElementById("wordFeedback").textContent="Try again!";
+}
+const sentences=[
+["I","love","learning","English"],
+["She","reads","a","book"],
+["They","are","playing","outside"],
+["We","study","every","day"],
+["He","likes","to","sing"]
+];
+function newSentence(){
+currentSentence=sentences[Math.floor(Math.random()*sentences.length)];
+document.getElementById("sentenceWords").textContent=shuffle(currentSentence).join(" · ");
+document.getElementById("sentenceAnswer").value="";
+document.getElementById("sentenceFeedback").textContent="";
+}
+function checkSentence(){
+if(!currentSentence)newSentence();
+const answer=document.getElementById("sentenceAnswer").value.trim().toLowerCase().replace(/[.!?]+$/,"");
+if(!answer){document.getElementById("sentenceFeedback").textContent="Write a sentence first.";return}
+if(answer===currentSentence.join(" ").toLowerCase()){
+document.getElementById("sentenceFeedback").textContent="🎉 Correct! +5 points";
+data.points+=5;data.gamesWon++;save();newSentence();
+}else document.getElementById("sentenceFeedback").textContent="Not quite. Try arranging the words again!";
+}
+function saveName(){
+data.name=document.getElementById("studentName").value.trim();
+save();document.getElementById("nameFeedback").textContent="Name saved!";
+}
+function resetProgress(){
+if(confirm("Are you sure you want to reset all your progress?")){
+data={points:0,completed:[],quizzes:0,gamesWon:0,theme:data.theme,name:""};
+save();updateDashboard();alert("Progress has been reset.");
+}
+}
+renderLessons();
+document.body.classList.toggle("dark",data.theme==="dark");
+document.getElementById("studentName").value=data.name;
+updateDashboard();
+newWord();
+newSentence();
 </script>
-
 </body>
 </html>
