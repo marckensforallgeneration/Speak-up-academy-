@@ -1,80 +1,212 @@
-<!DOCTYPE html><html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Speak Up Academy</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102b55">
+    <title>Speak Up Academy</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body><header>
-    <div class="logo">🇺🇸 Speak Up Academy</div>
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <span class="brand-icon">🇺🇸</span>
+        <span>Speak Up Academy</span>
+    </div>
     <p>Learn English. Speak with confidence.</p>
-</header><nav>
-    <a href="#home">Home</a>
-    <a href="#lessons">Lessons</a>
-    <a href="#speaking">Speaking</a>
-    <a href="#quiz">Quiz</a>
-    <a href="#progress">Progress</a>
-</nav><main>
-<section id="home" class="hero">
-    <h1>Welcome to Speak Up Academy!</h1>
-    <p>Your journey to confident English starts here.</p>
-    <a class="button" href="#lessons">Start Learning</a>
-</section><section id="lessons">
-    <h2>📚 English Lessons</h2>
-    <div class="cards">
-        <article>
-            <h3>Beginner</h3>
-            <p>Learn basic English words and sentences.</p>
-            <button onclick="completeLesson('Beginner')">Start Lesson</button>
-        </article>
-        <article>
-            <h3>Intermediate</h3>
-            <p>Improve vocabulary and sentence structure.</p>
-            <button onclick="completeLesson('Intermediate')">Start Lesson</button>
-        </article>
-        <article>
-            <h3>Advanced</h3>
-            <p>Build confidence with advanced English.</p>
-            <button onclick="completeLesson('Advanced')">Start Lesson</button>
-        </article>
-    </div>
-</section><section id="speaking">
-    <h2>🗣️ Speaking Practice</h2>
-    <p>Practice saying this sentence:</p>
-    <h3 id="sentence">Hello! How are you doing today?</h3>
-    <button onclick="speakSentence()">🔊 Listen</button>
-    <button onclick="nextSentence()">Next Sentence</button>
-</section><section id="grammar">
-    <h2>📖 Grammar</h2>
-    <div class="card">
-        <h3>Present Simple</h3>
-        <p>Use the present simple to talk about habits and facts.</p>
-        <p><strong>Example:</strong> I speak English every day.</p>
-    </div>
-</section><section id="quiz">
-    <h2>📝 English Quiz</h2>
-    <p id="question">Choose the correct answer: What is the past tense of GO?</p>
-    <div id="answers">
-        <button onclick="checkAnswer('goed')">Goed</button>
-        <button onclick="checkAnswer('went')">Went</button>
-        <button onclick="checkAnswer('going')">Going</button>
-    </div>
-    <p id="quiz-result"></p>
-    <button onclick="nextQuiz()">Next Question</button>
-</section><section id="challenges">
-    <h2>🏆 Daily Challenge</h2>
-    <p>Learn five new English words today!</p>
-    <button onclick="completeChallenge()">Complete Challenge</button>
-    <p id="challenge-result"></p>
-</section><section id="progress">
-    <h2>📊 Your Learning Progress</h2>
-    <p>Completed lessons: <span id="lesson-count">0</span></p>
-    <p>Quiz points: <span id="points">0</span></p>
-    <p>Challenges completed: <span id="challenge-count">0</span></p>
-</section>
-</main><footer>
-    <h3>Speak Up Academy</h3>
+</header>
+
+<nav class="navbar">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('courses')">Courses</button>
+    <button onclick="showPage('speaking')">Speaking</button>
+    <button onclick="showPage('grammar')">Grammar</button>
+    <button onclick="showPage('vocabulary')">Vocabulary</button>
+    <button onclick="showPage('quiz')">Quiz</button>
+    <button onclick="showPage('progress')">Progress</button>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <span class="eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span>
+            <h1>Speak English with Confidence.</h1>
+            <p>Improve your English through lessons, speaking practice, vocabulary and quizzes.</p>
+            <button class="primary-btn" onclick="showPage('courses')">
+                Explore Courses →
+            </button>
+        </div>
+
+        <div class="section-heading">
+            <h2>Your Learning Dashboard</h2>
+            <p>Keep learning and make progress every day.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>📚</span>
+                <h3 id="home-lessons">0</h3>
+                <p>Completed Lessons</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⭐</span>
+                <h3 id="home-points">0</h3>
+                <p>Quiz Points</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆</span>
+                <h3 id="home-challenges">0</h3>
+                <p>Challenges Completed</p>
+            </div>
+        </div>
+
+        <div class="quick-access">
+            <h2>Quick Access</h2>
+            <div class="quick-grid">
+                <button onclick="showPage('courses')">📚 Start Learning</button>
+                <button onclick="showPage('speaking')">🗣️ Practice Speaking</button>
+                <button onclick="showPage('vocabulary')">📖 Learn New Words</button>
+                <button onclick="showPage('quiz')">📝 Take a Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR LEARNING PATH</span>
+            <h1>English Courses</h1>
+            <p>Choose your level and start learning.</p>
+        </div>
+
+        <div id="course-list" class="course-grid"></div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lesson-page" class="page">
+        <button class="back-btn" onclick="showPage('courses')">
+            ← Back to Courses
+        </button>
+
+        <div id="lesson-content"></div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section id="speaking" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">SPEAK WITH CONFIDENCE</span>
+            <h1>Speaking Practice</h1>
+            <p>Listen, repeat and improve your English.</p>
+        </div>
+
+        <div class="practice-card">
+            <h3>Practice Sentence</h3>
+            <p id="sentence">Hello! How are you doing today?</p>
+
+            <div class="button-row">
+                <button onclick="speakSentence()">🔊 Listen</button>
+                <button onclick="nextSentence()">Next Sentence →</button>
+            </div>
+
+            <p class="small-note">
+                Use your device's voice support to hear the sentence.
+            </p>
+        </div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section id="grammar" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">BUILD YOUR FOUNDATION</span>
+            <h1>Grammar Academy</h1>
+            <p>Understand English grammar with simple explanations.</p>
+        </div>
+
+        <div id="grammar-list" class="content-grid"></div>
+    </section>
+
+    <!-- VOCABULARY -->
+    <section id="vocabulary" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">GROW YOUR VOCABULARY</span>
+            <h1>Vocabulary Center</h1>
+            <p>Discover useful English words and their meanings.</p>
+        </div>
+
+        <div id="vocabulary-list" class="content-grid"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+            <h1>English Quiz</h1>
+            <p>Answer questions and earn points.</p>
+        </div>
+
+        <div class="quiz-card">
+            <p id="quiz-number"></p>
+            <h3 id="question">Loading question...</h3>
+
+            <div id="answers" class="answer-list"></div>
+
+            <p id="quiz-result"></p>
+
+            <button id="next-quiz" onclick="nextQuiz()" disabled>
+                Next Question →
+            </button>
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+            <h1>Learning Progress</h1>
+            <p>See how far you've come.</p>
+        </div>
+
+        <div class="progress-card">
+            <h3>Overall Learning Progress</h3>
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+            <p id="progress-text">0% completed</p>
+
+            <div class="progress-details">
+                <p>Completed lessons: <strong id="lesson-count">0</strong></p>
+                <p>Quiz points: <strong id="points">0</strong></p>
+                <p>Challenges completed: <strong id="challenge-count">0</strong></p>
+            </div>
+        </div>
+
+        <div class="challenge-card">
+            <h2>🏆 Daily Challenge</h2>
+            <p>Learn five new English words today!</p>
+            <button onclick="completeChallenge()">Complete Challenge</button>
+            <p id="challenge-result"></p>
+        </div>
+
+        <button class="secondary-btn" onclick="resetProgress()">
+            Reset My Progress
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <h3>🇺🇸 Speak Up Academy</h3>
     <p>Learn English. Speak with confidence.</p>
     <p>© 2026 Speak Up Academy</p>
-</footer><script src="script.js"></script></body>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
 </html>
