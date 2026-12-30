@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,55 +7,414 @@
 <title>Speak Up Academy</title>
 <style>
 :root{--bg:#f5f7ff;--panel:#fff;--text:#17213b;--muted:#68738d;--brand:#6558e8;--brand2:#8b7fff;--line:#e6e9f4;--good:#16865d;--bad:#c54848;--shadow:0 12px 35px #25315b12}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}body.dark{--bg:#101526;--panel:#1b2540;--text:#f4f6ff;--muted:#b2bad0;--line:#34405d;--shadow:0 12px 35px #0004}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 17px;background:var(--brand);color:#fff;font-weight:700}button.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);transition:.2s}
+body.dark{--bg:#101526;--panel:#1b2540;--text:#f4f6ff;--muted:#b2bad0;--line:#34405d;--shadow:0 12px 35px #0004}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:13px;padding:12px 17px;background:var(--brand);color:white;font-weight:700}
+button.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
 header{background:linear-gradient(120deg,#5748d8,#9284ff);color:white;padding:18px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px}.brandmark{font-size:34px}.brand h1{font-size:23px;margin:0}.brand p{margin:3px 0 0;font-size:12px;opacity:.9}.userbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.userbox input{width:120px}
-input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;max-width:100%}
-nav{display:flex;gap:7px;flex-wrap:wrap;max-width:1120px;margin:15px auto;padding:0 16px}nav button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 13px}nav button.active{background:var(--brand);color:white;border-color:var(--brand)}
-main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#eceaff,#f9f8ff);border:1px solid #dedaff;border-radius:24px;padding:28px;margin:8px 0 18px}.dark .hero{background:#252c4b;border-color:#3d4770}.hero h2{font-size:30px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.card h3{margin:4px 0 8px}.icon{font-size:27px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pill{background:#eeeaff;color:#5145c5;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}.dark .pill{background:#35305e;color:#d5d0ff}.bar{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--brand);width:0}.section-title{margin:22px 0 12px}.choice{display:block;width:100%;text-align:left;margin:9px 0;background:var(--panel);color:var(--text);border:1px solid var(--line)}.choice.selected{border:2px solid var(--brand);background:#f0efff}.dark .choice.selected{background:#302d55}.feedback{padding:12px;border-radius:12px;margin:12px 0}.feedback.good{background:#e6f8ef;color:#126c4a}.feedback.bad{background:#fff0f0;color:#a63838}.dark .feedback.good{background:#173b32;color:#a9f0d2}.dark .feedback.bad{background:#48292f;color:#ffc0c0}.stat{font-size:25px;font-weight:800}.small{font-size:13px}.lesson-list{display:grid;gap:9px}.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px}.quizbox{max-width:720px;margin:auto}.option{white-space:normal}.topline{height:8px;background:var(--line);border-radius:10px;margin:15px 0}.topline span{display:block;height:100%;background:var(--brand);border-radius:10px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brandmark{font-size:34px}
+.brand h1{font-size:23px;margin:0}
+.brand p{margin:3px 0 0;font-size:12px;opacity:.9}
+.userbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav{display:flex;gap:7px;flex-wrap:wrap;max-width:1120px;margin:15px auto;padding:0 16px}
+nav button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 13px}
+nav button.active{background:var(--brand);color:white;border-color:var(--brand)}
+main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(120deg,#eceaff,#f9f8ff);border:1px solid #dedaff;border-radius:24px;padding:28px;margin:8px 0 18px}
+.dark .hero{background:#252c4b;border-color:#3d4770}
+.hero h2{font-size:30px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:4px 0 8px}
+.icon{font-size:27px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{background:#eeeaff;color:#5145c5;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+.dark .pill{background:#35305e;color:#d5d0ff}
+.bar{height:9px;background:var(--line);border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--brand);width:0}
+.section-title{margin:22px 0 12px}
+.choice{display:block;width:100%;text-align:left;margin:9px 0;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.choice.selected{border:2px solid var(--brand);background:#f0efff}
+.dark .choice.selected{background:#302d55}
+.feedback{padding:12px;border-radius:12px;margin:12px 0}
+.feedback.good{background:#e6f8ef;color:#126c4a}
+.feedback.bad{background:#fff0f0;color:#a63838}
+.dark .feedback.good{background:#173b32;color:#a9f0d2}
+.dark .feedback.bad{background:#48292f;color:#ffc0c0}
+.stat{font-size:25px;font-weight:800}
+.small{font-size:13px}
+.lesson-list{display:grid;gap:9px}
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.quizbox{max-width:720px;margin:auto}
+.topline{height:8px;background:var(--line);border-radius:10px;margin:15px 0}
+.topline span{display:block;height:100%;background:var(--brand);border-radius:10px}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+
+/* WELCOME SCREENS */
+.welcome-screen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px;
+ background:linear-gradient(135deg,#5748d8,#9284ff);
+}
+.welcome-card{
+ background:white;
+ color:#17213b;
+ width:100%;
+ max-width:650px;
+ padding:35px;
+ border-radius:26px;
+ text-align:center;
+ box-shadow:0 20px 60px #17104444;
+}
+.welcome-logo{font-size:75px;margin-bottom:8px}
+.welcome-card h1{font-size:32px;margin:8px 0}
+.welcome-card p{color:#68738d;line-height:1.6}
+.welcome-card input{
+ display:block;
+ width:100%;
+ margin:12px 0;
+ padding:14px;
+ background:white;
+ color:#17213b;
+ border:1px solid #e0e2ed;
+}
+.welcome-card button{width:100%;margin-top:12px;padding:15px}
+.welcome-choice{
+ background:#f5f4ff;
+ color:#302b64;
+ border:1px solid #dedaff;
+ text-align:left;
+}
+.welcome-choice:hover{background:#e9e6ff}
+.welcome-card .back-button{
+ background:white;
+ color:#5145c5;
+ border:1px solid #dedaff;
+}
+@media(max-width:500px){
+ .welcome-card{padding:23px}
+ .welcome-card h1{font-size:27px}
+ .hero{padding:20px}
+}
 </style>
 </head>
+
 <body>
+
+<!-- FIRST SCREEN -->
+<section id="welcomeScreen" class="welcome-screen">
+ <div class="welcome-card">
+  <div class="welcome-logo">📚🎓</div>
+  <h1>Speak Up Academy</h1>
+  <p>Learn English. Speak with confidence.</p>
+  <h2>Welcome to your learning journey!</h2>
+  <p>Build your English skills one step at a time.</p>
+  <button onclick="showRegistration()">🚀 Get Started</button>
+ </div>
+</section>
+
+<!-- NAME AND AGE -->
+<section id="registrationScreen" class="welcome-screen hidden">
+ <div class="welcome-card">
+  <div class="welcome-logo">👋</div>
+  <h1>Let's Get to Know You!</h1>
+  <p>Enter your information to personalize your learning experience.</p>
+  <input id="startName" placeholder="Enter your name">
+  <input id="startAge" type="number" min="5" max="99" placeholder="Enter your age">
+  <button onclick="saveRegistration()">Continue →</button>
+  <button class="back-button" onclick="backToWelcome()">← Back</button>
+ </div>
+</section>
+
+<!-- LEARNING CHOICES -->
+<section id="choicesScreen" class="welcome-screen hidden">
+ <div class="welcome-card">
+  <div class="welcome-logo">🌟</div>
+  <h1 id="studentWelcome">What would you like to learn?</h1>
+  <p>Choose what you want to practice today.</p>
+  <div style="display:grid;gap:10px;margin-top:20px">
+   <button class="welcome-choice" onclick="enterAcademy('courses')">📚 English Courses</button>
+   <button class="welcome-choice" onclick="enterAcademy('speaking')">🎤 Speaking Practice</button>
+   <button class="welcome-choice" onclick="enterAcademy('grammar')">✏️ Grammar</button>
+   <button class="welcome-choice" onclick="enterAcademy('vocabulary')">📖 Vocabulary</button>
+   <button class="welcome-choice" onclick="enterAcademy('quizzes')">🧠 Quizzes</button>
+  </div>
+  <button class="back-button" onclick="backToRegistration()">← Back</button>
+ </div>
+</section>
+
+<!-- MAIN ACADEMY -->
+<div id="academy" class="hidden">
+
 <header>
- <div class="brand"><div class="brandmark">📚🎓</div><div><h1>Speak Up Academy</h1><p>Learn English. Speak with confidence.</p></div></div>
- <div class="userbox"><input id="studentName" placeholder="Your name" aria-label="Your name"><input id="studentAge" type="number" min="5" max="99" placeholder="Age" aria-label="Your age"><button id="saveProfile">Continue</button></div>
+ <div class="brand">
+  <div class="brandmark">📚🎓</div>
+  <div>
+   <h1>Speak Up Academy</h1>
+   <p>Learn English. Speak with confidence.</p>
+  </div>
+ </div>
+ <div class="userbox">
+  <span id="headerStudentName">Welcome!</span>
+ </div>
 </header>
+
 <nav id="nav">
- <button class="active" data-page="home">🏠 Home</button><button data-page="courses">📚 Courses</button><button data-page="speaking">🎤 Speaking</button><button data-page="grammar">✏️ Grammar</button><button data-page="vocabulary">📖 Vocabulary</button><button data-page="quizzes">🧠 Quizzes</button><button data-page="progress">🏆 Progress</button><button data-page="settings">⚙️ Settings</button><button id="themeBtn" class="secondary">🌙 Dark mode</button>
+ <button class="active" data-page="home">🏠 Home</button>
+ <button data-page="courses">📚 Courses</button>
+ <button data-page="speaking">🎤 Speaking</button>
+ <button data-page="grammar">✏️ Grammar</button>
+ <button data-page="vocabulary">📖 Vocabulary</button>
+ <button data-page="quizzes">🧠 Quizzes</button>
+ <button data-page="progress">🏆 Progress</button>
+ <button data-page="settings">⚙️ Settings</button>
+ <button id="themeBtn" class="secondary">🌙 Dark mode</button>
 </nav>
+
 <main>
+
 <section id="home" class="page active">
- <div class="hero"><div class="row"><div><span class="pill">YOUR ENGLISH JOURNEY STARTS HERE</span><h2 id="welcome">Welcome to Speak Up Academy! 👋</h2><p class="muted">Build your English skills one lesson at a time.</p><button onclick="showPage('courses')">Find lessons →</button></div><div style="font-size:75px">🎓📚</div></div></div>
+ <div class="hero">
+  <div class="row">
+   <div>
+    <span class="pill">YOUR ENGLISH JOURNEY STARTS HERE</span>
+    <h2 id="welcome">Welcome to Speak Up Academy! 👋</h2>
+    <p class="muted">Build your English skills one lesson at a time.</p>
+    <button onclick="showPage('courses')">Find lessons →</button>
+   </div>
+   <div style="font-size:75px">🎓📚</div>
+  </div>
+ </div>
  <div class="grid">
   <div class="card"><div class="icon">⭐</div><div class="stat" id="homeXP">0 XP</div><div class="muted small">Total experience</div></div>
   <div class="card"><div class="icon">🔥</div><div class="stat" id="homeStreak">0 days</div><div class="muted small">Learning streak</div></div>
   <div class="card"><div class="icon">❤️</div><div class="stat" id="homeHearts">5</div><div class="muted small">Hearts available</div></div>
   <div class="card"><div class="icon">🏅</div><div class="stat" id="homeDone">0</div><div class="muted small">Lessons completed</div></div>
  </div>
- <h2 class="section-title">Keep learning</h2><div class="grid">
- <div class="card"><div class="icon">🗺️</div><h3>Learning path</h3><p class="muted">Choose a level and unlock lessons as you progress.</p><button onclick="showPage('courses')">Explore courses</button></div>
- <div class="card"><div class="icon">⚡</div><h3>Daily challenge</h3><p class="muted">Try a quick set of questions today.</p><button onclick="startQuiz('Beginner','Multiple Choice',10)">Start challenge</button></div>
- <div class="card"><div class="icon">🎤</div><h3>Speak up</h3><p class="muted">Practice saying useful English sentences.</p><button onclick="showPage('speaking')">Practice speaking</button></div>
+ <h2 class="section-title">Keep learning</h2>
+ <div class="grid">
+  <div class="card"><div class="icon">🗺️</div><h3>Learning path</h3><p class="muted">Choose a level and unlock lessons as you progress.</p><button onclick="showPage('courses')">Explore courses</button></div>
+  <div class="card"><div class="icon">⚡</div><h3>Daily challenge</h3><p class="muted">Try a quick set of questions today.</p><button onclick="startQuiz('Beginner','Multiple Choice',10)">Start challenge</button></div>
+  <div class="card"><div class="icon">🎤</div><h3>Speak up</h3><p class="muted">Practice saying useful English sentences.</p><button onclick="showPage('speaking')">Practice speaking</button></div>
  </div>
 </section>
-<section id="courses" class="page"><div class="hero"><h2>📚 Choose your learning level</h2><p class="muted">Each level has lessons, practice and quizzes.</p></div><div class="grid" id="levelCards"></div><div id="lessonArea"></div></section>
-<section id="quizzes" class="page"><div class="hero"><h2>🧠 Quiz center</h2><p class="muted">Choose your level, question type and number of questions.</p></div><div class="card"><div class="grid"><label>Level<select id="quizLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Question type<select id="quizCategory"></select></label><label>Difficulty<select id="quizDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label><label>Questions<select id="quizCount"><option>10</option><option>20</option><option>30</option><option>40</option></select></label></div><p class="muted small">A quiz round selects questions randomly from the chosen level and category.</p><button onclick="beginSelectedQuiz()">Start quiz</button></div><div id="quizArea" class="quizbox"></div></section>
-<section id="speaking" class="page"><div class="hero"><h2>🎤 Speaking practice</h2><p class="muted">Read a sentence, listen to it, then practice saying it aloud.</p></div><div class="card"><label for="speakText">Practice sentence</label><textarea id="speakText" rows="3" style="width:100%">Hello! My name is Alex. It is nice to meet you.</textarea><div class="row"><button id="speakBtn">🔊 Listen</button><button class="secondary" id="newSentence">New sentence</button><button class="secondary" id="translateBtn">🇭🇹 Translate to Creole</button></div><div id="creoleTranslation" class="card hidden" style="margin-top:14px"><h3>🇭🇹 Haitian Creole translation</h3><p><b>Sentence:</b> <span id="creoleSentence"></span></p><p><b>Word by word:</b></p><div id="creoleWords" class="muted"></div></div><p class="muted small">Your browser may ask permission before using speech features. Speech recognition availability depends on your device and browser.</p><div id="speechStatus" class="muted"></div></div></section>
-<section id="grammar" class="page"><div class="hero"><h2>✏️ Grammar library</h2><p class="muted">Simple explanations and examples.</p></div><div class="grid" id="grammarCards"></div></section>
-<section id="vocabulary" class="page"><div class="hero"><h2>📖 Vocabulary builder</h2><p class="muted">Learn useful words and their meanings.</p></div><div class="grid" id="vocabCards"></div></section>
-<section id="settings" class="page"><div class="hero"><h2>⚙️ Settings</h2><p class="muted">Manage your learning experience.</p></div><div class="card"><h3>🌙 Appearance</h3><p class="muted">Switch between light and dark mode using the button in the menu.</p></div><div class="card" style="margin-top:14px"><h3>ℹ️ About Us</h3><p><b>Speak Up Academy</b> helps learners build English skills, grow their vocabulary, practice speaking, and communicate with confidence.</p><p><b>Owner:</b> Lil24KTech</p><p><b>Our goal:</b> Make English learning simple, useful, and accessible through lessons, quizzes, vocabulary, and speaking practice.</p></div></section>
-<section id="progress" class="page"><div class="hero"><h2>🏆 Your progress</h2><p class="muted">Every completed lesson and quiz helps you move forward.</p></div><div class="grid"><div class="card"><div class="stat" id="pXP">0</div>XP earned</div><div class="card"><div class="stat" id="pStreak">0</div>Day streak</div><div class="card"><div class="stat" id="pLessons">0</div>Lessons completed</div><div class="card"><div class="stat" id="pQuizzes">0</div>Quizzes completed</div></div><div class="card" style="margin-top:14px"><h3>Achievements</h3><div id="badges" class="grid"></div><button class="secondary" id="resetBtn">Reset my progress</button></div></section>
+
+<section id="courses" class="page">
+ <div class="hero">
+  <h2>📚 Choose your learning level</h2>
+  <p class="muted">Each level has lessons, practice and quizzes.</p>
+ </div>
+ <div class="grid" id="levelCards"></div>
+ <div id="lessonArea"></div>
+</section>
+
+<section id="quizzes" class="page">
+ <div class="hero">
+  <h2>🧠 Quiz center</h2>
+  <p class="muted">Choose your level, question type and number of questions.</p>
+ </div>
+ <div class="card">
+  <div class="grid">
+   <label>Level<select id="quizLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+   <label>Question type<select id="quizCategory"></select></label>
+   <label>Difficulty<select id="quizDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
+   <label>Questions<select id="quizCount"><option>10</option><option>20</option><option>30</option><option>40</option></select></label>
+  </div>
+  <p class="muted small">A quiz round selects questions randomly from the chosen level and category.</p>
+  <button onclick="beginSelectedQuiz()">Start quiz</button>
+ </div>
+ <div id="quizArea" class="quizbox"></div>
+</section>
+
+<section id="speaking" class="page">
+ <div class="hero">
+  <h2>🎤 Speaking practice</h2>
+  <p class="muted">Read a sentence, listen to it, then practice saying it aloud.</p>
+ </div>
+ <div class="card">
+  <label for="speakText">Practice sentence</label>
+  <textarea id="speakText" rows="3" style="width:100%">Hello! My name is Alex. It is nice to meet you.</textarea>
+  <div class="row">
+   <button id="speakBtn">🔊 Listen</button>
+   <button class="secondary" id="newSentence">New sentence</button>
+   <button class="secondary" id="translateBtn">🇭🇹 Translate to Creole</button>
+  </div>
+  <div id="creoleTranslation" class="card hidden" style="margin-top:14px">
+   <h3>🇭🇹 Haitian Creole translation</h3>
+   <p><b>Sentence:</b> <span id="creoleSentence"></span></p>
+   <p><b>Word by word:</b></p>
+   <div id="creoleWords" class="muted"></div>
+  </div>
+  <p class="muted small">Your browser may ask permission before using speech features. Speech recognition availability depends on your device and browser.</p>
+  <div id="speechStatus" class="muted"></div>
+ </div>
+</section>
+
+<section id="grammar" class="page">
+ <div class="hero">
+  <h2>✏️ Grammar library</h2>
+  <p class="muted">Simple explanations and examples.</p>
+ </div>
+ <div class="grid" id="grammarCards"></div>
+</section>
+
+<section id="vocabulary" class="page">
+ <div class="hero">
+  <h2>📖 Vocabulary builder</h2>
+  <p class="muted">Learn useful words and their meanings.</p>
+ </div>
+ <div class="grid" id="vocabCards"></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="hero">
+  <h2>⚙️ Settings</h2>
+  <p class="muted">Manage your learning experience.</p>
+ </div>
+ <div class="card">
+  <h3>🌙 Appearance</h3>
+  <p class="muted">Switch between light and dark mode using the button in the menu.</p>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>ℹ️ About Us</h3>
+  <p><b>Speak Up Academy</b> helps learners build English skills, grow their vocabulary, practice speaking, and communicate with confidence.</p>
+  <p><b>Owner:</b> Lil24KTech</p>
+  <p><b>Our goal:</b> Make English learning simple, useful, and accessible through lessons, quizzes, vocabulary, and speaking practice.</p>
+ </div>
+</section>
+
+<section id="progress" class="page">
+ <div class="hero">
+  <h2>🏆 Your progress</h2>
+  <p class="muted">Every completed lesson and quiz helps you move forward.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="pXP">0</div>XP earned</div>
+  <div class="card"><div class="stat" id="pStreak">0</div>Day streak</div>
+  <div class="card"><div class="stat" id="pLessons">0</div>Lessons completed</div>
+  <div class="card"><div class="stat" id="pQuizzes">0</div>Quizzes completed</div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h3>Achievements</h3>
+  <div id="badges" class="grid"></div>
+  <button class="secondary" id="resetBtn">Reset my progress</button>
+ </div>
+</section>
+
 </main>
+
 <div class="footer">Speak Up Academy · Learn a little every day · <a href="mailto:marckenssavois0@gmail.com">Contact us</a> · About us</div>
+</div>
+
 <script>
 const KEY='speakUpAcademy_v3';
+
 const categories=['Multiple Choice','True or False','Writing','Fill in the Blanks','Vocabulary','Grammar','Sentence Correction','Reading Comprehension','Word Matching'];
+
+let state=load();
+
+function load(){
+ try{
+  return Object.assign({
+   name:'',age:'',xp:0,hearts:5,streak:0,
+   lastDay:'',completed:[],quizzes:0,theme:'light'
+  },JSON.parse(localStorage.getItem(KEY)||'{}'));
+ }catch(e){
+  return {name:'',age:'',xp:0,hearts:5,streak:0,lastDay:'',completed:[],quizzes:0,theme:'light'};
+ }
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ renderStats();
+}
+
+/* WELCOME FLOW */
+
+function showRegistration(){
+ document.getElementById('welcomeScreen').classList.add('hidden');
+ document.getElementById('registrationScreen').classList.remove('hidden');
+ document.getElementById('startName').value=state.name||'';
+ document.getElementById('startAge').value=state.age||'';
+}
+
+function backToWelcome(){
+ document.getElementById('registrationScreen').classList.add('hidden');
+ document.getElementById('welcomeScreen').classList.remove('hidden');
+}
+
+function saveRegistration(){
+ let name=document.getElementById('startName').value.trim();
+ let age=document.getElementById('startAge').value;
+
+ if(!name){
+  alert('Please enter your name.');
+  return;
+ }
+
+ if(!age||Number(age)<5||Number(age)>99){
+  alert('Please enter a valid age.');
+  return;
+ }
+
+ state.name=name;
+ state.age=age;
+ save();
+
+ document.getElementById('registrationScreen').classList.add('hidden');
+ document.getElementById('choicesScreen').classList.remove('hidden');
+ document.getElementById('studentWelcome').textContent='Welcome, '+name+'! What would you like to learn?';
+}
+
+function backToRegistration(){
+ document.getElementById('choicesScreen').classList.add('hidden');
+ document.getElementById('registrationScreen').classList.remove('hidden');
+}
+
+function enterAcademy(page){
+ document.getElementById('choicesScreen').classList.add('hidden');
+ document.getElementById('academy').classList.remove('hidden');
+ document.getElementById('headerStudentName').textContent='👋 '+state.name;
+ showPage(page);
+}
+
+/* LESSONS: EXACTLY 5 PER LEVEL */
+
 const lessons={
- Beginner:['Greetings and Introductions','Everyday English','Numbers and Time','Family and Friends','Food and Drinks'],
- Intermediate:['Daily Conversations','Past and Future Tenses','Describing Experiences','Travel and Directions','Expressing Opinions'],
- Advanced:['Professional English','Advanced Grammar','Debates and Discussions','Academic Vocabulary','Fluent Communication']
+ Beginner:[
+  'Greetings and Introductions',
+  'Everyday English',
+  'Numbers and Time',
+  'Family and Friends',
+  'Food and Drinks'
+ ],
+ Intermediate:[
+  'Daily Conversations',
+  'Past and Future Tenses',
+  'Describing Experiences',
+  'Travel and Directions',
+  'Expressing Opinions'
+ ],
+ Advanced:[
+  'Professional English',
+  'Advanced Grammar',
+  'Debates and Discussions',
+  'Academic Vocabulary',
+  'Fluent Communication'
+ ]
 };
+
 const lessonText={
 'Greetings and Introductions':'Use greetings such as “Hello”, “Good morning”, and “How are you?”. Introduce yourself with “My name is…” and respond politely.',
 'Everyday English':'Practice common expressions for daily routines, asking for help, and being polite.',
@@ -72,20 +432,145 @@ const lessonText={
 'Academic Vocabulary':'Use precise words to explain ideas, compare information, and discuss evidence.',
 'Fluent Communication':'Connect ideas smoothly, clarify meaning, and adapt language to your audience.'
 };
-let state=load();
-function load(){try{return Object.assign({name:'',age:'',xp:0,hearts:5,streak:0,lastDay:'',completed:[],quizzes:0,theme:'light'},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {name:'',age:'',xp:0,hearts:5,streak:0,lastDay:'',completed:[],quizzes:0,theme:'light'}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
-function renderStats(){['homeXP','pXP'].forEach(id=>document.getElementById(id).textContent=state.xp+(id==='homeXP'?' XP':''));document.getElementById('homeStreak').textContent=state.streak+' days';document.getElementById('pStreak').textContent=state.streak;document.getElementById('homeHearts').textContent=state.hearts;document.getElementById('homeDone').textContent=state.completed.length;document.getElementById('pLessons').textContent=state.completed.length;document.getElementById('pQuizzes').textContent=state.quizzes;document.getElementById('welcome').textContent=state.name?'Welcome back, '+state.name+'! 👋':'Welcome to Speak Up Academy! 👋';document.getElementById('badges').innerHTML=[['🌱','First steps',state.xp>=10],['⭐','100 XP',state.xp>=100],['🏆','Quiz learner',state.quizzes>=1],['📚','Five lessons',state.completed.length>=5]].map(x=>`<div class="card"><div class="icon">${x[0]}</div><b>${x[1]}</b><p class="small muted">${x[2]?'Unlocked':'Keep learning to unlock'}</p></div>`).join('')}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='courses')renderLevels();if(id==='grammar')renderGrammar();if(id==='vocabulary')renderVocab();renderStats();window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('saveProfile').onclick=()=>{state.name=document.getElementById('studentName').value.trim()||state.name;state.age=document.getElementById('studentAge').value||state.age;save();document.getElementById('welcome').textContent=state.name?'Welcome, '+state.name+'! 👋':'Welcome to Speak Up Academy! 👋';};
-document.getElementById('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.body.classList.toggle('dark',state.theme==='dark');document.getElementById('themeBtn').textContent=state.theme==='dark'?'☀️ Light mode':'🌙 Dark mode';save()};
-function renderLevels(){document.getElementById('levelCards').innerHTML=Object.keys(lessons).map((l,i)=>`<div class="card"><div class="icon">${['🌱','🚀','🎓'][i]}</div><h3>${l}</h3><p class="muted">${lessons[l].length} learning units</p><button onclick="showLessons('${l}')">Explore ${l}</button></div>`).join('')}
-function showLessons(level){document.getElementById('lessonArea').innerHTML=`<h2 class="section-title">${level} lessons</h2><div class="lesson-list">${lessons[level].map((x,i)=>{let done=state.completed.includes(level+'|'+x);return `<div class="lesson"><div><b>${i+1}. ${x}</b><div class="small muted">${done?'Completed ✓':'Lesson and practice'}</div></div><button ${done?'class="secondary"':''} onclick="openLesson('${level}',${i})">${done?'Review':'Start'}</button></div>`}).join('')}</div>`}
-function openLesson(level,i){let title=lessons[level][i];document.getElementById('lessonArea').innerHTML=`<div class="card"><span class="pill">${level}</span><h2>${title}</h2><p>${lessonText[title]}</p><h3>Try it</h3><p>Write one sentence using something you learned in this lesson.</p><textarea id="lessonAnswer" rows="3" style="width:100%" placeholder="Write your sentence here..."></textarea><div class="row"><button onclick="completeLesson('${level}','${title}')">Mark lesson complete</button><button class="secondary" onclick="showLessons('${level}')">Back to lessons</button></div></div>`}
-function completeLesson(level,title){let key=level+'|'+title;if(!state.completed.includes(key)){state.completed.push(key);state.xp+=20;save()}showLessons(level)}
-function renderGrammar(){let data=[['Present Simple','Use for habits and facts. Example: “She studies every day.”'],['Past Simple','Use for completed past actions. Example: “We visited the museum.”'],['Future Simple','Use “will” for future actions. Example: “I will call tomorrow.”'],['Present Continuous','Use am/is/are + verb-ing for actions happening now.'],['Present Perfect','Use have/has + past participle for experiences or actions connected to now.']];document.getElementById('grammarCards').innerHTML=data.map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}
-function renderVocab(){let data=[['Happy','Feeling pleasure or joy.'],['Brave','Ready to face something difficult.'],['Beautiful','Pleasing to the senses or mind.'],['Improve','To make something better.'],['Discover','To find something new.'],['Confident','Feeling sure about your ability.'],['Journey','The act of travelling from one place to another.'],['Honest','Truthful and fair.'],['Create','To make something new.'],['Achieve','To successfully reach a goal.']];document.getElementById('vocabCards').innerHTML=data.map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}
+
+function renderStats(){
+ document.getElementById('homeXP').textContent=state.xp+' XP';
+ document.getElementById('pXP').textContent=state.xp;
+ document.getElementById('homeStreak').textContent=state.streak+' days';
+ document.getElementById('pStreak').textContent=state.streak;
+ document.getElementById('homeHearts').textContent=state.hearts;
+ document.getElementById('homeDone').textContent=state.completed.length;
+ document.getElementById('pLessons').textContent=state.completed.length;
+ document.getElementById('pQuizzes').textContent=state.quizzes;
+
+ document.getElementById('welcome').textContent=
+ state.name?'Welcome back, '+state.name+'! 👋':'Welcome to Speak Up Academy! 👋';
+
+ document.getElementById('badges').innerHTML=[
+  ['🌱','First steps',state.xp>=10],
+  ['⭐','100 XP',state.xp>=100],
+  ['🏆','Quiz learner',state.quizzes>=1],
+  ['📚','Five lessons',state.completed.length>=5]
+ ].map(x=>`<div class="card"><div class="icon">${x[0]}</div><b>${x[1]}</b><p class="small muted">${x[2]?'Unlocked':'Keep learning to unlock'}</p></div>`).join('');
+}
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+
+ if(id==='courses')renderLevels();
+ if(id==='grammar')renderGrammar();
+ if(id==='vocabulary')renderVocab();
+
+ renderStats();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('nav [data-page]').forEach(b=>{
+ b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+document.getElementById('themeBtn').onclick=()=>{
+ state.theme=state.theme==='dark'?'light':'dark';
+ document.body.classList.toggle('dark',state.theme==='dark');
+ document.getElementById('themeBtn').textContent=state.theme==='dark'?'☀️ Light mode':'🌙 Dark mode';
+ save();
+};
+
+function renderLevels(){
+ document.getElementById('levelCards').innerHTML=
+ Object.keys(lessons).map((l,i)=>`
+ <div class="card">
+  <div class="icon">${['🌱','🚀','🎓'][i]}</div>
+  <h3>${l}</h3>
+  <p class="muted">${lessons[l].length} learning units</p>
+  <button onclick="showLessons('${l}')">Explore ${l}</button>
+ </div>`).join('');
+}
+
+function showLessons(level){
+ document.getElementById('lessonArea').innerHTML=`
+ <h2 class="section-title">${level} lessons</h2>
+ <div class="lesson-list">
+ ${lessons[level].map((x,i)=>{
+  let done=state.completed.includes(level+'|'+x);
+  return `
+  <div class="lesson">
+   <div>
+    <b>${i+1}. ${x}</b>
+    <div class="small muted">${done?'Completed ✓':'Lesson and practice'}</div>
+   </div>
+   <button ${done?'class="secondary"':''} onclick="openLesson('${level}',${i})">${done?'Review':'Start'}</button>
+  </div>`;
+ }).join('')}
+ </div>`;
+}
+
+function openLesson(level,i){
+ let title=lessons[level][i];
+
+ document.getElementById('lessonArea').innerHTML=`
+ <div class="card">
+  <span class="pill">${level}</span>
+  <h2>${title}</h2>
+  <p>${lessonText[title]}</p>
+  <h3>Try it</h3>
+  <p>Write one sentence using something you learned in this lesson.</p>
+  <textarea id="lessonAnswer" rows="3" style="width:100%" placeholder="Write your sentence here..."></textarea>
+  <div class="row">
+   <button onclick="completeLesson('${level}','${title}')">Mark lesson complete</button>
+   <button class="secondary" onclick="showLessons('${level}')">Back to lessons</button>
+  </div>
+ </div>`;
+}
+
+function completeLesson(level,title){
+ let key=level+'|'+title;
+
+ if(!state.completed.includes(key)){
+  state.completed.push(key);
+  state.xp+=20;
+  save();
+ }
+
+ showLessons(level);
+}
+
+function renderGrammar(){
+ let data=[
+  ['Present Simple','Use for habits and facts. Example: “She studies every day.”'],
+  ['Past Simple','Use for completed past actions. Example: “We visited the museum.”'],
+  ['Future Simple','Use “will” for future actions. Example: “I will call tomorrow.”'],
+  ['Present Continuous','Use am/is/are + verb-ing for actions happening now.'],
+  ['Present Perfect','Use have/has + past participle for experiences or actions connected to now.']
+ ];
+
+ document.getElementById('grammarCards').innerHTML=data.map(x=>
+ `<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`
+ ).join('');
+}
+
+function renderVocab(){
+ let data=[
+  ['Happy','Feeling pleasure or joy.'],
+  ['Brave','Ready to face something difficult.'],
+  ['Beautiful','Pleasing to the senses or mind.'],
+  ['Improve','To make something better.'],
+  ['Discover','To find something new.'],
+  ['Confident','Feeling sure about your ability.'],
+  ['Journey','The act of travelling from one place to another.'],
+  ['Honest','Truthful and fair.'],
+  ['Create','To make something new.'],
+  ['Achieve','To successfully reach a goal.']
+ ];
+
+ document.getElementById('vocabCards').innerHTML=data.map(x=>
+ `<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`
+ ).join('');
+}
+
+/* QUIZ QUESTIONS */
+
 const bank={
  Beginner:[
  ['What is a polite greeting in the morning?',['Good morning','Good night','Goodbye','See you'],0,'Multiple Choice'],
@@ -124,21 +609,210 @@ const bank={
  ['“Had the team reviewed the data earlier, it might have avoided the error.” is an inverted conditional.',['True','False'],0,'Grammar']
  ]
 };
-function makeQuestions(level,category){let base=bank[level];let out=[];for(let i=0;i<200;i++){let b=base[i%base.length].slice();let cat=b[3];if(category!=='All'&&cat!==category)continue;out.push({q:b[0],a:b[1],correct:b[2],cat:cat,kind:'mc'});}
-if(category==='Writing'){out=[];let prompts=level==='Beginner'?['Write a greeting and introduce yourself.','Write two sentences about your family.','Describe your favorite food.']:level==='Intermediate'?['Describe a memorable day using past tense.','Give your opinion about learning languages and explain why.','Write directions from your home to a nearby place.']:['Write a short argument supporting a position with two reasons.','Summarize a complex idea clearly and formally.','Write a professional email requesting information.'];for(let i=0;i<200;i++)out.push({q:prompts[i%prompts.length],writing:true,model:'A clear response that answers the prompt, uses suitable vocabulary, and has correct sentence structure.'});}
-return out}
-let quiz={items:[],index:0,score:0,selected:null,level:'Beginner',category:'Multiple Choice',count:10};
-function beginSelectedQuiz(){startQuiz(document.getElementById('quizLevel').value,document.getElementById('quizCategory').value,Number(document.getElementById('quizCount').value))}
-function startQuiz(level,category,count){let all=makeQuestions(level,category);if(!all.length){alert('No questions available for this category yet.');return}all.sort(()=>Math.random()-.5);quiz={items:all.slice(0,count),index:0,score:0,selected:null,level,category,count};showPage('quizzes');renderQuestion()}
-function renderQuestion(){let area=document.getElementById('quizArea');if(quiz.index>=quiz.items.length){finishQuiz();return}let q=quiz.items[quiz.index];area.innerHTML=`<div class="card" style="margin-top:18px"><div class="row"><span class="pill">${quiz.level} · ${quiz.category}</span><b>${quiz.index+1}/${quiz.items.length}</b></div><div class="topline"><span style="width:${quiz.index/quiz.items.length*100}%"></span></div><h2>${q.q}</h2>${q.writing?`<textarea id="writtenAnswer" rows="5" style="width:100%" placeholder="Write your answer..."></textarea><p class="muted small">Writing is self-reviewed: compare your response with the guidance after submitting.</p>`:q.a.map((a,i)=>`<button class="choice" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}<div id="qFeedback"></div><div class="row"><button id="submitAnswer" onclick="submitAnswer()">Submit</button><button id="nextQuestion" class="secondary hidden" onclick="nextQuestion()">Next →</button></div></div>`}
-function chooseAnswer(i){quiz.selected=i;document.querySelectorAll('.choice').forEach((b,n)=>b.classList.toggle('selected',n===i))}
-function submitAnswer(){let q=quiz.items[quiz.index],fb=document.getElementById('qFeedback');if(q.writing){let v=document.getElementById('writtenAnswer').value.trim();if(!v){fb.innerHTML='<div class="feedback bad">Write an answer before submitting.</div>';return}fb.innerHTML=`<div class="feedback good">Response saved for your review. Check that it answers the prompt, uses clear sentences, and has correct spelling and punctuation. Example guidance: ${q.model}</div>`;quiz.score++;}else{if(quiz.selected===null){fb.innerHTML='<div class="feedback bad">Choose an answer first.</div>';return}if(quiz.selected===q.correct){quiz.score++;fb.innerHTML='<div class="feedback good">Correct! Great work. +10 XP</div>'}else{state.hearts=Math.max(0,state.hearts-1);fb.innerHTML=`<div class="feedback bad">Not quite. Correct answer: ${q.a[q.correct]}</div>`}}
-document.getElementById('submitAnswer').disabled=true;document.getElementById('nextQuestion').classList.remove('hidden')}
-function nextQuestion(){quiz.index++;quiz.selected=null;renderQuestion()}
-function finishQuiz(){let earned=quiz.score*10;state.xp+=earned;state.quizzes++;state.hearts=Math.min(5,state.hearts+1);save();document.getElementById('quizArea').innerHTML=`<div class="card" style="margin-top:18px;text-align:center"><div class="icon">🏆</div><h2>Quiz complete!</h2><div class="stat">${quiz.score}/${quiz.items.length}</div><p>You earned ${earned} XP.</p><button onclick="beginSelectedQuiz()">Try again</button> <button class="secondary" onclick="showPage('progress')">View progress</button></div>`}
-document.getElementById('quizCategory').innerHTML=categories.map(x=>`<option>${x}</option>`).join('');
-document.getElementById('speakBtn').onclick=()=>{let text=document.getElementById('speakText').value;if(!('speechSynthesis'in window)){document.getElementById('speechStatus').textContent='Speech playback is not supported in this browser.';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';speechSynthesis.speak(u);document.getElementById('speechStatus').textContent='Playing sentence…'};
-document.getElementById('newSentence').onclick=()=>{let a=['Could you please help me?','I am learning something new every day.','What would you recommend?','I would like to share my opinion.','It was a pleasure meeting you.'];document.getElementById('speakText').value=a[Math.floor(Math.random()*a.length)];document.getElementById('creoleTranslation').classList.add('hidden')};
+
+function makeQuestions(level,category){
+ let base=bank[level];
+ let out=[];
+
+ for(let i=0;i<200;i++){
+  let b=base[i%base.length].slice();
+  let cat=b[3];
+
+  if(category!=='All'&&cat!==category)continue;
+
+  out.push({
+   q:b[0],a:b[1],correct:b[2],cat:cat,kind:'mc'
+  });
+ }
+
+ if(category==='Writing'){
+  out=[];
+  let prompts=level==='Beginner'
+   ?['Write a greeting and introduce yourself.','Write two sentences about your family.','Describe your favorite food.']
+   :level==='Intermediate'
+   ?['Describe a memorable day using past tense.','Give your opinion about learning languages and explain why.','Write directions from your home to a nearby place.']
+   :['Write a short argument supporting a position with two reasons.','Summarize a complex idea clearly and formally.','Write a professional email requesting information.'];
+
+  for(let i=0;i<200;i++){
+   out.push({
+    q:prompts[i%prompts.length],
+    writing:true,
+    model:'A clear response that answers the prompt, uses suitable vocabulary, and has correct sentence structure.'
+   });
+  }
+ }
+
+ return out;
+}
+
+let quiz={
+ items:[],index:0,score:0,selected:null,
+ level:'Beginner',category:'Multiple Choice',count:10
+};
+
+function beginSelectedQuiz(){
+ startQuiz(
+  document.getElementById('quizLevel').value,
+  document.getElementById('quizCategory').value,
+  Number(document.getElementById('quizCount').value)
+ );
+}
+
+function startQuiz(level,category,count){
+ let all=makeQuestions(level,category);
+
+ if(!all.length){
+  alert('No questions available for this category yet.');
+  return;
+ }
+
+ all.sort(()=>Math.random()-.5);
+
+ quiz={
+  items:all.slice(0,count),
+  index:0,
+  score:0,
+  selected:null,
+  level,
+  category,
+  count
+ };
+
+ showPage('quizzes');
+ renderQuestion();
+}
+
+function renderQuestion(){
+ let area=document.getElementById('quizArea');
+
+ if(quiz.index>=quiz.items.length){
+  finishQuiz();
+  return;
+ }
+
+ let q=quiz.items[quiz.index];
+
+ area.innerHTML=`
+ <div class="card" style="margin-top:18px">
+  <div class="row">
+   <span class="pill">${quiz.level} · ${quiz.category}</span>
+   <b>${quiz.index+1}/${quiz.items.length}</b>
+  </div>
+  <div class="topline">
+   <span style="width:${quiz.index/quiz.items.length*100}%"></span>
+  </div>
+  <h2>${q.q}</h2>
+  ${q.writing
+   ?`<textarea id="writtenAnswer" rows="5" style="width:100%" placeholder="Write your answer..."></textarea><p class="muted small">Writing is self-reviewed: compare your response with the guidance after submitting.</p>`
+   :q.a.map((a,i)=>`<button class="choice" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')
+  }
+  <div id="qFeedback"></div>
+  <div class="row">
+   <button id="submitAnswer" onclick="submitAnswer()">Submit</button>
+   <button id="nextQuestion" class="secondary hidden" onclick="nextQuestion()">Next →</button>
+  </div>
+ </div>`;
+}
+
+function chooseAnswer(i){
+ quiz.selected=i;
+ document.querySelectorAll('.choice').forEach((b,n)=>{
+  b.classList.toggle('selected',n===i);
+ });
+}
+
+function submitAnswer(){
+ let q=quiz.items[quiz.index];
+ let fb=document.getElementById('qFeedback');
+
+ if(q.writing){
+  let v=document.getElementById('writtenAnswer').value.trim();
+
+  if(!v){
+   fb.innerHTML='<div class="feedback bad">Write an answer before submitting.</div>';
+   return;
+  }
+
+  fb.innerHTML=`<div class="feedback good">Response saved for your review. Check that it answers the prompt, uses clear sentences, and has correct spelling and punctuation. Example guidance: ${q.model}</div>`;
+  quiz.score++;
+ }else{
+  if(quiz.selected===null){
+   fb.innerHTML='<div class="feedback bad">Choose an answer first.</div>';
+   return;
+  }
+
+  if(quiz.selected===q.correct){
+   quiz.score++;
+   fb.innerHTML='<div class="feedback good">Correct! Great work. +10 XP</div>';
+  }else{
+   state.hearts=Math.max(0,state.hearts-1);
+   fb.innerHTML=`<div class="feedback bad">Not quite. Correct answer: ${q.a[q.correct]}</div>`;
+  }
+ }
+
+ document.getElementById('submitAnswer').disabled=true;
+ document.getElementById('nextQuestion').classList.remove('hidden');
+}
+
+function nextQuestion(){
+ quiz.index++;
+ quiz.selected=null;
+ renderQuestion();
+}
+
+function finishQuiz(){
+ let earned=quiz.score*10;
+ state.xp+=earned;
+ state.quizzes++;
+ state.hearts=Math.min(5,state.hearts+1);
+ save();
+
+ document.getElementById('quizArea').innerHTML=`
+ <div class="card" style="margin-top:18px;text-align:center">
+  <div class="icon">🏆</div>
+  <h2>Quiz complete!</h2>
+  <div class="stat">${quiz.score}/${quiz.items.length}</div>
+  <p>You earned ${earned} XP.</p>
+  <button onclick="beginSelectedQuiz()">Try again</button>
+  <button class="secondary" onclick="showPage('progress')">View progress</button>
+ </div>`;
+}
+
+/* SPEAKING */
+
+document.getElementById('quizCategory').innerHTML=
+ categories.map(x=>`<option>${x}</option>`).join('');
+
+document.getElementById('speakBtn').onclick=()=>{
+ let text=document.getElementById('speakText').value;
+
+ if(!('speechSynthesis'in window)){
+  document.getElementById('speechStatus').textContent='Speech playback is not supported in this browser.';
+  return;
+ }
+
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(text);
+ u.lang='en-US';
+ speechSynthesis.speak(u);
+ document.getElementById('speechStatus').textContent='Playing sentence…';
+};
+
+document.getElementById('newSentence').onclick=()=>{
+ let a=[
+  'Could you please help me?',
+  'I am learning something new every day.',
+  'What would you recommend?',
+  'I would like to share my opinion.',
+  'It was a pleasure meeting you.'
+ ];
+
+ document.getElementById('speakText').value=a[Math.floor(Math.random()*a.length)];
+ document.getElementById('creoleTranslation').classList.add('hidden');
+};
+
+/* HAITIAN CREOLE TRANSLATION */
+
 const creolePhrases={
 'Hello! My name is Alex. It is nice to meet you.':'Bonjou! Non mwen se Alex. Mwen kontan rankontre ou.',
 'Could you please help me?':'Èske ou ta kapab ede m, tanpri?',
@@ -147,11 +821,72 @@ const creolePhrases={
 'I would like to share my opinion.':'Mwen ta renmen pataje opinyon mwen.',
 'It was a pleasure meeting you.':'Se te yon plezi pou m te rankontre ou.'
 };
-const creoleWords={i:'mwen',am:'se / ap',my:'mwen',name:'non',alex:'Alex',is:'se',hello:'bonjou',it:'sa',nice:'bèl / agreyab',to:'pou',meet:'rankontre',you:'ou',could:'ta kapab',please:'tanpri',help:'ede',me:'mwen',learning:'aprann',learn:'aprann',something:'yon bagay',new:'nouvo',every:'chak',day:'jou',what:'kisa',would:'ta',recommend:'rekòmande',like:'renmen',share:'pataje',opinion:'opinyon',of:'nan',was:'te',a:'yon',pleasure:'plezi',meeting:'rankontre',the:'la',myself:'tèt mwen',we:'nou',are:'se / ye','isn’t':'pa',and:'ak',the:'la',please:'tanpri'};
-document.getElementById('translateBtn').onclick=()=>{const sentence=document.getElementById('speakText').value.trim();const box=document.getElementById('creoleTranslation');document.getElementById('creoleSentence').textContent=creolePhrases[sentence]||'Tradiksyon mo pa mo anba a. Pou yon tradiksyon fraz ki pi egzak, sèvi ak fraz pratik ki deja nan lis la.';document.getElementById('creoleWords').innerHTML=sentence.split(/\s+/).map(token=>{const clean=token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');const translated=creoleWords[clean.toLowerCase()]||'tradiksyon pa disponib';return `<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 8px;border:1px solid var(--line);border-radius:8px"><b>${clean||token}</b> = ${translated}</span>`}).join('');box.classList.remove('hidden')};
-document.getElementById('resetBtn').onclick=()=>{if(confirm('Reset all saved progress on this device?')){state={name:state.name,age:state.age,xp:0,hearts:5,streak:0,lastDay:'',completed:[],quizzes:0,theme:state.theme};save();renderStats()}};
-if(state.theme==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ Light mode'}
-document.getElementById('studentName').value=state.name;document.getElementById('studentAge').value=state.age;
-renderLevels();renderGrammar();renderVocab();renderStats();
+
+const creoleWords={
+i:'mwen',am:'se / ap',my:'mwen',name:'non',alex:'Alex',
+is:'se',hello:'bonjou',it:'sa',nice:'bèl / agreyab',
+to:'pou',meet:'rankontre',you:'ou',could:'ta kapab',
+please:'tanpri',help:'ede',me:'mwen',learning:'aprann',
+learn:'aprann',something:'yon bagay',new:'nouvo',
+every:'chak',day:'jou',what:'kisa',would:'ta',
+recommend:'rekòmande',like:'renmen',share:'pataje',
+opinion:'opinyon',of:'nan',was:'te',a:'yon',
+pleasure:'plezi',meeting:'rankontre',the:'la',
+myself:'tèt mwen',we:'nou',are:'se / ye',
+'isn’t':'pa',and:'ak'
+};
+
+document.getElementById('translateBtn').onclick=()=>{
+ const sentence=document.getElementById('speakText').value.trim();
+ const box=document.getElementById('creoleTranslation');
+
+ document.getElementById('creoleSentence').textContent=
+ creolePhrases[sentence]||
+ 'Tradiksyon mo pa mo anba a. Pou yon tradiksyon fraz ki pi egzak, sèvi ak fraz pratik ki deja nan lis la.';
+
+ document.getElementById('creoleWords').innerHTML=
+ sentence.split(/\s+/).map(token=>{
+  const clean=token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
+  const translated=creoleWords[clean.toLowerCase()]||'tradiksyon pa disponib';
+
+  return `<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 8px;border:1px solid var(--line);border-radius:8px"><b>${clean||token}</b> = ${translated}</span>`;
+ }).join('');
+
+ box.classList.remove('hidden');
+};
+
+/* RESET PROGRESS */
+
+document.getElementById('resetBtn').onclick=()=>{
+ if(confirm('Reset all saved progress on this device?')){
+  state={
+   name:state.name,
+   age:state.age,
+   xp:0,
+   hearts:5,
+   streak:0,
+   lastDay:'',
+   completed:[],
+   quizzes:0,
+   theme:state.theme
+  };
+  save();
+  renderStats();
+ }
+};
+
+/* STARTUP */
+
+if(state.theme==='dark'){
+ document.body.classList.add('dark');
+ document.getElementById('themeBtn').textContent='☀️ Light mode';
+}
+
+renderLevels();
+renderGrammar();
+renderVocab();
+renderStats();
 </script>
-</body></html>
+
+</body>
+</html>
