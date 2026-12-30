@@ -57,62 +57,34 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
 .topline{height:8px;background:var(--line);border-radius:10px;margin:15px 0}
 .topline span{display:block;height:100%;background:var(--brand);border-radius:10px}
 .footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
-
-/* WELCOME SCREENS */
-.welcome-screen{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:22px;
- background:linear-gradient(135deg,#5748d8,#9284ff);
-}
-.welcome-card{
- background:white;
- color:#17213b;
- width:100%;
- max-width:650px;
- padding:35px;
- border-radius:26px;
- text-align:center;
- box-shadow:0 20px 60px #17104444;
-}
+textarea,input,select{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);color:var(--text)}
+textarea{resize:vertical}
+label{display:grid;gap:7px}
+.welcome-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#5748d8,#9284ff)}
+.welcome-card{background:white;color:#17213b;width:100%;max-width:650px;padding:35px;border-radius:26px;text-align:center;box-shadow:0 20px 60px #17104444}
 .welcome-logo{font-size:75px;margin-bottom:8px}
 .welcome-card h1{font-size:32px;margin:8px 0}
 .welcome-card p{color:#68738d;line-height:1.6}
-.welcome-card input{
- display:block;
- width:100%;
- margin:12px 0;
- padding:14px;
- background:white;
- color:#17213b;
- border:1px solid #e0e2ed;
-}
+.welcome-card input{display:block;width:100%;margin:12px 0;padding:14px;background:white;color:#17213b;border:1px solid #e0e2ed}
 .welcome-card button{width:100%;margin-top:12px;padding:15px}
-.welcome-choice{
- background:#f5f4ff;
- color:#302b64;
- border:1px solid #dedaff;
- text-align:left;
-}
+.welcome-choice{background:#f5f4ff;color:#302b64;border:1px solid #dedaff;text-align:left}
 .welcome-choice:hover{background:#e9e6ff}
-.welcome-card .back-button{
- background:white;
- color:#5145c5;
- border:1px solid #dedaff;
-}
+.welcome-card .back-button{background:white;color:#5145c5;border:1px solid #dedaff}
+.lesson-content{line-height:1.7}
+.lesson-content h3{margin-top:22px}
+.word-chip{display:inline-block;margin:3px 6px 3px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
 @media(max-width:500px){
  .welcome-card{padding:23px}
  .welcome-card h1{font-size:27px}
  .hero{padding:20px}
+ nav{margin:10px auto}
 }
 </style>
 </head>
 
 <body>
 
-<!-- FIRST SCREEN -->
+<!-- WELCOME -->
 <section id="welcomeScreen" class="welcome-screen">
  <div class="welcome-card">
   <div class="welcome-logo">📚🎓</div>
@@ -124,7 +96,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  </div>
 </section>
 
-<!-- NAME AND AGE -->
+<!-- REGISTRATION -->
 <section id="registrationScreen" class="welcome-screen hidden">
  <div class="welcome-card">
   <div class="welcome-logo">👋</div>
@@ -184,6 +156,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
 
 <main>
 
+<!-- HOME -->
 <section id="home" class="page active">
  <div class="hero">
   <div class="row">
@@ -196,20 +169,23 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
    <div style="font-size:75px">🎓📚</div>
   </div>
  </div>
+
  <div class="grid">
   <div class="card"><div class="icon">⭐</div><div class="stat" id="homeXP">0 XP</div><div class="muted small">Total experience</div></div>
   <div class="card"><div class="icon">🔥</div><div class="stat" id="homeStreak">0 days</div><div class="muted small">Learning streak</div></div>
   <div class="card"><div class="icon">❤️</div><div class="stat" id="homeHearts">5</div><div class="muted small">Hearts available</div></div>
   <div class="card"><div class="icon">🏅</div><div class="stat" id="homeDone">0</div><div class="muted small">Lessons completed</div></div>
  </div>
+
  <h2 class="section-title">Keep learning</h2>
  <div class="grid">
-  <div class="card"><div class="icon">🗺️</div><h3>Learning path</h3><p class="muted">Choose a level and unlock lessons as you progress.</p><button onclick="showPage('courses')">Explore courses</button></div>
+  <div class="card"><div class="icon">🗺️</div><h3>Learning path</h3><p class="muted">Choose a level and explore lessons.</p><button onclick="showPage('courses')">Explore courses</button></div>
   <div class="card"><div class="icon">⚡</div><h3>Daily challenge</h3><p class="muted">Try a quick set of questions today.</p><button onclick="startQuiz('Beginner','Multiple Choice',10)">Start challenge</button></div>
-  <div class="card"><div class="icon">🎤</div><h3>Speak up</h3><p class="muted">Practice saying useful English sentences.</p><button onclick="showPage('speaking')">Practice speaking</button></div>
+  <div class="card"><div class="icon">🎤</div><h3>Speak up</h3><p class="muted">Practice useful English sentences.</p><button onclick="showPage('speaking')">Practice speaking</button></div>
  </div>
 </section>
 
+<!-- COURSES -->
 <section id="courses" class="page">
  <div class="hero">
   <h2>📚 Choose your learning level</h2>
@@ -219,6 +195,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  <div id="lessonArea"></div>
 </section>
 
+<!-- QUIZZES -->
 <section id="quizzes" class="page">
  <div class="hero">
   <h2>🧠 Quiz center</h2>
@@ -226,22 +203,36 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  </div>
  <div class="card">
   <div class="grid">
-   <label>Level<select id="quizLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+   <label>Level
+    <select id="quizLevel">
+     <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+    </select>
+   </label>
    <label>Question type<select id="quizCategory"></select></label>
-   <label>Difficulty<select id="quizDifficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label>
-   <label>Questions<select id="quizCount"><option>10</option><option>20</option><option>30</option><option>40</option></select></label>
+   <label>Difficulty
+    <select id="quizDifficulty">
+     <option>Easy</option><option selected>Medium</option><option>Hard</option>
+    </select>
+   </label>
+   <label>Questions
+    <select id="quizCount">
+     <option>10</option><option>20</option><option>30</option><option>40</option>
+    </select>
+   </label>
   </div>
-  <p class="muted small">A quiz round selects questions randomly from the chosen level and category.</p>
+  <p class="muted small">Questions are selected randomly from the chosen level and category.</p>
   <button onclick="beginSelectedQuiz()">Start quiz</button>
  </div>
  <div id="quizArea" class="quizbox"></div>
 </section>
 
+<!-- SPEAKING -->
 <section id="speaking" class="page">
  <div class="hero">
   <h2>🎤 Speaking practice</h2>
   <p class="muted">Read a sentence, listen to it, then practice saying it aloud.</p>
  </div>
+
  <div class="card">
   <label for="speakText">Practice sentence</label>
   <textarea id="speakText" rows="3" style="width:100%">Hello! My name is Alex. It is nice to meet you.</textarea>
@@ -250,17 +241,24 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
    <button class="secondary" id="newSentence">New sentence</button>
    <button class="secondary" id="translateBtn">🇭🇹 Translate to Creole</button>
   </div>
+
   <div id="creoleTranslation" class="card hidden" style="margin-top:14px">
-   <h3>🇭🇹 Haitian Creole translation</h3>
-   <p><b>Sentence:</b> <span id="creoleSentence"></span></p>
-   <p><b>Word by word:</b></p>
+   <h3>🇭🇹 Tradiksyon an Kreyòl Ayisyen</h3>
+   <p><b>English:</b></p>
+   <p id="englishSentence"></p>
+   <hr style="border:0;border-top:1px solid var(--line)">
+   <p><b>Tradiksyon kreyòl:</b></p>
+   <p id="creoleSentence" style="font-size:19px;line-height:1.7;font-weight:600"></p>
+   <p><b>Mo pa mo:</b></p>
    <div id="creoleWords" class="muted"></div>
   </div>
-  <p class="muted small">Your browser may ask permission before using speech features. Speech recognition availability depends on your device and browser.</p>
+
+  <p class="muted small">Speech playback depends on your browser and device.</p>
   <div id="speechStatus" class="muted"></div>
  </div>
 </section>
 
+<!-- GRAMMAR -->
 <section id="grammar" class="page">
  <div class="hero">
   <h2>✏️ Grammar library</h2>
@@ -269,6 +267,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  <div class="grid" id="grammarCards"></div>
 </section>
 
+<!-- VOCABULARY -->
 <section id="vocabulary" class="page">
  <div class="hero">
   <h2>📖 Vocabulary builder</h2>
@@ -277,6 +276,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  <div class="grid" id="vocabCards"></div>
 </section>
 
+<!-- SETTINGS -->
 <section id="settings" class="page">
  <div class="hero">
   <h2>⚙️ Settings</h2>
@@ -284,7 +284,8 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  </div>
  <div class="card">
   <h3>🌙 Appearance</h3>
-  <p class="muted">Switch between light and dark mode using the button in the menu.</p>
+  <p class="muted">Switch between light and dark mode using the menu button.</p>
+  <button class="secondary" onclick="toggleTheme()">Change appearance</button>
  </div>
  <div class="card" style="margin-top:14px">
   <h3>ℹ️ About Us</h3>
@@ -294,6 +295,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  </div>
 </section>
 
+<!-- PROGRESS -->
 <section id="progress" class="page">
  <div class="hero">
   <h2>🏆 Your progress</h2>
@@ -308,21 +310,28 @@ main{max-width:1120px;margin:0 auto;padding:8px 16px 45px}
  <div class="card" style="margin-top:14px">
   <h3>Achievements</h3>
   <div id="badges" class="grid"></div>
+  <h3 style="margin-top:22px">Learning progress</h3>
+  <div id="levelProgress"></div>
   <button class="secondary" id="resetBtn">Reset my progress</button>
  </div>
 </section>
 
 </main>
 
-<div class="footer">Speak Up Academy · Learn a little every day · <a href="mailto:marckenssavois0@gmail.com">Contact us</a> · About us</div>
+<div class="footer">
+ Speak Up Academy · Learn a little every day ·
+ <a href="mailto:marckenssavois0@gmail.com">Contact us</a> · About us
+</div>
 </div>
 
 <script>
 const KEY='speakUpAcademy_v3';
 
-const categories=['Multiple Choice','True or False','Writing','Fill in the Blanks','Vocabulary','Grammar','Sentence Correction','Reading Comprehension','Word Matching'];
-
-let state=load();
+const categories=[
+ 'Multiple Choice','True or False','Writing','Fill in the Blanks',
+ 'Vocabulary','Grammar','Sentence Correction',
+ 'Reading Comprehension','Word Matching'
+];
 
 function load(){
  try{
@@ -331,9 +340,14 @@ function load(){
    lastDay:'',completed:[],quizzes:0,theme:'light'
   },JSON.parse(localStorage.getItem(KEY)||'{}'));
  }catch(e){
-  return {name:'',age:'',xp:0,hearts:5,streak:0,lastDay:'',completed:[],quizzes:0,theme:'light'};
+  return {
+   name:'',age:'',xp:0,hearts:5,streak:0,
+   lastDay:'',completed:[],quizzes:0,theme:'light'
+  };
  }
 }
+
+let state=load();
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(state));
@@ -355,8 +369,8 @@ function backToWelcome(){
 }
 
 function saveRegistration(){
- let name=document.getElementById('startName').value.trim();
- let age=document.getElementById('startAge').value;
+ const name=document.getElementById('startName').value.trim();
+ const age=document.getElementById('startAge').value;
 
  if(!name){
   alert('Please enter your name.');
@@ -374,7 +388,8 @@ function saveRegistration(){
 
  document.getElementById('registrationScreen').classList.add('hidden');
  document.getElementById('choicesScreen').classList.remove('hidden');
- document.getElementById('studentWelcome').textContent='Welcome, '+name+'! What would you like to learn?';
+ document.getElementById('studentWelcome').textContent=
+  'Welcome, '+name+'! What would you like to learn?';
 }
 
 function backToRegistration(){
@@ -389,7 +404,7 @@ function enterAcademy(page){
  showPage(page);
 }
 
-/* LESSONS: EXACTLY 5 PER LEVEL */
+/* LESSONS */
 
 const lessons={
  Beginner:[
@@ -416,7 +431,7 @@ const lessons={
 };
 
 const lessonText={
-'Greetings and Introductions':'Use greetings such as “Hello”, “Good morning”, and “How are you?”. Introduce yourself with “My name is…” and respond politely.',
+'Greetings and Introductions':'Use greetings such as Hello, Good morning, and How are you? Introduce yourself with My name is... and respond politely.',
 'Everyday English':'Practice common expressions for daily routines, asking for help, and being polite.',
 'Numbers and Time':'Learn numbers, dates, days of the week, and how to ask or tell the time.',
 'Family and Friends':'Describe family members and friends using simple relationship words.',
@@ -433,30 +448,166 @@ const lessonText={
 'Fluent Communication':'Connect ideas smoothly, clarify meaning, and adapt language to your audience.'
 };
 
+const lessonExamples={
+'Greetings and Introductions':[
+ 'Hello! My name is Maria.',
+ 'Good morning! How are you?',
+ 'Nice to meet you.'
+],
+'Everyday English':[
+ 'Could you help me, please?',
+ 'I usually wake up early.',
+ 'Thank you for your help.'
+],
+'Numbers and Time':[
+ 'It is three o’clock.',
+ 'Today is Monday.',
+ 'My birthday is in June.'
+],
+'Family and Friends':[
+ 'My sister is kind.',
+ 'My family is very supportive.',
+ 'My best friend likes reading.'
+],
+'Food and Drinks':[
+ 'I would like a glass of water.',
+ 'My favorite food is rice.',
+ 'May I see the menu?'
+],
+'Daily Conversations':[
+ 'What did you do today?',
+ 'That sounds interesting.',
+ 'Could you explain that again?'
+],
+'Past and Future Tenses':[
+ 'I visited my grandmother yesterday.',
+ 'I will study tomorrow.',
+ 'We were watching a movie.'
+],
+'Describing Experiences':[
+ 'The trip was exciting.',
+ 'I learned something useful.',
+ 'It was a memorable experience.'
+],
+'Travel and Directions':[
+ 'Turn left at the next street.',
+ 'The library is beside the bank.',
+ 'How can I get to the station?'
+],
+'Expressing Opinions':[
+ 'In my opinion, education is important.',
+ 'I agree because it is helpful.',
+ 'I understand your point, however...'
+],
+'Professional English':[
+ 'I am writing to request information.',
+ 'Thank you for your consideration.',
+ 'I look forward to your response.'
+],
+'Advanced Grammar':[
+ 'Although it was difficult, we continued.',
+ 'The student who won the award is my friend.',
+ 'Had I known, I would have prepared.'
+],
+'Debates and Discussions':[
+ 'The evidence supports this argument.',
+ 'One possible counterargument is...',
+ 'I respectfully disagree because...'
+],
+'Academic Vocabulary':[
+ 'The results indicate a significant difference.',
+ 'This evidence supports the conclusion.',
+ 'The study examines several factors.'
+],
+'Fluent Communication':[
+ 'To clarify my previous statement...',
+ 'Another perspective worth considering is...',
+ 'Overall, the evidence suggests...'
+]
+};
+
 function renderStats(){
- document.getElementById('homeXP').textContent=state.xp+' XP';
- document.getElementById('pXP').textContent=state.xp;
- document.getElementById('homeStreak').textContent=state.streak+' days';
- document.getElementById('pStreak').textContent=state.streak;
- document.getElementById('homeHearts').textContent=state.hearts;
- document.getElementById('homeDone').textContent=state.completed.length;
- document.getElementById('pLessons').textContent=state.completed.length;
- document.getElementById('pQuizzes').textContent=state.quizzes;
+ const ids={
+  homeXP:state.xp+' XP',
+  pXP:state.xp,
+  homeStreak:state.streak+' days',
+  pStreak:state.streak,
+  homeHearts:state.hearts,
+  homeDone:state.completed.length,
+  pLessons:state.completed.length,
+  pQuizzes:state.quizzes
+ };
+
+ Object.keys(ids).forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=ids[id];
+ });
 
  document.getElementById('welcome').textContent=
- state.name?'Welcome back, '+state.name+'! 👋':'Welcome to Speak Up Academy! 👋';
+  state.name?'Welcome back, '+state.name+'! 👋':'Welcome to Speak Up Academy! 👋';
 
- document.getElementById('badges').innerHTML=[
+ const badges=[
   ['🌱','First steps',state.xp>=10],
   ['⭐','100 XP',state.xp>=100],
   ['🏆','Quiz learner',state.quizzes>=1],
-  ['📚','Five lessons',state.completed.length>=5]
- ].map(x=>`<div class="card"><div class="icon">${x[0]}</div><b>${x[1]}</b><p class="small muted">${x[2]?'Unlocked':'Keep learning to unlock'}</p></div>`).join('');
+  ['📚','Five lessons',state.completed.length>=5],
+  ['🎓','Course explorer',state.completed.length>=10],
+  ['🔥','Learning streak',state.streak>=3],
+  ['💎','XP champion',state.xp>=500],
+  ['🏅','Academy master',state.completed.length>=15]
+ ];
+
+ document.getElementById('badges').innerHTML=badges.map(x=>
+  `<div class="card">
+   <div class="icon">${x[0]}</div>
+   <b>${x[1]}</b>
+   <p class="small muted">${x[2]?'Unlocked ✓':'Keep learning to unlock'}</p>
+  </div>`
+ ).join('');
+
+ document.getElementById('levelProgress').innerHTML=
+  Object.keys(lessons).map(level=>{
+   const done=lessons[level].filter(title=>
+    state.completed.includes(level+'|'+title)
+   ).length;
+   const percent=done/lessons[level].length*100;
+   return `<div style="margin:14px 0">
+    <div class="row"><b>${level}</b><span class="small muted">${done}/5 lessons</span></div>
+    <div class="bar"><span style="width:${percent}%"></span></div>
+   </div>`;
+  }).join('');
 }
 
+/* LEARNING STREAK */
+
+function updateStreak(){
+ const today=new Date().toLocaleDateString('en-CA');
+
+ if(state.lastDay===today)return;
+
+ const yesterday=new Date();
+ yesterday.setDate(yesterday.getDate()-1);
+ const yesterdayString=yesterday.toLocaleDateString('en-CA');
+
+ if(state.lastDay===yesterdayString){
+  state.streak++;
+ }else{
+  state.streak=1;
+ }
+
+ state.lastDay=today;
+}
+
+/* NAVIGATION */
+
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
- document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('.page').forEach(p=>
+  p.classList.toggle('active',p.id===id)
+ );
+
+ document.querySelectorAll('nav [data-page]').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===id)
+ );
 
  if(id==='courses')renderLevels();
  if(id==='grammar')renderGrammar();
@@ -470,102 +621,179 @@ document.querySelectorAll('nav [data-page]').forEach(b=>{
  b.addEventListener('click',()=>showPage(b.dataset.page));
 });
 
-document.getElementById('themeBtn').onclick=()=>{
+function toggleTheme(){
  state.theme=state.theme==='dark'?'light':'dark';
  document.body.classList.toggle('dark',state.theme==='dark');
- document.getElementById('themeBtn').textContent=state.theme==='dark'?'☀️ Light mode':'🌙 Dark mode';
+ document.getElementById('themeBtn').textContent=
+  state.theme==='dark'?'☀️ Light mode':'🌙 Dark mode';
  save();
-};
+}
+
+document.getElementById('themeBtn').onclick=toggleTheme;
+
+/* COURSE DISPLAY */
 
 function renderLevels(){
  document.getElementById('levelCards').innerHTML=
- Object.keys(lessons).map((l,i)=>`
- <div class="card">
-  <div class="icon">${['🌱','🚀','🎓'][i]}</div>
-  <h3>${l}</h3>
-  <p class="muted">${lessons[l].length} learning units</p>
-  <button onclick="showLessons('${l}')">Explore ${l}</button>
- </div>`).join('');
+ Object.keys(lessons).map((level,i)=>{
+  const done=lessons[level].filter(title=>
+   state.completed.includes(level+'|'+title)
+  ).length;
+
+  return `<div class="card">
+   <div class="icon">${['🌱','🚀','🎓'][i]}</div>
+   <h3>${level}</h3>
+   <p class="muted">5 learning units</p>
+   <div class="bar"><span style="width:${done/5*100}%"></span></div>
+   <p class="small muted">${done}/5 completed</p>
+   <button onclick="showLessons('${level}')">Explore ${level}</button>
+  </div>`;
+ }).join('');
 }
 
 function showLessons(level){
  document.getElementById('lessonArea').innerHTML=`
  <h2 class="section-title">${level} lessons</h2>
  <div class="lesson-list">
- ${lessons[level].map((x,i)=>{
-  let done=state.completed.includes(level+'|'+x);
-  return `
-  <div class="lesson">
+ ${lessons[level].map((title,i)=>{
+  const done=state.completed.includes(level+'|'+title);
+  return `<div class="lesson">
    <div>
-    <b>${i+1}. ${x}</b>
+    <b>${i+1}. ${title}</b>
     <div class="small muted">${done?'Completed ✓':'Lesson and practice'}</div>
    </div>
-   <button ${done?'class="secondary"':''} onclick="openLesson('${level}',${i})">${done?'Review':'Start'}</button>
+   <button ${done?'class="secondary"':''} onclick="openLesson('${level}',${i})">
+    ${done?'Review':'Start'}
+   </button>
   </div>`;
  }).join('')}
  </div>`;
 }
 
 function openLesson(level,i){
- let title=lessons[level][i];
+ const title=lessons[level][i];
+ const examples=lessonExamples[title]||[];
 
  document.getElementById('lessonArea').innerHTML=`
- <div class="card">
+ <div class="card lesson-content">
   <span class="pill">${level}</span>
   <h2>${title}</h2>
+
+  <h3>📖 Lesson explanation</h3>
   <p>${lessonText[title]}</p>
-  <h3>Try it</h3>
-  <p>Write one sentence using something you learned in this lesson.</p>
-  <textarea id="lessonAnswer" rows="3" style="width:100%" placeholder="Write your sentence here..."></textarea>
-  <div class="row">
-   <button onclick="completeLesson('${level}','${title}')">Mark lesson complete</button>
+
+  <h3>💡 Examples</h3>
+  <ul>${examples.map(x=>`<li>${x}</li>`).join('')}</ul>
+
+  <h3>🇭🇹 An Kreyòl</h3>
+  <p>${lessonCreole[title]||'Aprann nouvo mo ak ekspresyon angle yo. Pratike avèk egzanp yo.'}</p>
+
+  <h3>✍️ Your practice</h3>
+  <p>Write one or more sentences using something you learned.</p>
+  <textarea id="lessonAnswer" rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
+  <h3>🧠 Quick challenge</h3>
+  <p>Explain what you learned in this lesson using your own words.</p>
+  <textarea id="lessonChallenge" rows="3" style="width:100%" placeholder="Write your explanation..."></textarea>
+
+  <div class="row" style="margin-top:15px">
+   <button onclick="completeLesson('${level}',${i})">Mark lesson complete ✓</button>
    <button class="secondary" onclick="showLessons('${level}')">Back to lessons</button>
   </div>
  </div>`;
 }
 
-function completeLesson(level,title){
- let key=level+'|'+title;
+const lessonCreole={
+'Greetings and Introductions':'Aprann kijan pou salye moun, prezante tèt ou epi reponn avèk respè.',
+'Everyday English':'Pratike ekspresyon ou itilize chak jou pou pale, mande èd ak montre politès.',
+'Numbers and Time':'Aprann chif, dat, jou nan semèn nan ak fason pou di lè.',
+'Family and Friends':'Aprann dekri fanmi ou ak zanmi ou.',
+'Food and Drinks':'Aprann non manje ak bwason ansanm ak fason pou kòmande.',
+'Daily Conversations':'Pratike kesyon, repons ak fason pou kontinye yon konvèsasyon.',
+'Past and Future Tenses':'Aprann pale sou bagay ki te pase ak bagay ki pral pase.',
+'Describing Experiences':'Aprann dekri evènman, kote ak eksperyans avèk detay.',
+'Travel and Directions':'Aprann mande direksyon ak eksplike kijan pou ale yon kote.',
+'Expressing Opinions':'Aprann pataje opinyon ou, bay rezon epi respekte opinyon lòt moun.',
+'Professional English':'Aprann itilize langaj ki klè, politès ak pwofesyonèl.',
+'Advanced Grammar':'Revize estrikti fraz ki pi konplike ak bon itilizasyon vèb.',
+'Debates and Discussions':'Aprann defann yon lide avèk rezon ak egzanp.',
+'Academic Vocabulary':'Aprann mo ki itil pou esplike lide ak analize enfòmasyon.',
+'Fluent Communication':'Aprann konekte lide epi kominike avèk plis presizyon.'
+};
+
+function completeLesson(level,index){
+ const title=lessons[level][index];
+ const key=level+'|'+title;
+ const answer=document.getElementById('lessonAnswer')?.value.trim();
+ const challenge=document.getElementById('lessonChallenge')?.value.trim();
+
+ if(!answer||!challenge){
+  alert('Complete both practice activities before finishing the lesson.');
+  return;
+ }
 
  if(!state.completed.includes(key)){
   state.completed.push(key);
   state.xp+=20;
+  updateStreak();
   save();
  }
 
  showLessons(level);
 }
 
+/* GRAMMAR */
+
 function renderGrammar(){
- let data=[
-  ['Present Simple','Use for habits and facts. Example: “She studies every day.”'],
-  ['Past Simple','Use for completed past actions. Example: “We visited the museum.”'],
-  ['Future Simple','Use “will” for future actions. Example: “I will call tomorrow.”'],
-  ['Present Continuous','Use am/is/are + verb-ing for actions happening now.'],
-  ['Present Perfect','Use have/has + past participle for experiences or actions connected to now.']
+ const data=[
+  ['Present Simple','Use for habits and facts. Example: She studies every day.','Egzanp: Li etidye chak jou.'],
+  ['Past Simple','Use for completed past actions. Example: We visited the museum.','Egzanp: Nou te vizite mize a.'],
+  ['Future Simple','Use will for future actions. Example: I will call tomorrow.','Egzanp: M ap rele demen.'],
+  ['Present Continuous','Use am/is/are + verb-ing for actions happening now.','Sèvi ak am/is/are ak vèb ki fini ak -ing pou aksyon k ap fèt kounye a.'],
+  ['Present Perfect','Use have/has + past participle for experiences or actions connected to now.','Sèvi ak have/has ak past participle pou eksperyans oswa aksyon ki gen rapò ak prezan.']
  ];
 
  document.getElementById('grammarCards').innerHTML=data.map(x=>
- `<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`
+  `<div class="card">
+   <h3>${x[0]}</h3>
+   <p class="muted">${x[1]}</p>
+   <p><b>🇭🇹 Kreyòl:</b> ${x[2]}</p>
+  </div>`
  ).join('');
 }
 
+/* VOCABULARY */
+
 function renderVocab(){
- let data=[
-  ['Happy','Feeling pleasure or joy.'],
-  ['Brave','Ready to face something difficult.'],
-  ['Beautiful','Pleasing to the senses or mind.'],
-  ['Improve','To make something better.'],
-  ['Discover','To find something new.'],
-  ['Confident','Feeling sure about your ability.'],
-  ['Journey','The act of travelling from one place to another.'],
-  ['Honest','Truthful and fair.'],
-  ['Create','To make something new.'],
-  ['Achieve','To successfully reach a goal.']
+ const data=[
+  ['Happy','Feeling pleasure or joy.','Kè kontan'],
+  ['Brave','Ready to face something difficult.','Vanyan'],
+  ['Beautiful','Pleasing to the senses or mind.','Bèl'],
+  ['Improve','To make something better.','Amelyore'],
+  ['Discover','To find something new.','Dekouvri'],
+  ['Confident','Feeling sure about your ability.','Gen konfyans'],
+  ['Journey','The act of travelling from one place to another.','Vwayaj'],
+  ['Honest','Truthful and fair.','Onèt'],
+  ['Create','To make something new.','Kreye'],
+  ['Achieve','To successfully reach a goal.','Reyalize'],
+  ['Knowledge','Information and understanding.','Konesans'],
+  ['Opportunity','A chance to do something.','Opòtinite'],
+  ['Respect','Showing consideration for others.','Respè'],
+  ['Responsible','Being trusted to do what is expected.','Responsab'],
+  ['Communicate','To share information or ideas.','Kominike'],
+  ['Develop','To grow or improve.','Devlope'],
+  ['Environment','The surroundings around us.','Anviwònman'],
+  ['Experience','Knowledge gained through doing something.','Eksperyans'],
+  ['Determine','To decide or establish something.','Detèmine'],
+  ['Achivement','Something successfully completed.','Reyalizasyon']
  ];
 
  document.getElementById('vocabCards').innerHTML=data.map(x=>
- `<div class="card"><h3>${x[0]}</h3><p class="muted">${x[1]}</p></div>`
+  `<div class="card">
+   <h3>${x[0]}</h3>
+   <p class="muted">${x[1]}</p>
+   <p><b>🇭🇹 Kreyòl:</b> ${x[2]}</p>
+  </div>`
  ).join('');
 }
 
@@ -575,70 +803,66 @@ const bank={
  Beginner:[
  ['What is a polite greeting in the morning?',['Good morning','Good night','Goodbye','See you'],0,'Multiple Choice'],
  ['Choose the correct sentence.',['She are happy.','She is happy.','She am happy.','She be happy.'],1,'Multiple Choice'],
- ['Which word means the opposite of “hot”?',['Warm','Cold','Bright','Fast'],1,'Vocabulary'],
- ['“I ___ a student.”',['is','are','am','be'],2,'Fill in the Blanks'],
+ ['Which word means the opposite of hot?',['Warm','Cold','Bright','Fast'],1,'Vocabulary'],
+ ['I ___ a student.',['is','are','am','be'],2,'Fill in the Blanks'],
  ['A noun names a person, place, thing, or idea.',['True','False'],0,'True or False'],
- ['Choose the correct plural of “book”.',['bookes','books','bookies','book'],1,'Grammar'],
+ ['Choose the correct plural of book.',['bookes','books','bookies','book'],1,'Grammar'],
  ['Which sentence is correct?',['He go to school.','He goes to school.','He going school.','He gone school.'],1,'Sentence Correction'],
  ['Mia wakes up at seven. She eats breakfast, then walks to school. What does Mia do after breakfast?',['Goes to bed','Walks to school','Plays football','Eats dinner'],1,'Reading Comprehension'],
- ['Match “quick” with its closest meaning.',['Fast','Slow','Quiet','Late'],0,'Word Matching'],
+ ['Match quick with its closest meaning.',['Fast','Slow','Quiet','Late'],0,'Word Matching'],
  ['Which phrase introduces your name?',['My name is Sam.','I am fine, thanks.','See you later.','Good night.'],0,'Multiple Choice']
  ],
  Intermediate:[
- ['Choose the correct past tense: “Yesterday, we ___ a film.”',['watch','watched','watches','watching'],1,'Grammar'],
+ ['Choose the correct past tense: Yesterday, we ___ a film.',['watch','watched','watches','watching'],1,'Grammar'],
  ['Which phrase politely asks for directions?',['Move now.','Could you tell me how to get there?','You must show me.','Where you go?'],1,'Multiple Choice'],
- ['“Although” is commonly used to show contrast.',['True','False'],0,'True or False'],
+ ['Although is commonly used to show contrast.',['True','False'],0,'True or False'],
  ['I have lived here ___ 2020.',['for','since','at','during'],1,'Fill in the Blanks'],
- ['Choose a synonym for “reliable”.',['Trustworthy','Careless','Unclear','Sudden'],0,'Vocabulary'],
+ ['Choose a synonym for reliable.',['Trustworthy','Careless','Unclear','Sudden'],0,'Vocabulary'],
  ['Choose the correct sentence.',['They was waiting.','They were waiting.','They is waiting.','They be waiting.'],1,'Sentence Correction'],
  ['Which sentence expresses an opinion?',['Water freezes at 0°C.','I believe reading is useful.','The bus leaves at 8.','There are seven days in a week.'],1,'Multiple Choice'],
  ['Nora missed the train because traffic was heavy. What caused Nora to miss the train?',['Rain','Heavy traffic','A broken phone','A late lunch'],1,'Reading Comprehension'],
- ['Match “purchase” with its everyday meaning.',['Buy','Borrow','Lose','Repair'],0,'Word Matching'],
- ['“If I had more time, I would learn another language.” describes an unreal or imagined situation.',['True','False'],0,'Grammar']
+ ['Match purchase with its everyday meaning.',['Buy','Borrow','Lose','Repair'],0,'Word Matching'],
+ ['If I had more time, I would learn another language. This describes an imagined situation.',['True','False'],0,'Grammar']
  ],
  Advanced:[
- ['Choose the best connector: “The evidence was limited; ___, the team reached a cautious conclusion.”',['nevertheless','because','unless','meanwhile'],0,'Grammar'],
+ ['Choose the best connector: The evidence was limited; ___, the team reached a cautious conclusion.',['nevertheless','because','unless','meanwhile'],0,'Grammar'],
  ['Which sentence uses the passive voice?',['The committee approved the plan.','The plan was approved by the committee.','The committee is approving the plan.','The committee will approve the plan.'],1,'Multiple Choice'],
- ['“Meticulous” means careless and rushed.',['True','False'],1,'Vocabulary'],
+ ['Meticulous means careless and rushed.',['True','False'],1,'Vocabulary'],
  ['The proposal was praised ___ its clarity.',['for','by','at','with'],0,'Fill in the Blanks'],
- ['Choose the closest meaning of “substantiate”.',['Support with evidence','Make less clear','Dismiss quickly','Repeat loudly'],0,'Vocabulary'],
- ['Choose the most concise correction: “Due to the fact that it rained, the event was cancelled.”',['Because it rained, the event was cancelled.','On account of rain happening, the event got cancelled.','The event, due to rain, was cancelled by reason.','It was raining and that is the reason why cancellation happened.'],0,'Sentence Correction'],
+ ['Choose the closest meaning of substantiate.',['Support with evidence','Make less clear','Dismiss quickly','Repeat loudly'],0,'Vocabulary'],
+ ['Choose the most concise correction.',['Because it rained, the event was cancelled.','On account of rain happening, the event got cancelled.','The event, due to rain, was cancelled by reason.','It was raining and that is the reason why cancellation happened.'],0,'Sentence Correction'],
  ['Which opening is most appropriate for a formal analytical essay?',['Hey, here is my take.','This essay examines the factors contributing to the issue.','So basically, this thing is big.','You know what happened?'],1,'Writing'],
- ['The report distinguishes correlation from causation and warns that the observed relationship may result from a third variable. What caution does the report make?',['The relationship proves causation.','A third factor may explain the relationship.','The variables are unrelated by definition.','The data must be ignored.'],1,'Reading Comprehension'],
- ['Match “ambiguous” with its meaning.',['Open to more than one interpretation','Extremely accurate','Easy to measure','Completely unrelated'],0,'Word Matching'],
- ['“Had the team reviewed the data earlier, it might have avoided the error.” is an inverted conditional.',['True','False'],0,'Grammar']
+ ['The report warns that a third variable may explain an observed relationship. What caution does it make?',['The relationship proves causation.','A third factor may explain the relationship.','The variables are unrelated by definition.','The data must be ignored.'],1,'Reading Comprehension'],
+ ['Match ambiguous with its meaning.',['Open to more than one interpretation','Extremely accurate','Easy to measure','Completely unrelated'],0,'Word Matching'],
+ ['Had the team reviewed the data earlier, it might have avoided the error. This is an inverted conditional.',['True','False'],0,'Grammar']
  ]
 };
 
 function makeQuestions(level,category){
- let base=bank[level];
+ const base=bank[level];
  let out=[];
 
- for(let i=0;i<200;i++){
-  let b=base[i%base.length].slice();
-  let cat=b[3];
-
-  if(category!=='All'&&cat!==category)continue;
-
-  out.push({
-   q:b[0],a:b[1],correct:b[2],cat:cat,kind:'mc'
-  });
- }
-
  if(category==='Writing'){
-  out=[];
-  let prompts=level==='Beginner'
+  const prompts=level==='Beginner'
    ?['Write a greeting and introduce yourself.','Write two sentences about your family.','Describe your favorite food.']
    :level==='Intermediate'
    ?['Describe a memorable day using past tense.','Give your opinion about learning languages and explain why.','Write directions from your home to a nearby place.']
-   :['Write a short argument supporting a position with two reasons.','Summarize a complex idea clearly and formally.','Write a professional email requesting information.'];
+   :['Write an argument supporting a position with two reasons.','Summarize a complex idea clearly and formally.','Write a professional email requesting information.'];
 
-  for(let i=0;i<200;i++){
+  for(let i=0;i<40;i++){
    out.push({
     q:prompts[i%prompts.length],
     writing:true,
     model:'A clear response that answers the prompt, uses suitable vocabulary, and has correct sentence structure.'
    });
+  }
+  return out;
+ }
+
+ for(let i=0;i<base.length;i++){
+  const b=base[i];
+  if(category==='All'||b[3]===category){
+   out.push({q:b[0],a:b[1],correct:b[2],cat:b[3]});
   }
  }
 
@@ -662,7 +886,7 @@ function startQuiz(level,category,count){
  let all=makeQuestions(level,category);
 
  if(!all.length){
-  alert('No questions available for this category yet.');
+  alert('No questions available for this category yet. Try another category.');
   return;
  }
 
@@ -683,14 +907,14 @@ function startQuiz(level,category,count){
 }
 
 function renderQuestion(){
- let area=document.getElementById('quizArea');
+ const area=document.getElementById('quizArea');
 
  if(quiz.index>=quiz.items.length){
   finishQuiz();
   return;
  }
 
- let q=quiz.items[quiz.index];
+ const q=quiz.items[quiz.index];
 
  area.innerHTML=`
  <div class="card" style="margin-top:18px">
@@ -703,8 +927,11 @@ function renderQuestion(){
   </div>
   <h2>${q.q}</h2>
   ${q.writing
-   ?`<textarea id="writtenAnswer" rows="5" style="width:100%" placeholder="Write your answer..."></textarea><p class="muted small">Writing is self-reviewed: compare your response with the guidance after submitting.</p>`
-   :q.a.map((a,i)=>`<button class="choice" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')
+   ?`<textarea id="writtenAnswer" rows="5" style="width:100%" placeholder="Write your answer..."></textarea>
+     <p class="muted small">Writing is self-reviewed. Check your grammar, spelling, and punctuation.</p>`
+   :q.a.map((a,i)=>
+    `<button class="choice" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`
+   ).join('')
   }
   <div id="qFeedback"></div>
   <div class="row">
@@ -722,18 +949,22 @@ function chooseAnswer(i){
 }
 
 function submitAnswer(){
- let q=quiz.items[quiz.index];
- let fb=document.getElementById('qFeedback');
+ const q=quiz.items[quiz.index];
+ const fb=document.getElementById('qFeedback');
 
  if(q.writing){
-  let v=document.getElementById('writtenAnswer').value.trim();
+  const v=document.getElementById('writtenAnswer').value.trim();
 
   if(!v){
    fb.innerHTML='<div class="feedback bad">Write an answer before submitting.</div>';
    return;
   }
 
-  fb.innerHTML=`<div class="feedback good">Response saved for your review. Check that it answers the prompt, uses clear sentences, and has correct spelling and punctuation. Example guidance: ${q.model}</div>`;
+  fb.innerHTML=`<div class="feedback good">
+   Response saved for your review.
+   Check that it answers the prompt, uses clear sentences, and has correct spelling and punctuation.
+   <br><br>Guidance: ${q.model}
+  </div>`;
   quiz.score++;
  }else{
   if(quiz.selected===null){
@@ -743,10 +974,11 @@ function submitAnswer(){
 
   if(quiz.selected===q.correct){
    quiz.score++;
-   fb.innerHTML='<div class="feedback good">Correct! Great work. +10 XP</div>';
+   fb.innerHTML='<div class="feedback good">Correct! Great work.</div>';
   }else{
    state.hearts=Math.max(0,state.hearts-1);
    fb.innerHTML=`<div class="feedback bad">Not quite. Correct answer: ${q.a[q.correct]}</div>`;
+   save();
   }
  }
 
@@ -761,10 +993,11 @@ function nextQuestion(){
 }
 
 function finishQuiz(){
- let earned=quiz.score*10;
+ const earned=quiz.score*10;
  state.xp+=earned;
  state.quizzes++;
  state.hearts=Math.min(5,state.hearts+1);
+ updateStreak();
  save();
 
  document.getElementById('quizArea').innerHTML=`
@@ -773,7 +1006,7 @@ function finishQuiz(){
   <h2>Quiz complete!</h2>
   <div class="stat">${quiz.score}/${quiz.items.length}</div>
   <p>You earned ${earned} XP.</p>
-  <button onclick="beginSelectedQuiz()">Try again</button>
+  <button onclick="startQuiz('${quiz.level}','${quiz.category}',${quiz.count})">Try again</button>
   <button class="secondary" onclick="showPage('progress')">View progress</button>
  </div>`;
 }
@@ -781,34 +1014,50 @@ function finishQuiz(){
 /* SPEAKING */
 
 document.getElementById('quizCategory').innerHTML=
- categories.map(x=>`<option>${x}</option>`).join('');
+ ['All',...categories].map(x=>`<option>${x}</option>`).join('');
 
 document.getElementById('speakBtn').onclick=()=>{
- let text=document.getElementById('speakText').value;
+ const text=document.getElementById('speakText').value.trim();
 
- if(!('speechSynthesis'in window)){
-  document.getElementById('speechStatus').textContent='Speech playback is not supported in this browser.';
+ if(!text)return;
+
+ if(!('speechSynthesis' in window)){
+  document.getElementById('speechStatus').textContent=
+   'Speech playback is not supported in this browser.';
   return;
  }
 
  speechSynthesis.cancel();
- let u=new SpeechSynthesisUtterance(text);
+ const u=new SpeechSynthesisUtterance(text);
  u.lang='en-US';
  speechSynthesis.speak(u);
  document.getElementById('speechStatus').textContent='Playing sentence…';
+
+ u.onend=()=>{
+  document.getElementById('speechStatus').textContent='Finished playing.';
+ };
 };
 
-document.getElementById('newSentence').onclick=()=>{
- let a=[
-  'Could you please help me?',
-  'I am learning something new every day.',
-  'What would you recommend?',
-  'I would like to share my opinion.',
-  'It was a pleasure meeting you.'
- ];
+const practiceSentences=[
+ 'Could you please help me?',
+ 'I am learning something new every day.',
+ 'What would you recommend?',
+ 'I would like to share my opinion.',
+ 'It was a pleasure meeting you.',
+ 'Education opens many opportunities.',
+ 'I believe practice makes progress.',
+ 'Can you explain that one more time?',
+ 'I enjoy learning English.',
+ 'Thank you for your time.'
+];
 
- document.getElementById('speakText').value=a[Math.floor(Math.random()*a.length)];
+document.getElementById('newSentence').onclick=()=>{
+ const sentence=practiceSentences[
+  Math.floor(Math.random()*practiceSentences.length)
+ ];
+ document.getElementById('speakText').value=sentence;
  document.getElementById('creoleTranslation').classList.add('hidden');
+ document.getElementById('speechStatus').textContent='';
 };
 
 /* HAITIAN CREOLE TRANSLATION */
@@ -819,7 +1068,12 @@ const creolePhrases={
 'I am learning something new every day.':'M ap aprann yon bagay nouvo chak jou.',
 'What would you recommend?':'Kisa ou ta rekòmande?',
 'I would like to share my opinion.':'Mwen ta renmen pataje opinyon mwen.',
-'It was a pleasure meeting you.':'Se te yon plezi pou m te rankontre ou.'
+'It was a pleasure meeting you.':'Se te yon plezi pou m te rankontre ou.',
+'Education opens many opportunities.':'Edikasyon ouvri anpil opòtinite.',
+'I believe practice makes progress.':'Mwen kwè pratik ede nou fè pwogrè.',
+'Can you explain that one more time?':'Èske ou ka eksplike sa yon lòt fwa ankò?',
+'I enjoy learning English.':'Mwen renmen aprann anglè.',
+'Thank you for your time.':'Mèsi paske ou te ban mwen tan ou.'
 };
 
 const creoleWords={
@@ -832,25 +1086,37 @@ every:'chak',day:'jou',what:'kisa',would:'ta',
 recommend:'rekòmande',like:'renmen',share:'pataje',
 opinion:'opinyon',of:'nan',was:'te',a:'yon',
 pleasure:'plezi',meeting:'rankontre',the:'la',
-myself:'tèt mwen',we:'nou',are:'se / ye',
-'isn’t':'pa',and:'ak'
+we:'nou',are:'se / ye',and:'ak',thank:'remèsye',
+thanks:'mèsi',for:'pou',your:'ou',time:'tan',
+education:'edikasyon',opens:'ouvri',many:'anpil',
+opportunities:'opòtinite',believe:'kwè',practice:'pratik',
+makes:'fè',progress:'pwogrè',can:'kapab',
+explain:'eksplike',that:'sa',one:'yon',more:'plis',
+again:'ankò',enjoy:'renmen',english:'anglè'
 };
 
 document.getElementById('translateBtn').onclick=()=>{
  const sentence=document.getElementById('speakText').value.trim();
  const box=document.getElementById('creoleTranslation');
 
+ if(!sentence){
+  alert('Enter a sentence first.');
+  return;
+ }
+
+ document.getElementById('englishSentence').textContent=sentence;
+
  document.getElementById('creoleSentence').textContent=
- creolePhrases[sentence]||
- 'Tradiksyon mo pa mo anba a. Pou yon tradiksyon fraz ki pi egzak, sèvi ak fraz pratik ki deja nan lis la.';
+  creolePhrases[sentence]||
+  'Pou fraz sa a, tradiksyon konplè a poko disponib. Gade tradiksyon mo pa mo ki anba a.';
 
  document.getElementById('creoleWords').innerHTML=
- sentence.split(/\s+/).map(token=>{
-  const clean=token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
-  const translated=creoleWords[clean.toLowerCase()]||'tradiksyon pa disponib';
+  sentence.split(/\s+/).map(token=>{
+   const clean=token.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
+   const translated=creoleWords[clean.toLowerCase()]||'Pa disponib';
 
-  return `<span style="display:inline-block;margin:3px 6px 3px 0;padding:5px 8px;border:1px solid var(--line);border-radius:8px"><b>${clean||token}</b> = ${translated}</span>`;
- }).join('');
+   return `<span class="word-chip"><b>${clean}</b> = ${translated}</span>`;
+  }).join('');
 
  box.classList.remove('hidden');
 };
@@ -871,7 +1137,7 @@ document.getElementById('resetBtn').onclick=()=>{
    theme:state.theme
   };
   save();
-  renderStats();
+  renderLevels();
  }
 };
 
@@ -886,7 +1152,7 @@ renderLevels();
 renderGrammar();
 renderVocab();
 renderStats();
-</script>
 
+</script>
 </body>
 </html>
