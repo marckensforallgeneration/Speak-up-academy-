@@ -1,94 +1,713 @@
-let lessons = 0;
-let points = 0;
-let challenges = 0;
-let quizIndex = 0;
+
+// =====================================
+// SPEAK UP ACADEMY - JAVASCRIPT
+// =====================================
+
+// SAVE AND LOAD PROGRESS
+
+const STORAGE_KEY = "speakUpAcademyData";
+
+function loadData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        if (saved && typeof saved === "object") {
+            return {
+                lessons: Array.isArray(saved.lessons) ? saved.lessons : [],
+                points: Number(saved.points) || 0,
+                challenges: Array.isArray(saved.challenges) ? saved.challenges : [],
+                answered: Array.isArray(saved.answered) ? saved.answered : []
+            };
+        }
+    } catch (error) {
+        console.log("Could not load saved progress.");
+    }
+
+    return {
+        lessons: [],
+        points: 0,
+        challenges: [],
+        answered: []
+    };
+}
+
+let data = loadData();
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    updateProgress();
+}
+
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
+// =====================================
+// COURSE DATA
+// =====================================
+
+const courses = [
+    {
+        name: "Beginner",
+        description: "Start learning basic English words, greetings and sentences.",
+        icon: "🌱",
+        lessons: [
+            {
+                title: "English Greetings",
+                explanation: "Greetings are words we use when meeting or welcoming someone.",
+                example: "Hello! Good morning! How are you?",
+                practice: "Write three greetings you can use when meeting someone."
+            },
+            {
+                title: "Introducing Yourself",
+                explanation: "You can introduce yourself by giving your name and basic information.",
+                example: "My name is Alex. I am learning English.",
+                practice: "Practice introducing yourself in three sentences."
+            },
+            {
+                title: "Basic English Words",
+                explanation: "Learn everyday words that help you communicate.",
+                example: "Book, school, water, friend, family.",
+                practice: "Create five sentences using these words."
+            }
+        ]
+    },
+    {
+        name: "Elementary",
+        description: "Build simple sentences and improve everyday communication.",
+        icon: "📘",
+        lessons: [
+            {
+                title: "Daily Activities",
+                explanation: "Talk about the things you do every day.",
+                example: "I wake up early. I go to school.",
+                practice: "Describe three things you do every day."
+            },
+            {
+                title: "Asking Questions",
+                explanation: "Use question words to get information.",
+                example: "What is your name? Where do you live?",
+                practice: "Write five questions in English."
+            },
+            {
+                title: "Simple Conversations",
+                explanation: "Learn how to communicate in common situations.",
+                example: "A: How are you? B: I am doing well, thank you.",
+                practice: "Create a short conversation."
+            }
+        ]
+    },
+    {
+        name: "Intermediate",
+        description: "Improve grammar, vocabulary and conversational skills.",
+        icon: "📗",
+        lessons: [
+            {
+                title: "Past Tense",
+                explanation: "Use the past tense to describe completed actions.",
+                example: "I played football yesterday. She visited her friend.",
+                practice: "Write five sentences about yesterday."
+            },
+            {
+                title: "Future Tense",
+                explanation: "Use future tense to talk about things that will happen.",
+                example: "I will study tomorrow.",
+                practice: "Write three sentences about your plans."
+            },
+            {
+                title: "Building Better Sentences",
+                explanation: "Connect ideas using words such as because, although and however.",
+                example: "I study English because I want to communicate better.",
+                practice: "Create three longer sentences."
+            }
+        ]
+    },
+    {
+        name: "Upper Intermediate",
+        description: "Develop fluent communication and understand more complex English.",
+        icon: "📙",
+        lessons: [
+            {
+                title: "Advanced Conversations",
+                explanation: "Practice expressing opinions and explaining ideas clearly.",
+                example: "In my opinion, learning languages creates opportunities.",
+                practice: "Explain your opinion about learning English."
+            },
+            {
+                title: "Phrasal Verbs",
+                explanation: "Phrasal verbs combine a verb with another word to create a meaning.",
+                example: "Give up = stop trying. Find out = discover.",
+                practice: "Write sentences using both expressions."
+            },
+            {
+                title: "Expressing Opinions",
+                explanation: "Use expressions to agree, disagree and explain your position.",
+                example: "I agree because the evidence supports this idea.",
+                practice: "Write your opinion about education."
+            }
+        ]
+    },
+    {
+        name: "Advanced",
+        description: "Master complex English, professional communication and expression.",
+        icon: "🎓",
+        lessons: [
+            {
+                title: "Professional English",
+                explanation: "Learn language used in formal and professional situations.",
+                example: "I would appreciate your assistance with this matter.",
+                practice: "Write a professional introduction."
+            },
+            {
+                title: "Advanced Vocabulary",
+                explanation: "Learn precise words to communicate detailed ideas.",
+                example: "Essential = extremely important. Significant = important or meaningful.",
+                practice: "Create sentences using both words."
+            },
+            {
+                title: "Fluent Communication",
+                explanation: "Organize ideas clearly and communicate naturally.",
+                example: "Firstly, we should consider the problem. Furthermore, we need a solution.",
+                practice: "Give a short explanation of a topic you know well."
+            }
+        ]
+    }
+];
+
+// =====================================
+// DISPLAY COURSES
+// =====================================
+
+function renderCourses() {
+    const container = document.getElementById("course-list");
+
+    container.innerHTML = courses.map((course, index) => `
+        <article class="course-card">
+            <span class="level-tag">${course.name}</span>
+            <h3>${course.icon} ${course.name} English</h3>
+            <p>${course.description}</p>
+            <p>${course.lessons.length} lessons</p>
+            <button onclick="openCourse(${index})">
+                Explore Course →
+            </button>
+        </article>
+    `).join("");
+}
+
+// =====================================
+// OPEN A COURSE
+// =====================================
+
+let currentCourse = 0;
+let currentLesson = 0;
+
+function openCourse(courseIndex) {
+    currentCourse = courseIndex;
+
+    const course = courses[courseIndex];
+    const container = document.getElementById("lesson-content");
+
+    container.innerHTML = `
+        <div class="section-heading">
+            <span class="eyebrow">${course.name.toUpperCase()} LEVEL</span>
+            <h1>${course.icon} ${course.name} English</h1>
+            <p>${course.description}</p>
+        </div>
+
+        <div class="lesson-box">
+            <h2>Available Lessons</h2>
+
+            ${course.lessons.map((lesson, index) => `
+                <div class="content-card">
+                    <h3>Lesson ${index + 1}: ${lesson.title}</h3>
+                    <p>${lesson.explanation}</p>
+                    <button onclick="startLesson(${index})">
+                        ${data.lessons.includes(`${courseIndex}-${index}`)
+                            ? "Review Lesson"
+                            : "Start Lesson"}
+                    </button>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    showPage("lesson-page");
+}
+
+// =====================================
+// START A LESSON
+// =====================================
+
+function startLesson(lessonIndex) {
+    currentLesson = lessonIndex;
+
+    const course = courses[currentCourse];
+    const lesson = course.lessons[lessonIndex];
+    const lessonId = `${currentCourse}-${lessonIndex}`;
+
+    document.getElementById("lesson-content").innerHTML = `
+        <button class="back-btn" onclick="openCourse(${currentCourse})">
+            ← Back to ${course.name}
+        </button>
+
+        <div class="section-heading">
+            <span class="eyebrow">${course.name.toUpperCase()} COURSE</span>
+            <h1>${lesson.title}</h1>
+            <p>Lesson ${lessonIndex + 1} of ${course.lessons.length}</p>
+        </div>
+
+        <div class="lesson-box">
+            <h2>📖 Lesson Explanation</h2>
+            <p>${lesson.explanation}</p>
+
+            <div class="lesson-example">
+                <strong>Example:</strong>
+                <p>${lesson.example}</p>
+            </div>
+
+            <h3>✍️ Practice Activity</h3>
+            <p>${lesson.practice}</p>
+
+            <button onclick="completeLesson(${currentCourse}, ${lessonIndex})">
+                Mark Lesson as Completed ✓
+            </button>
+        </div>
+
+        <div class="lesson-navigation">
+            ${lessonIndex > 0 ? `
+                <button class="back-btn"
+                    onclick="startLesson(${lessonIndex - 1})">
+                    ← Previous Lesson
+                </button>
+            ` : ""}
+
+            ${lessonIndex < course.lessons.length - 1 ? `
+                <button onclick="startLesson(${lessonIndex + 1})">
+                    Next Lesson →
+                </button>
+            ` : ""}
+        </div>
+    `;
+
+    showPage("lesson-page");
+}
+
+// =====================================
+// COMPLETE A LESSON
+// =====================================
+
+function completeLesson(courseIndex, lessonIndex) {
+    const lessonId = `${courseIndex}-${lessonIndex}`;
+
+    if (data.lessons.includes(lessonId)) {
+        alert("You have already completed this lesson!");
+        return;
+    }
+
+    data.lessons.push(lessonId);
+    saveData();
+
+    alert("Congratulations! Lesson completed! 🎉");
+
+    openCourse(courseIndex);
+}
+
+// =====================================
+// SPEAKING PRACTICE
+// =====================================
 
 const sentences = [
-"Hello! How are you doing today?",
-"I am learning English.",
-"Practice makes progress.",
-"I want to speak English confidently."
+    "Hello! How are you doing today?",
+    "I am learning English.",
+    "Practice makes progress.",
+    "I want to speak English confidently.",
+    "Could you please help me?",
+    "I enjoy learning new things."
 ];
-
-const questions = [
-{
-question: "What is the past tense of GO?",
-answers: ["Goed", "Went", "Going"],
-correct: "Went"
-},
-{
-question: "Which word is a noun?",
-answers: ["Beautiful", "Apple", "Quickly"],
-correct: "Apple"
-},
-{
-question: "Choose the correct sentence.",
-answers: ["She go to school.", "She goes to school.", "She going school."],
-correct: "She goes to school."
-},
-{
-question: "What is the opposite of HOT?",
-answers: ["Cold", "Warm", "Fast"],
-correct: "Cold"
-}
-];
-
-function completeLesson(level) {
-lessons++;
-document.getElementById("lesson-count").textContent = lessons;
-alert(level + " lesson started! Keep learning.");
-}
-
-function speakSentence() {
-const text = document.getElementById("sentence").textContent;
-const speech = new SpeechSynthesisUtterance(text);
-speech.lang = "en-US";
-speechSynthesis.speak(speech);
-}
 
 let sentenceIndex = 0;
 
+function speakSentence() {
+    if (!("speechSynthesis" in window)) {
+        alert("Speech playback is not supported by this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const text = document.getElementById("sentence").textContent;
+    const speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.9;
+
+    speechSynthesis.speak(speech);
+}
+
 function nextSentence() {
-sentenceIndex = (sentenceIndex + 1) % sentences.length;
-document.getElementById("sentence").textContent = sentences[sentenceIndex];
+    sentenceIndex = (sentenceIndex + 1) % sentences.length;
+
+    document.getElementById("sentence").textContent =
+        sentences[sentenceIndex];
 }
 
-function checkAnswer(answer) {
-if (answer === questions[quizIndex].correct) {
-points += 10;
-document.getElementById("quiz-result").textContent = "Correct! +10 points 🎉";
-} else {
-document.getElementById("quiz-result").textContent = "Not quite! Try the next question.";
+// =====================================
+// GRAMMAR CENTER
+// =====================================
+
+const grammarLessons = [
+    {
+        title: "Present Simple",
+        explanation: "Use it for habits, routines and facts.",
+        example: "I speak English every day."
+    },
+    {
+        title: "Past Simple",
+        explanation: "Use it for actions completed in the past.",
+        example: "I watched a movie yesterday."
+    },
+    {
+        title: "Future Simple",
+        explanation: "Use it to describe future actions.",
+        example: "I will study tomorrow."
+    },
+    {
+        title: "Present Continuous",
+        explanation: "Use it for actions happening now.",
+        example: "I am learning English."
+    },
+    {
+        title: "Articles",
+        explanation: "A, an and the are used before nouns.",
+        example: "I have a book. She ate an apple."
+    },
+    {
+        title: "Pronouns",
+        explanation: "Pronouns replace nouns in sentences.",
+        example: "She is my friend. They are students."
+    }
+];
+
+function renderGrammar() {
+    const container = document.getElementById("grammar-list");
+
+    container.innerHTML = grammarLessons.map(lesson => `
+        <article class="content-card">
+            <h3>📖 ${lesson.title}</h3>
+            <p>${lesson.explanation}</p>
+            <div class="lesson-example">
+                <strong>Example:</strong>
+                <p>${lesson.example}</p>
+            </div>
+        </article>
+    `).join("");
 }
 
-document.getElementById("points").textContent = points;
+// =====================================
+// VOCABULARY CENTER
+// =====================================
 
+const vocabulary = [
+    {
+        word: "Confident",
+        meaning: "Feeling sure about your abilities.",
+        example: "She feels confident speaking English."
+    },
+    {
+        word: "Improve",
+        meaning: "To make something better.",
+        example: "I want to improve my English."
+    },
+    {
+        word: "Opportunity",
+        meaning: "A chance to do something.",
+        example: "Learning English creates opportunities."
+    },
+    {
+        word: "Fluent",
+        meaning: "Able to communicate smoothly in a language.",
+        example: "He speaks fluent English."
+    },
+    {
+        word: "Knowledge",
+        meaning: "Information and understanding.",
+        example: "Reading helps us gain knowledge."
+    },
+    {
+        word: "Achieve",
+        meaning: "To successfully reach a goal.",
+        example: "You can achieve your goals through practice."
+    },
+    {
+        word: "Communicate",
+        meaning: "To share information or ideas.",
+        example: "We communicate through language."
+    },
+    {
+        word: "Essential",
+        meaning: "Very important or necessary.",
+        example: "Practice is essential for learning."
+    }
+];
+
+function renderVocabulary() {
+    const container = document.getElementById("vocabulary-list");
+
+    container.innerHTML = vocabulary.map(item => `
+        <article class="content-card">
+            <h3>📚 ${item.word}</h3>
+            <p>${item.meaning}</p>
+            <div class="lesson-example">
+                <strong>Example:</strong>
+                <p>${item.example}</p>
+            </div>
+        </article>
+    `).join("");
+}
+
+// =====================================
+// QUIZ SYSTEM
+// =====================================
+
+const questions = [
+    {
+        question: "What is the past tense of GO?",
+        answers: ["Goed", "Went", "Going"],
+        correct: "Went"
+    },
+    {
+        question: "Which word is a noun?",
+        answers: ["Beautiful", "Apple", "Quickly"],
+        correct: "Apple"
+    },
+    {
+        question: "Choose the correct sentence.",
+        answers: [
+            "She go to school.",
+            "She goes to school.",
+            "She going school."
+        ],
+        correct: "She goes to school."
+    },
+    {
+        question: "What is the opposite of HOT?",
+        answers: ["Cold", "Warm", "Fast"],
+        correct: "Cold"
+    },
+    {
+        question: "Choose the correct word: I ___ learning English.",
+        answers: ["am", "is", "are"],
+        correct: "am"
+    },
+    {
+        question: "Which word is an adjective?",
+        answers: ["Quickly", "Beautiful", "Run"],
+        correct: "Beautiful"
+    },
+    {
+        question: "What is the plural of CHILD?",
+        answers: ["Childs", "Children", "Childes"],
+        correct: "Children"
+    },
+    {
+        question: "Choose the correct sentence.",
+        answers: [
+            "They is happy.",
+            "They are happy.",
+            "They am happy."
+        ],
+        correct: "They are happy."
+    }
+];
+
+let quizIndex = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+    const question = questions[quizIndex];
+
+    quizAnswered = false;
+
+    document.getElementById("quiz-number").textContent =
+        `Question ${quizIndex + 1} of ${questions.length}`;
+
+    document.getElementById("question").textContent =
+        question.question;
+
+    document.getElementById("quiz-result").textContent = "";
+
+    document.getElementById("next-quiz").disabled = true;
+
+    const container = document.getElementById("answers");
+
+    container.innerHTML = "";
+
+    question.answers.forEach(answer => {
+        const button = document.createElement("button");
+
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(answer, button);
+
+        container.appendChild(button);
+    });
+}
+
+function checkAnswer(answer, selectedButton) {
+    if (quizAnswered) return;
+
+    quizAnswered = true;
+
+    const question = questions[quizIndex];
+    const questionId = String(quizIndex);
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+
+        if (button.textContent === question.correct) {
+            button.classList.add("selected");
+        }
+    });
+
+    if (answer === question.correct) {
+        if (!data.answered.includes(questionId)) {
+            data.points += 10;
+            data.answered.push(questionId);
+            saveData();
+        }
+
+        document.getElementById("quiz-result").textContent =
+            data.answered.includes(questionId) &&
+            data.points > 0
+                ? "Correct! Great work! 🎉"
+                : "Correct!";
+
+    } else {
+        selectedButton.classList.add("selected");
+
+        document.getElementById("quiz-result").textContent =
+            "Not quite! The correct answer is " +
+            question.correct + ".";
+    }
+
+    document.getElementById("next-quiz").disabled = false;
 }
 
 function nextQuiz() {
-quizIndex = (quizIndex + 1) % questions.length;
-
-const q = questions[quizIndex];
-
-document.getElementById("question").textContent = q.question;
-
-const answers = document.getElementById("answers");
-answers.innerHTML = "";
-
-q.answers.forEach(answer => {
-    const button = document.createElement("button");
-    button.textContent = answer;
-    button.onclick = () => checkAnswer(answer);
-    answers.appendChild(button);
-});
-
-document.getElementById("quiz-result").textContent = "";
-
+    quizIndex = (quizIndex + 1) % questions.length;
+    renderQuiz();
 }
+
+// =====================================
+// DAILY CHALLENGE
+// =====================================
 
 function completeChallenge() {
-challenges++;
-document.getElementById("challenge-count").textContent = challenges;
-document.getElementById("challenge-result").textContent =
-"Challenge completed! Great work! 🏆";
+    const today = new Date().toLocaleDateString();
+
+    if (data.challenges.includes(today)) {
+        document.getElementById("challenge-result").textContent =
+            "You have already completed today's challenge! 🏆";
+        return;
+    }
+
+    data.challenges.push(today);
+    saveData();
+
+    document.getElementById("challenge-result").textContent =
+        "Challenge completed! Great work! 🏆";
 }
+
+// =====================================
+// PROGRESS SYSTEM
+// =====================================
+
+function updateProgress() {
+    const lessonCount = data.lessons.length;
+    const totalLessons = courses.reduce(
+        (total, course) => total + course.lessons.length,
+        0
+    );
+
+    const percentage = Math.round(
+        (lessonCount / totalLessons) * 100
+    );
+
+    document.getElementById("lesson-count").textContent =
+        lessonCount;
+
+    document.getElementById("points").textContent =
+        data.points;
+
+    document.getElementById("challenge-count").textContent =
+        data.challenges.length;
+
+    document.getElementById("home-lessons").textContent =
+        lessonCount;
+
+    document.getElementById("home-points").textContent =
+        data.points;
+
+    document.getElementById("home-challenges").textContent =
+        data.challenges.length;
+
+    document.getElementById("progress-bar").style.width =
+        percentage + "%";
+
+    document.getElementById("progress-text").textContent =
+        percentage + "% completed";
+}
+
+// =====================================
+// RESET PROGRESS
+// =====================================
+
+function resetProgress() {
+    const confirmed = confirm(
+        "Are you sure you want to reset all your learning progress?"
+    );
+
+    if (!confirmed) return;
+
+    data = {
+        lessons: [],
+        points: 0,
+        challenges: [],
+        answered: []
+    };
+
+    saveData();
+
+    document.getElementById("challenge-result").textContent = "";
+
+    renderCourses();
+
+    alert("Your progress has been reset.");
+}
+
+// =====================================
+// START THE ACADEMY
+// =====================================
+
+function initializeAcademy() {
+    renderCourses();
+    renderGrammar();
+    renderVocabulary();
+    renderQuiz();
+    updateProgress();
+}
+
+initializeAcademy();
