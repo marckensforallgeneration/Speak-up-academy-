@@ -1,6 +1,6 @@
 
 // ==========================================
-// SPEAK UP ACADEMY — COMPLETE JAVASCRIPT
+// SPEAK UP ACADEMY — FIXED JAVASCRIPT
 // ==========================================
 
 const STORAGE_KEY = "speakUpAcademyProgress";
@@ -29,39 +29,37 @@ const levels = {
   ]
 };
 
-// Only Multiple Choice is available until the other
-// question types have their own question banks.
 const categories = ["Multiple Choice"];
 
 const questionBank = {
   Beginner: [
     ["Choose the correct greeting.", ["Good morning", "Good night morning", "Morning good"], 0],
-    ["What is the plural of 'book'?", ["Bookes", "Books", "Book"], 1],
+    ["What is the plural of book?", ["Bookes", "Books", "Book"], 1],
     ["Choose the correct sentence.", ["She are happy", "She is happy", "She am happy"], 1],
-    ["What is the opposite of 'hot'?", ["Cold", "Warm", "Fast"], 0],
+    ["What is the opposite of hot?", ["Cold", "Warm", "Fast"], 0],
     ["Complete: I ___ a student.", ["is", "are", "am"], 2],
     ["Which word is a color?", ["Blue", "Quickly", "Table"], 0],
-    ["Choose the correct article: ___ apple.", ["A", "An", "The a"], 1]
+    ["Complete: ___ apple.", ["A", "An", "The a"], 1]
   ],
 
   Intermediate: [
-    ["Choose the past tense of 'go'.", ["Goed", "Went", "Going"], 1],
+    ["Choose the past tense of go.", ["Goed", "Went", "Going"], 1],
     ["She has ___ her homework.", ["finish", "finished", "finishing"], 1],
     ["Choose the correct sentence.", ["I have lived here for two years.", "I has lived here for two years.", "I living here for two years."], 0],
-    ["What does 'confident' mean?", ["Feeling sure of yourself", "Feeling sleepy", "Feeling hungry"], 0],
+    ["What does confident mean?", ["Feeling sure of yourself", "Feeling sleepy", "Feeling hungry"], 0],
     ["If I study, I ___ pass.", ["will", "was", "did"], 0],
-    ["Choose the correct word: I have ___ seen it.", ["never", "tomorrow", "yesterday"], 0],
-    ["What is the opposite of 'increase'?", ["Improve", "Decrease", "Continue"], 1]
+    ["I have ___ seen it.", ["never", "tomorrow", "yesterday"], 0],
+    ["What is the opposite of increase?", ["Improve", "Decrease", "Continue"], 1]
   ],
 
   Advanced: [
     ["The results were ___ significant.", ["highly", "height", "higher"], 0],
     ["Which sentence is passive?", ["The teacher explained the lesson.", "The lesson was explained by the teacher.", "The teacher is explaining."], 1],
-    ["What does 'ambiguous' mean?", ["Having more than one possible meaning", "Very simple", "Completely certain"], 0],
+    ["What does ambiguous mean?", ["Having more than one possible meaning", "Very simple", "Completely certain"], 0],
     ["Choose the correct form.", ["Despite of the rain", "Despite the rain", "Although the rain"], 1],
     ["Had I known, I ___ helped.", ["would have", "will have", "am"], 0],
-    ["Choose a synonym for 'concise'.", ["Brief", "Confusing", "Lengthy"], 0],
-    ["Which word means 'to make something clearer'?", ["Obscure", "Clarify", "Complicate"], 1]
+    ["Choose a synonym for concise.", ["Brief", "Confusing", "Lengthy"], 0],
+    ["Which word means to make something clearer?", ["Obscure", "Clarify", "Complicate"], 1]
   ]
 };
 
@@ -89,6 +87,10 @@ const vocabulary = [
 // ==========================================
 // SAVED DATA
 // ==========================================
+
+function $(id) {
+  return document.getElementById(id);
+}
 
 let savedData = {};
 
@@ -123,10 +125,6 @@ const speakingSentences = [
   "Practice makes progress."
 ];
 
-function $(id) {
-  return document.getElementById(id);
-}
-
 // ==========================================
 // SAVE PROGRESS
 // ==========================================
@@ -138,7 +136,7 @@ function saveData() {
     streak,
     quizCount,
     challengeDate: savedData.challengeDate || null,
-    lastVisit: new Date().toDateString()
+    lastVisit: savedData.lastVisit || null
   };
 
   savedData = data;
@@ -146,14 +144,14 @@ function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (error) {
-    console.warn("Progress could not be saved.", error);
+    console.warn("Could not save progress.", error);
   }
 
   updateDashboard();
 }
 
 // ==========================================
-// PAGE NAVIGATION
+// NAVIGATION
 // ==========================================
 
 function showPage(page) {
@@ -164,15 +162,21 @@ function showPage(page) {
     return;
   }
 
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.remove("active");
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
   });
 
   target.classList.add("active");
 
+  let activePage = page;
+
+  if (page === "lesson-page" || page === "activity-page") {
+    activePage = "courses";
+  }
+
   document.querySelectorAll(".navbar button").forEach(button => {
     const match = (button.getAttribute("onclick") || "")
-      .includes("'" + page + "'");
+      .includes("'" + activePage + "'");
 
     button.classList.toggle("nav-active", match);
   });
@@ -202,10 +206,12 @@ function showCourses() {
       <span class="level-tag">${level}</span>
       <h3>${level} English</h3>
       <p>${units.length} learning units designed for your level.</p>
+
       <div class="course-meta">
         <span>📖 ${units.length} lessons</span>
         <span>⭐ ${units.length * 20} XP available</span>
       </div>
+
       <button onclick="showUnits('${level}')">
         Explore ${level} →
       </button>
@@ -226,17 +232,17 @@ function showUnits(level) {
     </div>
 
     <div class="unit-list">
-      ${levels[level].map((unit, i) => {
-        const done = completedLessons.includes(level + "-" + i);
+      ${levels[level].map((unit, index) => {
+        const done = completedLessons.includes(level + "-" + index);
 
         return `
           <article class="unit-card">
             <div>
-              <h3>${done ? "✅" : "📘"} ${i + 1}. ${unit}</h3>
-              <p>${done ? "Completed" : "20 XP • Short interactive lesson"}</p>
+              <h3>${done ? "✅" : "📘"} ${index + 1}. ${unit}</h3>
+              <p>${done ? "Completed" : "20 XP • Interactive lesson"}</p>
             </div>
 
-            <button onclick="openLesson('${level}', ${i})">
+            <button onclick="openLesson('${level}', ${index})">
               ${done ? "Review" : "Start lesson"} →
             </button>
           </article>
@@ -269,6 +275,8 @@ function openLesson(level, index) {
 
   const lines = examples[index] || examples[0];
 
+  const alreadyDone = completedLessons.includes(level + "-" + index);
+
   $("lesson-content").innerHTML = `
     <div class="section-heading">
       <span class="eyebrow">${level.toUpperCase()} • LESSON ${index + 1}</span>
@@ -278,7 +286,8 @@ function openLesson(level, index) {
 
     <div class="lesson-box">
       <h2>Today's lesson</h2>
-      <p>Practice these useful English sentences. Pay attention to the words and how the sentence is formed.</p>
+
+      <p>Practice these useful English sentences. Pay attention to the words and how each sentence is formed.</p>
 
       <div class="lesson-example">
         ${lines.map((sentence, i) => `
@@ -286,10 +295,10 @@ function openLesson(level, index) {
         `).join("")}
       </div>
 
-      <p>Tip: Read each example out loud two times. Then try making a sentence of your own.</p>
+      <p>Tip: Read each example aloud two times. Then try making a sentence of your own.</p>
 
       <button onclick="completeLesson('${level}', ${index})">
-        Complete lesson ✓
+        ${alreadyDone ? "Lesson completed ✓" : "Complete lesson ✓"}
       </button>
     </div>
   `;
@@ -300,11 +309,16 @@ function openLesson(level, index) {
 function completeLesson(level, index) {
   const key = level + "-" + index;
 
-  if (!completedLessons.includes(key)) {
-    completedLessons.push(key);
-    xp += 20;
-    saveData();
+  if (completedLessons.includes(key)) {
+    alert("You've already completed this lesson. Great work!");
+    showUnits(level);
+    return;
   }
+
+  completedLessons.push(key);
+  xp += 20;
+
+  saveData();
 
   alert("Great work! Lesson completed. +20 XP 🎉");
 
@@ -347,15 +361,13 @@ function showVocabulary() {
 }
 
 // ==========================================
-// SPEAKING PRACTICE
+// SPEAKING
 // ==========================================
 
 function nextSentence() {
   speakingIndex = (speakingIndex + 1) % speakingSentences.length;
 
-  if ($("sentence")) {
-    $("sentence").textContent = speakingSentences[speakingIndex];
-  }
+  $("sentence").textContent = speakingSentences[speakingIndex];
 }
 
 function speakSentence() {
@@ -364,10 +376,11 @@ function speakSentence() {
     return;
   }
 
-  if (!$("sentence")) return;
+  const sentence = $("sentence");
+  if (!sentence) return;
 
   const utterance = new SpeechSynthesisUtterance(
-    $("sentence").textContent
+    sentence.textContent
   );
 
   utterance.lang = "en-US";
@@ -378,28 +391,32 @@ function speakSentence() {
 }
 
 // ==========================================
-// QUIZ
+// QUIZ SETUP
 // ==========================================
 
 function startQuiz() {
   const level = $("quiz-level").value;
+  const category = $("quiz-category").value;
 
   if (!questionBank[level]) {
     alert("Please select a valid level.");
     return;
   }
 
-  const category = $("quiz-category").value;
+  // Shuffle questions.
+  const shuffled = [...questionBank[level]];
 
-  quizItems = [...questionBank[level]]
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 5)
-    .map(q => ({
-      question: q[0],
-      answers: q[1],
-      correct: q[2],
-      category
-    }));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  quizItems = shuffled.slice(0, 5).map(q => ({
+    question: q[0],
+    answers: q[1],
+    correct: q[2],
+    category
+  }));
 
   quizIndex = 0;
   quizScore = 0;
@@ -410,12 +427,21 @@ function startQuiz() {
   $("quiz-finish").classList.add("hidden");
   $("quiz-play").classList.remove("hidden");
 
+  $("writing-area").classList.add("hidden");
+  $("submit-answer").classList.add("hidden");
+
+  updateDashboard();
   renderQuizQuestion();
+
+  showPage("quiz");
 }
+
+// ==========================================
+// DISPLAY QUIZ QUESTION
+// ==========================================
 
 function renderQuizQuestion() {
   const q = quizItems[quizIndex];
-
   if (!q) return;
 
   selectedAnswer = null;
@@ -432,8 +458,8 @@ function renderQuizQuestion() {
   $("quiz-category-label").textContent = q.category;
   $("question").textContent = q.question;
 
-  $("answers").innerHTML = q.answers.map((answer, i) => `
-    <button onclick="chooseAnswer(${i})">
+  $("answers").innerHTML = q.answers.map((answer, index) => `
+    <button onclick="chooseAnswer(${index})">
       ${answer}
     </button>
   `).join("");
@@ -441,6 +467,10 @@ function renderQuizQuestion() {
   $("quiz-result").textContent = "";
   $("next-quiz").disabled = true;
 }
+
+// ==========================================
+// CHECK ANSWER
+// ==========================================
 
 function chooseAnswer(index) {
   if (quizLocked) return;
@@ -469,6 +499,7 @@ function chooseAnswer(index) {
   if (index === q.correct) {
     quizScore++;
     xp += 10;
+
     $("quiz-result").textContent = "Correct! +10 XP 🎉";
   } else {
     hearts = Math.max(0, hearts - 1);
@@ -478,10 +509,20 @@ function chooseAnswer(index) {
   }
 
   $("quiz-hearts").textContent = hearts;
+
+  // Update progress immediately after answering.
+  $("quiz-progress-fill").style.width =
+    ((quizIndex + 1) / quizItems.length * 100) + "%";
+
   $("next-quiz").disabled = false;
 
+  updateDashboard();
   saveData();
 }
+
+// ==========================================
+// NEXT QUESTION
+// ==========================================
 
 function nextQuiz() {
   if (!quizLocked) return;
@@ -496,6 +537,10 @@ function nextQuiz() {
   renderQuizQuestion();
 }
 
+// ==========================================
+// FINISH QUIZ
+// ==========================================
+
 function finishQuiz() {
   quizCount++;
   saveData();
@@ -504,21 +549,31 @@ function finishQuiz() {
   $("quiz-finish").classList.remove("hidden");
 
   $("quiz-finish").innerHTML = `
-    <div class="round-icon">🎉</div>
+    <div class="round-icon">🏆</div>
+
     <h2>Quiz completed!</h2>
-    <p>Your score: <strong>${quizScore}/${quizItems.length}</strong></p>
-    <p>You earned ${quizScore * 10} XP in this round.</p>
+
+    <p>Your score:</p>
+    <h2>${quizScore}/${quizItems.length}</h2>
+
+    <p>You earned ${quizScore * 10} XP.</p>
+
+    <p>Remaining hearts: ❤️ ${hearts}</p>
+
     <button onclick="resetQuiz()">Try another quiz</button>
   `;
 }
 
 function resetQuiz() {
   $("quiz-finish").classList.add("hidden");
+  $("quiz-play").classList.add("hidden");
   $("quiz-setup").classList.remove("hidden");
 }
 
-// Prevents an error if the existing HTML has a Writing submit button.
-// Writing answers are not scored by the multiple-choice quiz.
+// ==========================================
+// WRITING BUTTON
+// ==========================================
+
 function submitWriting() {
   const field = $("written-answer");
 
@@ -527,36 +582,65 @@ function submitWriting() {
     return;
   }
 
-  alert("Your writing has been submitted for practice. Review your sentence for spelling and grammar!");
+  alert("Your writing has been submitted for practice!");
+
+  field.value = "";
 }
 
 // ==========================================
-// DASHBOARD AND PROGRESS
+// DASHBOARD
 // ==========================================
 
 function updateDashboard() {
   const total = Object.values(levels)
-    .reduce((n, lessons) => n + lessons.length, 0);
+    .reduce((sum, lessons) => sum + lessons.length, 0);
 
   const done = completedLessons.length;
 
-  if ($("home-xp")) $("home-xp").textContent = xp;
-  if ($("home-lessons")) $("home-lessons").textContent = done;
-  if ($("streak-count")) $("streak-count").textContent = streak;
+  if ($("home-xp")) {
+    $("home-xp").textContent = xp;
+  }
 
-  if ($("lesson-count")) $("lesson-count").textContent = done;
-  if ($("points")) $("points").textContent = xp;
-  if ($("quiz-count")) $("quiz-count").textContent = quizCount;
-  if ($("progress-streak")) $("progress-streak").textContent = streak;
+  if ($("home-lessons")) {
+    $("home-lessons").textContent = done;
+  }
+
+  if ($("home-hearts")) {
+    $("home-hearts").textContent = hearts;
+  }
+
+  if ($("streak-count")) {
+    $("streak-count").textContent = streak;
+  }
+
+  if ($("lesson-count")) {
+    $("lesson-count").textContent = done;
+  }
+
+  if ($("points")) {
+    $("points").textContent = xp;
+  }
+
+  if ($("quiz-count")) {
+    $("quiz-count").textContent = quizCount;
+  }
+
+  if ($("progress-streak")) {
+    $("progress-streak").textContent = streak;
+  }
+
+  const percentage = total
+    ? Math.round(done / total * 100)
+    : 0;
 
   if ($("progress-bar")) {
     $("progress-bar").style.width =
-      Math.min(100, done / total * 100) + "%";
+      Math.min(100, percentage) + "%";
   }
 
   if ($("progress-text")) {
     $("progress-text").textContent =
-      Math.round(done / total * 100) + "% of lessons completed";
+      percentage + "% of lessons completed";
   }
 }
 
@@ -576,6 +660,7 @@ function updateStreak() {
       ? streak + 1
       : 1;
 
+    savedData.lastVisit = today;
     saveData();
   }
 }
@@ -590,6 +675,7 @@ function completeChallenge() {
   if (savedData.challengeDate === today) {
     $("challenge-result").textContent =
       "You've already claimed today's challenge. Great job!";
+
     return;
   }
 
@@ -607,9 +693,11 @@ function completeChallenge() {
 // ==========================================
 
 function resetProgress() {
-  if (!confirm("Are you sure you want to reset all your saved progress?")) {
-    return;
-  }
+  const confirmed = confirm(
+    "Are you sure you want to reset all your saved progress?"
+  );
+
+  if (!confirmed) return;
 
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -621,8 +709,9 @@ function resetProgress() {
   completedLessons = [];
   streak = 0;
   quizCount = 0;
-  savedData = {};
   hearts = 5;
+
+  savedData = {};
 
   saveData();
 
@@ -634,7 +723,7 @@ function resetProgress() {
 }
 
 // ==========================================
-// START ACADEMY
+// INITIALIZE ACADEMY
 // ==========================================
 
 function initializeAcademy() {
@@ -645,6 +734,7 @@ function initializeAcademy() {
   }
 
   updateStreak();
+
   showCourses();
   showGrammar();
   showVocabulary();
@@ -653,4 +743,7 @@ function initializeAcademy() {
   console.log("Speak Up Academy loaded successfully!");
 }
 
-document.addEventListener("DOMContentLoaded", initializeAcademy);
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeAcademy
+);
