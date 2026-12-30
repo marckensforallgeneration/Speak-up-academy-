@@ -1,7 +1,94 @@
-// SPEAK UP ACADEMY
+let lessons = 0;
+let points = 0;
+let challenges = 0;
+let quizIndex = 0;
 
-function welcomeMessage() {
-    alert("Welcome to Speak Up Academy! 🎓 Learn English and speak with confidence!");
+const sentences = [
+"Hello! How are you doing today?",
+"I am learning English.",
+"Practice makes progress.",
+"I want to speak English confidently."
+];
+
+const questions = [
+{
+question: "What is the past tense of GO?",
+answers: ["Goed", "Went", "Going"],
+correct: "Went"
+},
+{
+question: "Which word is a noun?",
+answers: ["Beautiful", "Apple", "Quickly"],
+correct: "Apple"
+},
+{
+question: "Choose the correct sentence.",
+answers: ["She go to school.", "She goes to school.", "She going school."],
+correct: "She goes to school."
+},
+{
+question: "What is the opposite of HOT?",
+answers: ["Cold", "Warm", "Fast"],
+correct: "Cold"
+}
+];
+
+function completeLesson(level) {
+lessons++;
+document.getElementById("lesson-count").textContent = lessons;
+alert(level + " lesson started! Keep learning.");
 }
 
-console.log("Speak Up Academy is running successfully!");
+function speakSentence() {
+const text = document.getElementById("sentence").textContent;
+const speech = new SpeechSynthesisUtterance(text);
+speech.lang = "en-US";
+speechSynthesis.speak(speech);
+}
+
+let sentenceIndex = 0;
+
+function nextSentence() {
+sentenceIndex = (sentenceIndex + 1) % sentences.length;
+document.getElementById("sentence").textContent = sentences[sentenceIndex];
+}
+
+function checkAnswer(answer) {
+if (answer === questions[quizIndex].correct) {
+points += 10;
+document.getElementById("quiz-result").textContent = "Correct! +10 points 🎉";
+} else {
+document.getElementById("quiz-result").textContent = "Not quite! Try the next question.";
+}
+
+document.getElementById("points").textContent = points;
+
+}
+
+function nextQuiz() {
+quizIndex = (quizIndex + 1) % questions.length;
+
+const q = questions[quizIndex];
+
+document.getElementById("question").textContent = q.question;
+
+const answers = document.getElementById("answers");
+answers.innerHTML = "";
+
+q.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(answer);
+    answers.appendChild(button);
+});
+
+document.getElementById("quiz-result").textContent = "";
+
+}
+
+function completeChallenge() {
+challenges++;
+document.getElementById("challenge-count").textContent = challenges;
+document.getElementById("challenge-result").textContent =
+"Challenge completed! Great work! 🏆";
+}
