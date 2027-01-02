@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,6 +45,8 @@ header .inside{max-width:1100px;margin:auto}
 .choice.wrong{border-color:var(--red);background:#e45c6918}
 .word{display:inline-block;margin:5px;padding:10px 14px;background:var(--line);color:var(--text);border-radius:9px}
 .feedback{padding:12px;margin-top:12px;border-radius:10px;background:var(--line)}
+.heart-timer{font-size:12px;color:var(--muted);white-space:nowrap}
+.heart-wait{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:center;margin-top:15px}
 footer{text-align:center;padding:25px;color:var(--muted)}
 @media(max-width:600px){.screen{padding:14px}header{padding:10px}.row>*{min-width:100%}}
 </style>
@@ -83,6 +84,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 <span>🔥 <b id="headerStreak">0</b></span>
 </div>
 </div>
+<div id="headerHeartTimer" class="heart-timer"></div>
 <nav id="navigation">
 <button class="active" onclick="showPage('home',this)">Home</button>
 <button onclick="showPage('courses',this)">Courses</button>
@@ -108,7 +110,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 <div class="grid">
 <div class="stat">⭐ Total XP<strong id="homeXP">0</strong></div>
 <div class="stat">🔥 Daily streak<strong id="homeStreak">0 days</strong></div>
-<div class="stat">❤️ Hearts<strong id="homeHearts">5</strong></div>
+<div class="stat">❤️ Hearts<strong id="homeHearts">5</strong><span id="homeHeartTimer" class="heart-timer"></span></div>
 <div class="stat">📚 Lessons completed<strong id="homeLessons">0</strong></div>
 </div>
 </div>
@@ -261,7 +263,10 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 </section>
 
 <script>
-const defaultState={name:"",age:"",xp:0,hearts:5,streak:0,lastDay:"",completed:[],games:0,gameCorrect:0,theme:"light",quizBest:0,speakingDone:false,quizCount:0,lessonAnswers:{}};
+const HEART_WAIT=24*60*60*1000;
+
+const defaultState={name:"",age:"",xp:0,hearts:5,heartRefillAt:0,streak:0,lastDay:"",completed:[],games:0,gameCorrect:0,theme:"light",quizBest:0,speakingDone:false,quizCount:0,lessonAnswers:{}};
+
 let state={...defaultState},currentLesson=null,lessonStep=0,lessonAnswers={},quizQuestions=[],quizIndex=0,quizScore=0,selectedWords=[],currentGame=null,gameAnswered=false;
 
 const lessonSeeds={
@@ -379,6 +384,66 @@ const sentenceItems=[
 ];
 
 function save(){localStorage.setItem("speakUpState",JSON.stringify(state))}
+
+/* HEART SYSTEM: 5 hearts return automatically after 24 hours */
+function updateHearts(){
+let changed=false;
+
+state.hearts=Math.max(0,Math.min(5,Number(state.hearts)||0));
+
+if(state.hearts===0){
+if(!state.heartRefillAt){
+state.heartRefillAt=Date.now()+HEART_WAIT;
+changed=true;
+}
+if(Date.now()>=state.heartRefillAt){
+state.hearts=5;
+state.heartRefillAt=0;
+changed=true;
+}
+}else if(state.heartRefillAt){
+state.heartRefillAt=0;
+changed=true;
+}
+
+if(changed)save();
+return changed;
+}
+
+function getHeartCountdown(){
+updateHearts();
+if(state.hearts>0)return "";
+const remaining=Math.max(0,state.heartRefillAt-Date.now());
+const hours=Math.floor(remaining/3600000);
+const minutes=Math.floor((remaining%3600000)/60000);
+const seconds=Math.floor((remaining%60000)/1000);
+return `${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+}
+
+function updateHeartCountdown(){
+const timer=getHeartCountdown();
+const message=state.hearts===0
+?"⏳ All hearts return in "+timer
+:"";
+
+const header=document.getElementById("headerHeartTimer");
+const home=document.getElementById("homeHeartTimer");
+
+if(header)header.textContent=message;
+if(home)home.textContent=state.hearts===0?"Refill in "+timer:"";
+}
+
+function requireHeart(){
+updateHearts();
+
+if(state.hearts<=0){
+alert("You are out of hearts! Your 5 hearts will return in "+getHeartCountdown()+". Your progress is saved. / Ou pa gen kè ankò! 5 kè ou yo ap retounen. Pwogrè ou sove.");
+updateHeartCountdown();
+return false;
+}
+return true;
+}
+
 function load(){
 try{
 const saved=JSON.parse(localStorage.getItem("speakUpState"));
@@ -386,8 +451,11 @@ if(saved)state={...defaultState,...saved};
 if(!Array.isArray(state.completed))state.completed=[];
 if(!state.lessonAnswers)state.lessonAnswers={};
 state.hearts=Math.max(0,Math.min(5,Number(state.hearts)||0));
+if(!Number.isFinite(Number(state.heartRefillAt)))state.heartRefillAt=0;
+updateHearts();
 }catch(e){state={...defaultState}}
 }
+
 function dayKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`}
 function updateStreak(){
 const day=dayKey();
@@ -398,6 +466,7 @@ state.streak=state.lastDay===dayKey(yesterday)?state.streak+1:1;
 state.lastDay=day;
 }
 function updateUI(){
+updateHearts();
 ["headerXP","homeXP","progressXP"].forEach(id=>document.getElementById(id).textContent=state.xp);
 document.getElementById("headerHearts").textContent=state.hearts;
 document.getElementById("headerStreak").textContent=state.streak;
@@ -410,6 +479,7 @@ document.getElementById("progressStreak").textContent=state.streak;
 const daily=state.lastDay===dayKey();
 document.getElementById("dailyProgress").style.width=daily?"100%":"0%";
 document.getElementById("dailyMessage").textContent=daily?"Great work! You practiced today! / Bon travay! Ou pratike jodi a!":"Complete a lesson or practice game today!";
+updateHeartCountdown();
 renderAchievements();
 renderLevelProgress();
 }
@@ -603,18 +673,19 @@ const done=lessons.filter(l=>l.level===level&&state.completed.includes(l.title))
 return `<p><b>${level}</b> — ${done}/${total}</p><div class="progress"><span style="width:${done/total*100}%"></span></div>`;
 }).join("");
 }
-function requireHeart(){
-if(state.hearts<=0){
-alert("You are out of hearts! Review your lessons and try again later. / Ou pa gen kè ankò!");
-return false;
-}
-return true;
-}
+
 function gameWrong(){
 state.hearts=Math.max(0,state.hearts-1);
+
+/* Start a new 24-hour countdown only when the last heart is lost */
+if(state.hearts===0&&!state.heartRefillAt){
+state.heartRefillAt=Date.now()+HEART_WAIT;
+}
+
 save();
 updateUI();
 }
+
 function gameFinished(correct){
 state.games++;
 if(correct)state.gameCorrect++;
@@ -829,6 +900,7 @@ updateUI();
 recognition.onerror=()=>document.getElementById("speechStatus").textContent="Microphone issue. Check your browser permissions.";
 recognition.start();
 }
+
 function startQuiz(){
 if(!requireHeart())return;
 const category=document.getElementById("quizCategory").value;
@@ -840,11 +912,12 @@ renderQuizQuestion();
 }
 function renderQuizQuestion(){
 const area=document.getElementById("quizArea");
+
+/* Finish normally if the last question has already been answered */
 if(quizIndex>=quizQuestions.length){
 const earned=quizScore*10;
 state.quizBest=Math.max(state.quizBest,quizScore);
 state.quizCount++;
-state.hearts=Math.min(5,state.hearts+1);
 state.xp+=earned;
 updateStreak();
 save();
@@ -852,12 +925,26 @@ updateUI();
 area.innerHTML=`<div class="panel center">
 <h2>🎉 Quiz Completed! / Ou fini egzamen an!</h2>
 <h3>You scored ${quizScore} out of ${quizQuestions.length}</h3>
-<p>You earned ${earned} XP and restored one heart!</p>
+<p>You earned ${earned} XP!</p>
+<p>Your progress has been saved. / Pwogrè ou sove.</p>
 <button onclick="startQuiz()">Try Again / Eseye ankò</button>
 <button class="secondary" onclick="showPage('home')">Home / Akèy</button>
 </div>`;
 return;
 }
+
+/* Pause the quiz if the learner has used all hearts */
+updateHearts();
+if(state.hearts<=0){
+area.innerHTML=`<div id="heartWaitPanel" class="heart-wait">
+<h2>❤️ You need to wait for your hearts.</h2>
+<p>You have used all 5 hearts. Your quiz progress is saved.</p>
+<h3>⏳ Hearts return in <span id="quizHeartCountdown">${getHeartCountdown()}</span></h3>
+<p>You can continue this same quiz when your hearts return. You will not lose your score or progress.</p>
+</div>`;
+return;
+}
+
 const q=quizQuestions[quizIndex];
 let selected=null;
 area.innerHTML=`<div class="panel">
@@ -882,6 +969,10 @@ document.getElementById("quizChoices").appendChild(b);
 window.quizSelected=()=>selected;
 }
 function submitQuizAnswer(){
+if(state.hearts<=0){
+renderQuizQuestion();
+return;
+}
 const selected=window.quizSelected?window.quizSelected():null;
 if(selected===null){alert("Choose an answer first.");return}
 const q=quizQuestions[quizIndex],correct=selected===q.correct;
@@ -916,6 +1007,27 @@ updateUI();
 renderCourses();
 alert("Your learning progress has been reset. / Pwogrè ou reyajiste.");
 }
+
+/* Check the heart timer every second.
+   When the 24 hours are over, restore all five hearts automatically. */
+setInterval(()=>{
+const changed=updateHearts();
+updateHeartCountdown();
+
+const quizTimer=document.getElementById("quizHeartCountdown");
+if(quizTimer&&state.hearts===0){
+quizTimer.textContent=getHeartCountdown();
+}
+
+if(changed&&state.hearts>0){
+updateUI();
+
+/* Resume a paused quiz at the same question */
+if(document.getElementById("heartWaitPanel")){
+renderQuizQuestion();
+}
+}
+},1000);
 
 load();
 if(state.name){
